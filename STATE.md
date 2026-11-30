@@ -56,6 +56,11 @@
 > 完成或放弃一项时在此删除并在 journal 记一句。每条不超过 2 行，细节放进链接的文件；探索对话或评审的产出要在这里登记入口，否则后续会话找不到。
 
 - 11-21 建 idea 漏斗（[看板](ideas/BOARD.md)）：首批 11 张，L1 淘汰 5、跨模型放行 1 张进 L3 等 Eric 看（I-20261121-01 导频比例与第 0 轮捕获门限），2 张待 L2、1 张停放。
+- 漏斗第 15–17 轮（11-26/27）：改为两级漏斗（先拆台认证问题，再找解法）；左半场约 45 个通用切口封关，题单第一节至今为空（[round-15](ideas/prompts/round-15.md)、[PROBLEMS](ideas/PROBLEMS.md)）。
+- 漏斗第 18 轮（11-27）：`P-k-C1` 判 KILL，单链路基带神经网络关闭，bentpipe 停放（[round-18](ideas/prompts/round-18.md)；死因见 PROBLEMS 第三节）。
+- 漏斗第 19 轮（11-28–30）：m 卫星 GNN 止损，g K3 停放，h m15b02 盲分支证伪，k `P_3` 导频上限联合门未过；S1（runner f）对已发表的 Sang 方法未过 P 门，60 km/h 档还在跑（[round-19](ideas/prompts/round-19.md)、[k01 卡末条](ideas/cards/I-20261125-k01.md)、`runner-f` 的 `ideas/r19/fable/`）。
+- 11-30 漏斗 v3（任务 `11-30-funnel-v3-cleanup`）：两档目标（A＝中上 Trans，S＝惊喜），[GATES.md](ideas/GATES.md) 是唯一的门槛文件；A 档尺寸等 Eric 盲标 [30 篇](ideas/calibration/label_sheet.md) 后校准。
+- 第 20 轮是收口轮，不开新切口（[round-20](ideas/prompts/round-20.md)）：g 做 G2B 查新，h 做 m15b02 已知信道分支，f 写 p15 报告；A 档校准完成前不开第 21 轮。
 
 **方向（贡献框架 D1，2026-11-09 登记，Eric 认可思路）**
 - D1 流程：已验收卡拆要素 → 两模型独立提统一陈述 → 新颖性检查 → 审稿人攻击 → Eric 选定后预注册检验（[流程与工具选型](.trellis/tasks/09-22-tf-production-gap-audit/research/contribution-framing-process-20261109.md)）。第 4 步方向判断已做：Claude、Codex 首选 A（协方差感知的支撑获取），见[分歧表](.trellis/tasks/09-22-tf-production-gap-audit/research/direction-trans-contribution-divergence-20261109.md)。

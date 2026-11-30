@@ -112,36 +112,21 @@ Tracks, so the round does not circle inside one pit (rough targets for the round
 One idea in five is a wildcard: the generator chooses its own method, anchor and track (within the tracks and ledgers
 left open by `FUNNEL.md`, never reopening closed ones or banned topics).
 
-Value ledgers (Eric 2026-11-23; replaces "net dB headroom" as the only entry ticket). A Transactions-level idea crosses a
-clear step on at least one ledger; dB is one ledger, not the target. `FUNNEL.md` says which ledgers are open and their
-mix. Every card names its ledger in the first 筛选记录 line (`账本：…`), and its PREDICTIONS file tests that ledger's
-threshold. The thresholds below are the only place these numbers live:
-- **Compute** (exact structure, e.g. Thaj–Viterbo TWC 2020): accuracy within 0.2 dB (or 0.02 bit/sym MI) of the
-  **fastest published algorithm of the same accuracy** (never a naive matrix inversion or a strawman), and either a lower
-  complexity order or ≥10× measured speed-up on the same machine, language and thread count. Truncating iterations or
-  dropping terms does not count. When either side runs on a GPU, the rival is batched and vectorised on the same device,
-  and per-frame multiply-accumulate counts are reported next to wall time.
-- **Floor-breaking**: in a setting where the strongest existing combination sits on an
-  error/sidelobe floor (FER stays ≥ 1e-2 across ≥5 dB of SNR), loses lock, or hits an interference/aliasing-limited ceiling, remove the floor (FER one decade lower at the same
-  SNR, or unlock a positive high-SNR slope / ≥3.0 dB gain at target outage/BLER where baselines saturate), with no added pilot, guard or preamble overhead.
-- **Cross-layer inversion**: a component that is better when tested alone loses
-  ≥0.5 dB inside the closed loop, and the loop-matched design beats the best standalone-optimal combination by ≥0.8 dB
-  (≥0.05 bit/sym MI for coupled cards).
-- **Overhead / hardware / prior**: at equal FER (within 0.2 dB), remove ≥15% of pilot, guard
-  or prefix overhead; or achieve the same diversity order / target reliability on cheaper hardware (fewer RF chains/RX antennas, fewer ADC bits, constant-envelope / saturated PA, allowing a bounded known array-gain or quantization offset when removing hardware, or within 0.5 dB at fixed hardware); or drop an unrealistic
-  prior (known path count, known noise variance, known Doppler spread) within 0.5 dB of the receiver given that prior,
-  where the strongest existing prior-free method loses ≥1 dB.
-- **Boundary law / tight bound**: (i) a closed-form criterion with zero fitted
-  parameters, pre-registered and tested on parameter points not used to derive it (predicted flip within
-  20% or 1 dB, total swing ≥1 dB); (ii) a bound that tightens the best known one by ≥30% (or ≥1 dB); or (iii) a **proved necessary/sufficient feasibility or impossibility boundary, degrees-of-freedom / multiplexing law, or diversity-order transition** (zero fitted parameters) that **forces a discrete transceiver, frame, or resource-allocation change** — never a descriptive performance-curve approximation that leaves transceiver design unchanged, never a 5-minute 1D/2D empirical sweep surrogate, and never an unbandlimited/discontinuous pulse artifact that vanishes under realistic bandlimiting. Anti-fake locks (Eric 2026-11-24): the proved law, criterion or bound must hold on finite-length Monte Carlo across ≥3 realistic settings (multi-path, realistic bandlimiting, fractional dispersion; numeric bounds within 0.5 dB, regime/feasibility boundary within 20%) — asymptotic or
-  single-path derivations may be steps, but a result whose advantage or phenomenon exists only as $N\to\infty$ or on a single path is not a card; a claimed lower bound is not
-  crossed by any of ≥2 legal estimators or detectors tested, and a small-scale numerical optimum comes within 1.5 dB of it.
-- **Performance**: ≥0.8 dB over the strongest matched-harness baseline (≥1.0 dB for neural/unfolding cards; ≥0.05 bit/sym
-  MI for soft-output loops; or a proved diversity-order increase $\Delta d \ge 1$ under matched end-to-end bandwidth/energy; or domain-specific multi-objective trade-off bars in `FUNNEL.md`).
+Value ledgers (Eric 2026-11-23; thresholds moved out 2026-11-30). A Transactions-level idea crosses a clear step on at
+least one ledger (compute, floor-breaking, detection, cross-layer inversion, overhead/hardware/prior, boundary law /
+tight bound, performance); dB is one ledger, not the target. The project's `ideas/GATES.md` is the only place ledger
+definitions, rival rules and thresholds live (two tiers since v3: A = primary target, S = surprise/principle level);
+`FUNNEL.md` says which ledgers are open. Every card names its ledger in the first 筛选记录 line (`账本：…`), and its
+PREDICTIONS file tests that ledger's threshold from GATES.md. Qualitative locks that hold for every project: a compute
+rival is the fastest published algorithm of the same accuracy, timed on the same machine, language and thread count
+(batched on the same device if either side uses a GPU, with per-frame MACs next to wall time), and truncating iterations
+or dropping terms does not count; a law, criterion or bound must change a discrete transceiver, frame or resource
+decision, must hold on finite-length Monte Carlo in realistic settings (multipath, bandlimiting, fractional dispersion),
+and is never a descriptive curve fit, a short empirical sweep surrogate, or an unbandlimited-pulse artifact.
 
 Neural attribution (black-box and end-to-end networks, Eric 2026-11-24): pre-register three arms. (1) A genie-channel
 ceiling (classical near-optimal detection given the true channel) sizes the pool — the unknown channel or mismatch must
-leave ≥0.8 dB — and is never a bar the network must beat. (2) The strongest classical pipeline (best closed-form
+leave at least the card's ledger threshold from GATES.md — and is never a bar the network must beat. (2) The strongest classical pipeline (best closed-form
 estimator plus best detector) is the rival the network must beat by its ledger threshold. (3) A same-size modular neural
 arm (e.g. a small network for channel estimation feeding the classical detector); if it captures ≥80% of the gain, the
 claim narrows to that module and is re-validated once on fresh seeds before any Step-8 review. One set of weights must
@@ -168,7 +153,7 @@ Each cycle:
    NumPy probe (import project transforms when applicable; never guess closed-form gains by eye, and write no project
    files). Align the probe metric with the mechanism so short probes do not false-kill coupled ideas: use mutual
    information (MI/GMI, e.g. ≥0.05 bit/sym) or EXIT threshold rather than raw uncoded MSE for soft-output/coding loops,
-   and bound-tightening (≥1 dB) or a closed-form regime-flip boundary for bound/diagnostic cards (plus any domain-specific
+   and bound-tightening (by the GATES.md threshold) or a closed-form regime-flip boundary for bound/diagnostic cards (plus any domain-specific
    evaluation regime explicitly enabled in `FUNNEL.md`).
    When an analogous method already exists in another system/basis, include a `naive_port` arm (direct basis/operator
    substitution without target-specific structural redesign, equipped with matched outer harness and textbook zero-order
@@ -194,7 +179,7 @@ Each cycle:
    `title` ≤26 Chinese characters (≤32 total characters) in plain signal-processing words ("setting + change + problem", at most two technical modifiers;
    enforced by both `funnel.py new` and `funnel.py board`). Before dropping a draft, name its smallest plausible repair (G15), and if
    it failed due to a hard structural obstruction (unitary equivalence, rank ceiling, protocol mismatch), check in one
-   minute whether that obstruction itself tightens a known bound by ≥1 dB or flips a published design rule (**converse /
+   minute whether that obstruction itself tightens a known bound by the GATES.md threshold or flips a published design rule (**converse /
    diagnostic rescue**, CCF `frontier-ideation`). Only then
    create the card (`layer: L1`, `generator:` the model that did the thinking, `track:`). If it still dies (already
    solved, already being worked per `FUNNEL.md`, on a killed list, or a 去壳 sentence cannot be written plainly), add the
@@ -241,7 +226,7 @@ Each cycle:
      abstract operator name alone: apply the **Target-Structure Coupling & `naive_port` Test**. Classify as **(1b)
      structural adaptation** when direct basis/operator substitution (`naive_port`, equipped with matched outer harness and
      textbook zero-order calibration) or unmodified module cascade (`A → B`) breaks down due to target-specific structural
-     coupling (losing ≥0.8 dB / ≥0.05 bit/sym MI, suffering a complexity-order blow-up, or flipping a design ranking) and
+     coupling (losing at least the ledger threshold in the project's GATES.md, suffering a complexity-order blow-up, or flipping a design ranking) and
      the redesigned method clears an open ledger (including domain-specific ledgers enabled by `FUNNEL.md`); classify as
      **(2) trivial port ("硬套 / 纯改符号")** if direct substitution works at matched accuracy and complexity order without
      structural redesign.
@@ -350,7 +335,7 @@ other than the card's generator:
 Reasoning effort & `Carbon` vs `Neon (xhigh)` (Eric 2026-11-27, capability-first ignoring price): `Carbon` is the heavy pre-training flagship (slower decode, broader prior/invariant capacity) — prefer `Carbon (high)` when framing open-ended problems, building physical models, deriving first-pass closed-form theorems, or writing tightly coupled math operators without a fast external verifier; `Neon` is the high-throughput agentic model — prefer `Neon (xhigh)` when iterating against a locked fast verifier (`H-*.py --mode dev`, finite-difference gradient checks, unit tests), eliminating tail cases, bug-hunting, or driving multi-tool pipelines where more real closed-loop runs per wall-clock hour plus deep explicit branch search win.
 
 Anchors (every card needs at least one, with its source): **A** a limitation or open gap triangulated across ≥2 recent
-papers — or 1 recent paper plus an executed ≥0.8 dB probe — found with a search tool in this round, never from memory or
+papers — or 1 recent paper plus an executed probe whose gap has a CI lower bound above 0 (GATES.md §2) — found with a search tool in this round, never from memory or
 a single throwaway "future work" line alone (CCF `literature-grounded-evolution`); **B** a number and file path from this
 project's results (an anomaly, a genie or ceiling gap); **C** an assumption most papers make plus evidence of the real
 condition (standard, measurement, hardware); **D** two works or communities holding halves of an answer that do not cite

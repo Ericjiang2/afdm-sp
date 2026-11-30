@@ -145,7 +145,40 @@ def import_cards(d, src):
     board(d)
 
 
+def size_problems(d):
+    """Rule files over the caps registered in GATES.md §7 (1 KB = 1024 bytes); the caps live only there."""
+    gates = d / 'GATES.md'
+    if not gates.exists():
+        return []
+    text = gates.read_text(encoding='utf-8')
+    caps = {name: int(kb) for name, kb in re.findall(r'(\w+\.md)\s*≤\s*(\d+)\s*KB', text)}
+    out = []
+    for name, kb in caps.items():
+        size = (d / name).stat().st_size
+        if size > kb * 1024:
+            out.append(f'{name}: {size} bytes > {kb} KB cap (GATES.md §7) — delete or merge a rule')
+    m = re.search(r'当轮提示（第\s*(\d+)\s*轮起）\s*≤\s*(\d+)\s*KB', text)
+    if m:   # all prompt files of the latest round count together, so splitting a prompt does not dodge the cap
+        first, kb = int(m.group(1)), int(m.group(2))
+        rounds = {}
+        for p in (d / 'prompts').glob('round-*.md'):
+            r = re.match(r'round-(\d+)', p.name)
+            if r and int(r.group(1)) >= first:
+                rounds.setdefault(int(r.group(1)), []).append(p)
+        if rounds:
+            n = max(rounds)
+            size = sum(p.stat().st_size for p in rounds[n])
+            if size > kb * 1024:
+                names = ', '.join(sorted(p.name for p in rounds[n]))
+                out.append(f'round {n} prompts ({names}): {size} bytes > {kb} KB cap (GATES.md §7)')
+    return out
+
+
 def board(d):
+    over = size_problems(d)
+    if over:
+        print('\n'.join(over), file=sys.stderr)
+        sys.exit(1)
     cards, bad = [], []
     for p in sorted((d / 'cards').glob('*.md')):
         meta, text, errors = parse(p)
