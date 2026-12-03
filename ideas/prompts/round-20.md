@@ -14,7 +14,7 @@ git commit -m "Sync funnel v3 rules and round-20 prompt from main"
 
 | runner | 模型 | 任务 | 时间上限 |
 |---|---|---|---|
-| `g` | Neon high | G2B 跨重传查新（Eric 11-30 解除暂缓） | 1.5 小时，只读，不跑仿真 |
+| `g` | Neon high，第二段 Carbon high | 先做 G2B 跨重传查新（已交卷）；第二段重建评测台（见下） | 1.5 小时；第二段 6 小时 |
 | `h` | Neon xhigh | P-m-15b-02 已知信道分支：补秩约束干扰抑制合并（IRC）基线和 R2 核对，过开发集闸门才锁台 | 4 小时，deinlab ≤10 核 |
 | `f` | 原会话继续 | p15 的 60 km/h 跑完后写报告 | 跑完即止 |
 | `k`、`m` | — | 本轮不开 | — |
@@ -42,6 +42,18 @@ k 的导频上限测试已出结果（`runner-k` 分支 `42f27a847`，3 dB 和 6
 ### runner f（p15 收尾）
 ```text
 在原会话继续。60 km/h 的 Sang 档跑完后，写 ideas/r19/fable/p15_sang_track.md：90 和 60 km/h 两档的 P 判定、配对 CI、训练是否收敛（预注册的 0.03 标记及最后 630 步的增益）、按三层写法给出解释。按 GATES §5，不再追加新的对照：图样与估计器拆开的 2×2、分布外格子、标准信道这三项只写进局限栏。提交后退出。
+```
+
+### runner g 第二段（G2B 评测台重建，Eric 11-30 定）
+起因：[R2 探针](../r20/claude_g2b_r2_probe.md)显示，旧评测台"独立复高斯接收向量 + 跨 20 帧原样保留"没有对应的物理区间。模型建议用 Carbon high（物理建模没有秒级裁判）；时间上限 6 小时；deinlab ≤10 核。
+```text
+你是 runner g，在 afdm-funnel-g 工作树。先重新同步：git checkout main -- ideas/GATES.md ideas/prompts/round-20.md ideas/r20/claude_g2b_r2_probe.md，然后提交。读 GATES.md、claude_g2b_r2_probe.md、你的 r20/g2b_novelty.md、harnesses/H-g-harq-mimo-ir.py。旧评测台已按 MD5 锁定，不得修改。
+1. R2（先写 ideas/r20/g2b_cdl_physics.md 并提交，再写代码）：主场景定为上行（终端 4 发、基站 4 收，ULA）。按 TR 38.901 CDL 的射线级模型建：路径在各发射天线之间共享，每条射线带发射和接收导向向量，并按 7.5 节随时间演化多普勒。逐项写出所用表号和数值（簇时延与功率、角度、c_ASA/c_ASD、Table 7.5-3 射线偏移），以及载频、子载波间隔、速度、时延扩展换算成本台 ν、τ 的过程。下行（终端接收）只作次要读数。查不到出处的写明，并停在这一步。
+2. 新建 harnesses/H-g-harq-mimo-ir-cdl.py：能 import 旧台的就 import，只替换信道生成；两包取同一组射线在 t 和 t+ΔT 的值，再乘 φ_LO。文件开头写一行：来源、改了什么、为什么不能直接调用旧台。功率、带宽、导频、码字契约不变。单测：单射线、零角度扩展时退化为 g1 = u·g0；复现 R2 探针的 ρ 表，误差 ≤0.02。
+3. 对手按 GATES §1 配满，三条：①旧的解耦 MMV 钢人；②参数化多包估计器：时延、多普勒、到达角、离开角跨包共享，各包每径复增益各自估，带离网细化；③最接近的已发表方法（Hu TSP'20 / Yi-Myers 的部分相干估计）按原法移植，带离网 ν 细化。全部按 R1 在开发集上调参，按 R3 给同样轮数的 Turbo 反馈，导频相同。
+4. 候选 S4、S5 代码不改。R4 单因子归因：S4 只把"秩 1 锁定"换成"共享角度锁定"。
+5. 写 ideas/r20/PRE_REG_g2b_cdl.md 并提交后再跑：开发集闸门（R5），用 GATES §4 的 S 列性能账，对三条对手中最强的那条判；附跑前预测；种子与历史全部区间互斥。闸门不过就写报告退出，不跑 holdout。
+6. 报告 ideas/r20/g2b_cdl.md，按三层写法。远程目录 /data/guoyikun/tmp/funnel_g_r20/，tmux 会话 g_funnel_g_r20，单线程 BLAS；本机不跑超过 3 秒的计算。完成后删除 scratch，记下 md5。
 ```
 
 ## Claude 合流（各 runner 交卷后）

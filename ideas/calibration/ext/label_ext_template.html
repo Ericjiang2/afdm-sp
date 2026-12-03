@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A 档外部校准盲标</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mute:#6b7075;--line:#e3e1da;--yes:#1f7a4d;--yes-bg:#e6f4ec;--no:#b3261e;--no-bg:#fbe9e7;--acc:#2f5bb7;--acc-bg:#e8eefb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(246,245,241,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar h1{font-size:17px;margin:0 8px 0 0}
+.prog{flex:1;min-width:160px}
+.prog .t{font-size:13px;color:var(--mute)}
+.track{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:3px}
+.fill{height:100%;background:var(--acc);width:0;transition:width .2s}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px}
+button:hover{border-color:#bbb}
+.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.primary:hover{filter:brightness(1.08)}
+label.tog{font-size:14px;color:var(--mute);display:flex;gap:4px;align-items:center;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:16px}
+.intro{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:14.5px;color:#3a3f44}
+.intro b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;transition:border-color .2s}
+.card.yes{border-left:5px solid var(--yes)}
+.card.no{border-left:5px solid var(--no)}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.num{font-weight:700;color:var(--ink)}
+.meta a{color:var(--acc);text-decoration:none}
+h2{font-size:19px;margin:6px 0 2px;line-height:1.45}
+.en{font-size:13.5px;color:var(--mute);margin-bottom:10px}
+.sec{margin:10px 0}
+.sec .k{font-size:12.5px;font-weight:600;color:var(--mute);letter-spacing:.05em}
+.plain{white-space:pre-line}
+.analogy{background:#fbf7ea;border-radius:8px;padding:8px 12px}
+.evid{font-size:14px;color:#3a3f44}
+.ctx{background:#f3f6fb;border-radius:8px;padding:8px 12px;font-size:15px}
+.ctx div+div{margin-top:4px}
+.funnel{background:#f4f1fa;border-radius:8px;padding:8px 12px;font-size:14.5px;white-space:pre-line}
+.funnel.locked{background:#f1f1f1;color:var(--mute)}
+details{font-size:14px;color:#3a3f44;margin-top:6px}
+details summary{cursor:pointer;color:var(--acc)}
+details p{margin:6px 0 0;line-height:1.6}
+.label{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.row .k{width:64px;font-size:13px;color:var(--mute)}
+.big{font-size:16px;padding:8px 18px;border-radius:10px}
+.big.yes.on{background:var(--yes);color:#fff;border-color:var(--yes)}
+.big.no.on{background:var(--no);color:#fff;border-color:var(--no)}
+.seg button{font-size:14px;padding:4px 12px}
+.seg button.on{background:var(--acc-bg);border-color:var(--acc);color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13.5px;padding:3px 10px;border-radius:999px}
+.chip.plus.on{background:var(--yes-bg);border-color:var(--yes);color:var(--yes)}
+.chip.minus.on{background:var(--no-bg);border-color:var(--no);color:var(--no)}
+.grp{font-size:12.5px;color:var(--mute);margin:4px 0 2px}
+textarea{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;resize:vertical}
+.stamp{font-size:12.5px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2328;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:15}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:12px;padding:16px;width:min(760px,92vw)}
+.modal textarea{height:50vh;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>A 档外部校准盲标</h1>
+  <div class="prog"><div class="t" id="progText"></div><div class="track"><div class="fill" id="progFill"></div></div></div>
+  <label class="tog"><input type="checkbox" id="onlyTodo"> 只看未标</label>
+  <button class="primary" id="copyBtn">一键复制结果</button>
+  <button id="clearBtn" title="清空本页全部标注">清空</button>
+</div></header>
+<main>
+<div class="intro">
+  <b>怎么标：</b>每篇只问自己一件事：<b>“这篇如果挂我的名字，我愿不愿意？”</b>凭直觉选「愿署名」或「不愿」，再挑几个预设理由，有话就补一句。<b>不用把每篇研究透，看品味就行。</b><br>
+  <b>材料：</b>这 30 篇都是 2022–2023 年 TWC、TCOM、TSP 上的论文。卡片由 Claude 只根据摘要写成，尽量不用术语，也不评好坏。“对比是否公平”这一栏告诉你作者拿谁比、哪些更强的现成方法摘要里没提，帮你别只听作者自己的说法。<br>
+  <b>别看：</b>别去网上查这些论文的被引数，也别看漏斗卡片。这次校准就是拿你的判断去和被引数对照。<br>
+  <b>漏斗读数：</b>30 篇全部标完后自动解锁。解锁后改过的标注，导出时会注明。<br>
+  <b>保存：</b>每次点选都会自动存在这个浏览器里。标完后点右上角「一键复制结果」，粘贴给 Claude。
+</div>
+<details class="intro" style="margin-top:10px"><summary><b>小词典（看不懂的词先查这里）</b></summary><p style="line-height:1.8">
+<b>信道</b>：信号从发射到接收走过的“路”，会被削弱、延迟、拉伸。<b>估信道</b>：摸清这条路长什么样。<br>
+<b>导频</b>：双方事先约定好的已知信号，专门用来估信道；放多了浪费，放少了估不准。<br>
+<b>多普勒</b>：移动带来的频率偏移，速度越快偏得越多。<b>时延</b>：信号走某条路径要花的时间。<br>
+<b>解码 / 检测</b>：从收到的混杂信号里认出发的是什么。<b>预编码</b>：发射前先对信号加工，替接收端减负。<br>
+<b>OFDM</b>：4G/5G 现在用的发送方式。<b>OTFS / ODDM / AFDM</b>：为高速移动设计的新发送方式。<br>
+<b>MIMO</b>：收发两端都有多根天线。<b>波束</b>：多根天线配合，把信号“聚光”射向某个方向。<br>
+<b>分集</b>：让信号走多条独立的路，一条坏了还有别的，可靠性更高。<b>通感一体化</b>：同一个信号既用来通信，又当雷达。<br>
+<b>理论极限 / 下限</b>：在给定条件下，任何方法最好也只能做到这么准，用来衡量算法离天花板还有多远。<br>
+<b>复杂度</b>：计算量；“三次方降到近线性”意思是规模变大时，计算量从暴涨变成大致按比例增长。
+</p></details>
+<div id="list"></div>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box">
+  <div style="margin-bottom:8px">浏览器没让自动复制，请全选下面的内容（⌘A），再复制（⌘C）：</div>
+  <textarea id="modalText" readonly></textarea>
+  <div style="text-align:right;margin-top:8px"><button id="modalClose">关闭</button></div>
+</div></div>
+<script>
+const DATA = /*DATA*/;
+const PLUS = ["问题真实，确实有人卡在这","思路简单但我没想到","有理论撑着（界、分集、闭式）","有硬件或实测","正面赢了最强对手","结论别人能直接拿去用","增益够大、数字清楚"];
+const MINUS = ["只是把已有部件拼起来","换个波形或场景重做一遍","增益小或看不出多大","对比对象弱或没说清","场景太窄或假设不现实","复杂度高，难落地","堆术语，看不出核心贡献","看不懂，判断不了"];
+const CONF = ["很确定","一般","拿不准"];
+const KEY = "afdm-calib-ext-labels";
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { S = {}; }
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const st = n => (S[n] = S[n] || {label:"", conf:"", tags:[], note:"", time:""});
+const now = () => { const d = new Date(), p = x => String(x).padStart(2,"0");
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function card(p) {
+  const s = st(p.n);
+  const chip = (t, cls) => `<button class="chip ${cls}${s.tags.includes(t) ? " on" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`;
+  return `<section class="card ${s.label === "愿署名" ? "yes" : s.label === "不愿" ? "no" : ""}" id="c${p.n}" data-n="${p.n}">
+    <div class="meta"><span class="num">#${p.n}</span><span>${esc(p.venue)} · ${esc(p.date)}</span><a href="${esc(p.doi)}" target="_blank" rel="noopener">DOI · 看主图 ↗</a></div>
+    <h2>${esc(p.zh)}</h2>
+    <div class="en">${esc(p.title)}</div>
+    <div class="sec"><div class="k">① 谁在什么场景遇到什么麻烦</div><div class="plain">${esc(p.problem)}</div></div>
+    <div class="sec"><div class="k">② 他们的办法</div><div class="plain">${esc(p.method)}</div></div>
+    <div class="sec ctx"><div class="k">③ 对比是否公平</div><div>${esc(p.fair)}</div></div>
+    <div class="sec analogy"><span class="k">类比 </span>${esc(p.analogy)}</div>
+    <div class="sec evid"><span class="k">摘要里的证据 </span>${esc(p.evidence)}</div>
+    <details><summary>英文摘要</summary><p>${esc(p.abstract)}</p></details>
+    <div class="sec funnel${S._unlockedAt ? "" : " locked"}"><span class="k">漏斗视角读数（Claude 估计，未查新）</span>
+${S._unlockedAt ? esc(`形状：${p.f.shape}\n新颖性（按发表当年估）：${p.f.novelty}\n增量机制：${p.f.mechanism}\n正面对最强对手：${p.f.h2h}${p.f.note ? "\n备注：" + p.f.note : ""}${p.f.recognized ? "\n（Claude 写读数前对这篇有印象）" : ""}`) : "30 篇全部标完后解锁。"}</div>
+    <div class="label">
+      <div class="row"><span class="k">标注</span>
+        <button class="big yes${s.label === "愿署名" ? " on" : ""}" data-label="愿署名">愿署名</button>
+        <button class="big no${s.label === "不愿" ? " on" : ""}" data-label="不愿">不愿</button>
+        <span class="stamp">${s.time ? "标于 " + esc(s.time) : ""}</span></div>
+      <div class="row seg"><span class="k">把握</span>${CONF.map(c => `<button data-conf="${c}" class="${s.conf === c ? "on" : ""}">${c}</button>`).join("")}</div>
+      <div class="grp">加分理由</div><div class="chips">${PLUS.map(t => chip(t, "plus")).join("")}</div>
+      <div class="grp">减分理由</div><div class="chips">${MINUS.map(t => chip(t, "minus")).join("")}</div>
+      <div class="grp">补充理由（可空）</div><textarea data-note placeholder="一句话就够">${esc(s.note)}</textarea>
+    </div></section>`;
+}
+
+function render() {
+  const only = document.getElementById("onlyTodo").checked;
+  document.getElementById("list").innerHTML = DATA.filter(p => !only || !st(p.n).label).map(card).join("");
+  progress();
+}
+function progress() {
+  const done = DATA.filter(p => st(p.n).label), y = done.filter(p => st(p.n).label === "愿署名").length;
+  document.getElementById("progText").textContent = `已标 ${done.length}/${DATA.length} · 愿署名 ${y} · 不愿 ${done.length - y}`;
+  document.getElementById("progFill").style.width = (100 * done.length / DATA.length) + "%";
+}
+function refresh(n) {
+  const old = document.getElementById("c" + n), p = DATA.find(x => x.n === n);
+  const tmp = document.createElement("div"); tmp.innerHTML = card(p);
+  old.replaceWith(tmp.firstElementChild); progress();
+}
+
+document.getElementById("list").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const n = +b.closest(".card").dataset.n, s = st(n);
+  if (b.dataset.label) {
+    s.label = s.label === b.dataset.label ? "" : b.dataset.label;
+    s.time = s.label ? now() : "";
+  } else if (b.dataset.conf) {
+    s.conf = s.conf === b.dataset.conf ? "" : b.dataset.conf;
+  } else if (b.dataset.tag) {
+    const t = b.dataset.tag;
+    s.tags = s.tags.includes(t) ? s.tags.filter(x => x !== t) : [...s.tags, t];
+  } else return;
+  if (S._unlockedAt) s.after = true;
+  save();
+  if (!S._unlockedAt && DATA.every(p => st(p.n).label)) {
+    S._unlockedAt = now(); save(); render(); toast("30 篇已标完，漏斗读数已解锁"); return;
+  }
+  refresh(n);
+});
+document.getElementById("list").addEventListener("input", e => {
+  if (!e.target.matches("textarea[data-note]")) return;
+  const s = st(+e.target.closest(".card").dataset.n);
+  s.note = e.target.value; if (S._unlockedAt) s.after = true; save();
+});
+document.getElementById("onlyTodo").addEventListener("change", render);
+
+function exportText() {
+  const cell = s => String(s || "").replace(/\|/g, "／").replace(/\s*\n\s*/g, " ").trim();
+  const done = DATA.filter(p => st(p.n).label), y = done.filter(p => st(p.n).label === "愿署名").length;
+  const lines = [
+    "# A 档外部校准盲标结果（2022–2023 样本）",
+    `导出：${now()}；已标 ${done.length}/${DATA.length}（愿署名 ${y}，不愿 ${done.length - y}）；漏斗读数解锁：${S._unlockedAt || "未解锁"}`,
+    "",
+    "| # | 标注 | 把握 | 加分理由 | 减分理由 | 补充理由 | 标注时间 | 解锁后改过 |",
+    "|---|---|---|---|---|---|---|---|",
+  ];
+  for (const p of DATA) {
+    const s = st(p.n);
+    lines.push(`| ${p.n} | ${s.label || "未标"} | ${cell(s.conf)} | ${cell(s.tags.filter(t => PLUS.includes(t)).join("；"))} | ${cell(s.tags.filter(t => MINUS.includes(t)).join("；"))} | ${cell(s.note)} | ${cell(s.time)} | ${s.after ? "是" : ""} |`);
+  }
+  return lines.join("\n");
+}
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); }
+function showModal(text) { document.getElementById("modalText").value = text; document.getElementById("modal").classList.add("show"); document.getElementById("modalText").select(); }
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const text = exportText(), left = DATA.filter(p => !st(p.n).label).length;
+  const msg = left ? `已复制（还有 ${left} 篇未标）` : "已复制，可以粘贴给 Claude 了";
+  try { await navigator.clipboard.writeText(text); toast(msg); return; } catch (e) {}
+  const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  ta.remove(); ok ? toast(msg) : showModal(text);
+});
+document.getElementById("modalClose").addEventListener("click", () => document.getElementById("modal").classList.remove("show"));
+document.getElementById("clearBtn").addEventListener("click", () => {
+  if (!confirm("清空本页全部标注？此操作不能撤销。")) return;
+  S = {}; save(); render();
+});
+render();
+</script>
+</body>
+</html>
