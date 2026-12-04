@@ -15,7 +15,7 @@
 - 正向锚点：看穿结构降算力 ≈ 借力破壁 ≳ 跨层倒挂 ≳ 去先验 ≈ 模型化硬件损伤 > 理论紧界与分界 ≳ 神经收发机 > 省开销。
 
 ## 出题输入（第 21 轮起；旧「出题起点铁律」）
-- 起始比例（Eric 可调；健康读数按输入类型分开记）：约八成锚定已发表论文：点名一篇 SOTA 和它自述的局限，说明最强对手缺哪个信息；在该论文自己的参数范围里复现痛点（原图一个正常点要先复现对上）。
+- 起始比例（Eric 可调；健康读数按输入类型分开记）：约八成锚定已发表论文：点名一篇 SOTA 和它自述的局限，说明最强对手缺哪个信息；在该论文自己的参数范围里复现痛点（原图一个正常点要先复现对上）。复现不上、且原因在原文没写清设定时，记为"锚点不可用"：换锚点或转自由切口，不算草稿死因。
 - 约两成自由切口：只按真值上限余量判。
 - 出题前必读：`~/projects/personal-ai-workflow/skills/idea-funnel/METHODS.md`、[ABSTRACTION.md](ABSTRACTION.md)、[AFDM_LANDSCAPE.md](AFDM_LANDSCAPE.md)、STATE.md 的"待办与开放线索"、[否定台账](../.trellis/tasks/09-22-tf-production-gap-audit/research/discovery_negative_results_ledger.md)、research-assets/index.md。已在做或 Eric 已定的事不重提（以 STATE 为准）。
 
@@ -35,7 +35,7 @@
 - 上 deinlab 前交另一家族的模型做 ≤3 分钟快检：基线是否按 GATES 第 1 节配平；有没有失锁坏基线；有没有偷读真 σ²、真比特或真发射符号；随机数是否对齐、跨帧回声是否用了线性卷积；正负号和能量归一。指出的符号错误必须用 5 行数值玩具复算确认。
 
 ## 记录与教训（旧「失败反思与提炼」）
-- 每丢一个草稿、杀一张卡，当场往本 runner 的 `runs-*.md` 写一行教训并提交。
+- 每丢一个草稿、杀一张卡，当场往本 runner 的 `runs-*.md` 写一行教训并提交。有探针数字的草稿，另在 [dropped.md](dropped.md) 记一行（日期、runner、标题、死因、探针路径），查重时与看板一起查。
 - 在 ≥2 张不同卡上重复出现的教训，写进 LESSONS.md：一行一条，附证据卡号和命中次数；受大小上限约束，加一条就删或合并一条。
 - 要改协议或本文件的教训，写进 runs 的"规则候选（待 Eric）"，由 Eric 批。
 
@@ -47,11 +47,11 @@
 - 标题 ≤26 个汉字，`funnel.py` 会检查。
 
 ## 在哪里跑（旧同名节）
-- runner、工作树、模型分工和本轮任务都写在当轮提示 `prompts/round-<n>.md` 里；当轮提示不得重写门槛。
-- 远程运行遵守项目 CLAUDE.md：在 deinlab 的 `/data/guoyikun/tmp/funnel_<runner>_r<n>/` 下，用 `g_funnel_*` 命名 tmux，跑 GPU 前先看 `nvidia-smi`，整机留约 16 核。本机只做 ≤30 秒的估算。
+- runner、工作树、模型分工和本轮任务都写在当轮提示 `prompts/round-<n>.md` 里；当轮提示不得重写门槛。开轮从 main 同步规则文件、`cards/` 和当轮提示，不单取 BOARD.md（它由 cards 生成），再在本分支跑 `funnel.py board`。
+- 远程运行遵守项目 CLAUDE.md：在 deinlab 的 `/data/guoyikun/tmp/funnel_<runner>_r<n>/` 下，用 `g_funnel_*` 命名 tmux，跑 GPU 前先看 `nvidia-smi`，整机留约 16 核。本机只做 ≤30 秒的估算。草稿在杀与留之间、本机精度分不清时，可在 deinlab 跑一次 ≤10 核分钟的探针（不需卡片和快检，记在 runs 里）；它只决定建不建卡，不作通过的证据。
 - 跨家族评审：L2 前的第 6 步查新和 L2 后的第 8 步终审都交另一家族的模型；同家族兜底只能 KILL 或 REVISE。具体派给谁见当轮提示。
 - 镜像 `Ericjiang2/afdm-sp`：每轮开始前由 Claude 运行 `sync.sh`；云端只写 `funnel/*` 分支上的 `ideas/`。
-- 每张卡的第一行筛选记录写明赛道和账本（`[传统-纯通信] 账本：…`）。
+- 每张卡的第一行筛选记录写明赛道和账本（`[传统-纯通信] 账本：…`）。账本建卡时写死；事后换账本按收窄处理（GATES §5：交 Eric，每卡一次）。
 
 ## 工具（旧「第 7 轮原生工具链」）
 - 文献检索：`python3 ~/projects/personal-ai-workflow/skills/idea-funnel/scripts/search_papers.py --query "<关键词>" --start-year 2022 --end-year 2026 --max-papers 10 --sources open_alex crossref`；要查预印本时加 `arxiv`。
