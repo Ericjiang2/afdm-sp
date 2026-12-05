@@ -466,3 +466,102 @@
 1. **小基数离散分箱/映射题须在爬山之外补做精确对称商集穷举与单比特位基线（源自 `I-20261204-m02`）**：`FUNNEL.md` 现要求离散构造题跑爬山或 `evolve_cli.py`，但对 `8-PAM → 2 箱`（仅 `35` 种等大小分箱）这类低维映射，模拟退火仍可能漏掉中位分箱，且只测高位 `MSB` 易漏掉不加异或编码的原始最低位 `RawLSB`。建议在 `LESSONS.md` 第 14 条并入：“小规模离散分箱（等价类 $\le 10^4$）直接穷举全局最优，并对全部单比特位 `MSB/CSB/LSB` 做单因子对照。”
 2. **模拟前端/脉冲成形相关题首轮探针禁用理想砖墙低通或离散 `sinc(\beta=0)`（源自 `I-20261204-m01` 与 `d6 / d8e`）**：理想砖墙截断会把因果模拟滤波器在 `+35 dB` 强杂波下的代数阻带尾巴掩盖为零（造成 `m01` 假带状稀疏优势），而离散 `sinc(\beta=0)` 会制造慢衰减假泄漏（造成 `d6` 假双窗增益）。建议规定凡涉及滤波、子带、去斜率或保护带泄漏的探针，第 1 个脚本即须采用因果有限阶 IIR/FIR 或滚降 $\beta \ge 0.2$ 连续脉冲。
 3. **`检出率@等虚警` 账本与 GATES §1 无限算力全模板钢人的张力说明（详见 `r22/m_summary.md` 规则别扭处）**：当对手被免费赋予全波形精确前向 `NOMP + ECA/DPSS + R3 双线性 EM-OAMP` 而不计其 `O(MN^3)` 或高维字典算力代价时，固定发射波形下的接收端改进几乎必然被压缩在奈曼–皮尔逊似然上界 `5 pp` 以内；若某新接收算法将上述满配钢人提速 `5×–20×` 同时保持检出率不掉，建议允许在建卡前按探针实测从 `检出率` 直接转挂 `传统算力` 账本，避免算力贡献在纯检出率账本下被判零增益。
+
+
+---
+
+# 第 24 轮运行记录（runner `m` · 2026-12-05）
+
+- **开轮时间与环境**：`2026-12-05 14:05:39 CST`；工作树 `afdm-funnel-m`（分支 `runner-m`）；模型 `Gemini 4 Carbon (High)`；跨家族评审固定使用只读 `codex -C /tmp exec --sandbox read-only -m gpt-6.2-sol`；远程服务器 `deinlab`（目录 `/data/guoyikun/tmp/funnel_m_r24/`，会话前缀 `g_funnel_m_r24`，并发上限 `≤ 20` 核，开轮检查负载 `0.13` / 128 核、`RTX 4090` 空闲）。
+- **本轮规则变化核对与分工目标**：
+  1. 主攻账本为 **`检出率（等虚警）`**（A 档 `≥ +8 pp / ≥ +5 pp`，CI 半宽 `≤ 2.0 pp`；S 档 `≥ +15 pp / ≥ +10 pp`），同时开放 **`性能（SNR）`** 账本（12-05 下调至 A 档 `≥ +0.50 dB / ≥ +0.25 dB`，CI 半宽 `≤ 0.125 dB`）及其他未封存开放账本。
+  2. 停放卡复审 `0` 项入围，旧判决与封存线索零触碰；若本轮仍无 A 档通过，末节记 GATES §6 连续无 A 第 `2` 轮。
+  3. **预算与出题配比计划**：不限时运行直至满足停轮条件或剩余方向经量化评估不值得继续；起始输入维持约 `80%` 锚定 2025–2026 已发表/最新预印本论文（先复现原图正常点、配满 GATES §1 `R1+R3` 钢人并做 GATES §3 白送真值余量夹逼）+ `20%` 自由切口；轨道覆盖 `core`、`adjacent`、`explore`（低轨卫星 / 3GPP NTN 与多天线通感占半数以上），吸收第 22 轮核心教训——避开固定单流线性高斯波形下仅补教科书 `NOMP / ECA / DPSS / R3` 即可触顶的伪缺口，聚焦**发射/收发联合空间–多普勒结构、非线性/异步耦合盲区、高机动多用户/低轨卫星可辨识度及 `+0.50 dB` 性能真缺口**。
+- **第一性原理拆解**：已独立撰写 [`abstractions/m-20261205.md`](abstractions/m-20261205.md)，随后对照 `ABSTRACTION.md` 增补第 5 节分歧说明。
+
+### Cycle 1：灵感精读、数学排雷与首轮探针（`14:06–14:22 CST`）
+
+- **深读论文（全文核对公式与设定，共 10 篇 2025–2026 文献）**：
+  1. `Darabi, Liesegang, Grossi & Buzzi (arXiv:2604.18056v2, Sep 2026, SPAWC'26)`：无蜂窝 `OFDM-ISAC` 三维双基地多普勒 `PSO-GLRT` 检测（忽略杂波与跨对双基地时延差）；
+  2. `Gourar et al. (arXiv:2609.14030v1, Sep 2026)`：饱和功放 `Rapp` 模型下 `AFDM` vs `OFDM` 模糊函数与 `CFAR` 检测；
+  3. `He, Wang, Tao & Sun (arXiv:2506.07019v1)`：多站无前传被动 `MIMO-ISAC` 渐近 `GLRT`（Eq. 29 非中心参数 $\kappa$ 谱分解，显式忽略杂波）；
+  4. `Salman, Björnson & Demir (arXiv:2512.02153v1, Dec 2025)`：收发硬件失真与强杂波耦合下的 `ISAC` 预编码；
+  5. `Rang Liu, Ming Li, Swindlehurst, Franchi & Schober (arXiv:2607.05119v1, Jul 2026)`：双色散多用户下行 `MIMO-AFDM ISAC` 的 `WMMSE-MM` 波束成形（无杂波模型，Eq. 28 采用全维 $N_t N_r$ 白化能量检测）；
+  6. `Zhou, Zhou, Shi, Zilong Liu & Fan (arXiv:2611.40874v1, Nov 2026)`：信号相关干扰下 `MIMO` 多功能雷达通信 `GP-ADMM` 联合波形与接收滤波；
+  7. `Sun, Liu, Tian, Wenjin Wang & Shi Jin (arXiv:2607.25562v1, Jul 2026)`：多低轨卫星无蜂窝 `OTFS` 上行分层 `FBS` 联合信道估计与数据检测（`JCEDD`）；
+  8. `Xu, Xiao, Pei Xiao, Wen & Jiang (IEEE TCOM 2025)` 与 `Ding, Xiao, Pei Xiao & Jiang (IEEE TVT 2026)`：低轨卫星免授权 `AFDM-GF-RA` 活跃用户与数据联合检测；
+  9. `Cheng, Lv, Cao, Wang & Peng (arXiv:2608.03293v1, Aug 2026)`：低轨卫星 `CP-OTFS` 多普勒斜视（`DSE`）信道重建；
+  10. `Mirabella, Rou, Di Viesti, de Abreu & Vitetta (IEEE JSAC Nov 2026, 10.1109/jsac.2026.3751260)`：连续时间 `AFS` 框架下脉冲成形、带外辐射与硬件失配分析。
+- **前置第一性原理排雷（省去 4 个必死伪切口，不写凑数探针）**：
+  - ① 上行/双基地饱和功放失真若通信端已过 `R3` 零误帧译码门限，接收端可用已知重编码符号构造 3 阶/5 阶 `Hammerstein` 字典交替最小二乘消除非线性杂波（`Korpi TWC'14` 先例）；
+  - ② 单站超循环前缀（Beyond-CP）跨块杂波在已知全发射流下可由时域线性卷积 `ECA/NOMP` 钢人直接减除（且邻近停放卡 `c49`）；
+  - ③ 芯片级 `RRC` 成形在符号率采样下的带边分数时延零点可由经典 $T_s/2$ 分数间隔均衡（`Gitlin & Weinstein 1981`）消除；
+  - ④ `Zhou Nov'26` 单站已知波形下的少量点杂波经 `MVDR/ECA` 投影后仅损 $O(G/(N_R N)) < 0.1\text{ dB}$。
+- **聚焦真缺口方向**：必须在**发射端空间/波形自由度直接决定目标输出信噪比或通信可达率（接收端即使给真值/精确 NP 检测也救不回发射损失）**、**免授权/双基地未知符号未过香农切集门的联合检测**、或**多低轨卫星/高机动 `MIMO` 性能账本（`+0.50/+0.25 dB`）**上做实测探针。
+- **补充前置排雷（2 条经典跨领域先例拦截）**：
+  - ⑤ 多低轨卫星异步免授权接入直接搜 `(x, y, δt_0, δf_LO)` 四维几何流形以压低分星 Gumbel 虚警门限：去无线词检索命中经典直接定位先例 `Amar & Weiss (IEEE TSP 2004 / 2008, Direct Position Determination)`，教科书 `4D-DPD` 已取尽最大似然检测增益；
+  - ⑥ `Keskin & Wymeersch (arXiv:2610.28816, Oct 2026)` 共享本振多站相噪跨站互质时延反卷积：脱离双色散/啁啾结构的纯相噪射频校准触碰 `FUNNEL.md` 品味红线（且单站静态杂波估相噪已有 `Idrees JC&S 2026`），主动不立项。
+- **探针 `d1` 实测与结案（锚定 `Sun & Shi Jin arXiv:2607.25562 Jul 2026`、`Ding IEEE TVT 2026`、`Shen IEEE JSAC 2024 / TWC 2025`）**：
+  - **切口 `d1-B`（`检出率` 账本：3GPP 多低轨卫星视距/遮挡非对称免授权活跃用户检测，`r24/probes/m_r24_d1_multileo_jcedd_probe.py`）**：在 $U=36, K_a=8, P=4, N_r=4$、每活跃终端仅对 `1–2` 颗星视距而其余星受 `-14 dB` 遮挡加 `3.5 dB` 远近效应下，朴素跨星能量和 `Pd@Pfa=0.02` 虽仅 `25.4% / 30.1% / 33.0%`（`SNR_LOS = -5/-3/-1 dB`），但配齐 GATES §1 **逐星连续 `2D-NOMP` 串行干扰剥离 + 截断混合似然比跨星汇聚钢人**后跃升至 **`84.8% / 91.5% / 94.6%`**，距减除全部它用户真值信号的 `Genie_Oracle`（`89.8% / 94.8% / 96.7%`）仅差 **`+5.0 / +3.3 / +2.1 pp < A 档 +8.0 pp`**，当场淘汰。
+  - **切口 `d1-A`（`性能` 账本：多低轨卫星共享短导频单星空间欠定 `Nr=4 < K=6` 联合信道估计与译码，`r24/probes/m_r24_d1b..d1f`）**：首版周期 `DFT` 导频出现 `+4.0 dB` 假余量（`d1e`），追查根因系周期导频簇在多普勒移位下把奇数列 `F_12[:, 2k+1]` 精确混叠到另一用户导频列（最坏双色散互相关 `1.000`）；换用优化低互相关伪随机 `QPSK` 导频（最坏互相关 `0.498`）并配齐 `Mamandipoor` 循环牛顿精修联合多用户 `NOMP` + `6` 轮 `BCJR` 软符号重估 `R3` 钢人后（`d1f`），`UE-FER` 在 `-1.0 / +0.5 / +2.0 dB` 压至 **`0.060 / 0.013 / 0.007`**，贴近白送连续时延–多普勒真值支撑半盲上界 `GenieSupport_R3`（`0.020 / 0.007 / 0.007`）与 `True-CSI`（`0.013 / 0.000 / 0.007`），证伪“单星局部欠定卡死全局 R3”假设，记入 `dropped.md` 结案。
+
+### Cycle 2：被动多用户 MIMO-ISAC 跨层破壁探索与建卡 [`I-20261205-m01`](cards/I-20261205-m01.md)（`15:10–16:15 CST`）
+
+- **补充深读论文（8 篇 2025–2026 全文）**：`Hamad & Yanıkömeroğlu (arXiv:2611.20859v1, Nov 2026)`、`Geng et al. (arXiv:2609.30653v5, Oct 2026)`、`Yang et al. (arXiv:2607.12337v1, Jul 2026)`、`Tang et al. (arXiv:2610.23420v1, Oct 2026)`、`Jee & Andrews (arXiv:2511.15947v1, Nov 2025)`、`Song, Yu, Xu & Ng (arXiv:2511.10897v1, Nov 2025)`、`Tang, Zilong Liu & Fan Liu (arXiv:2601.01956v2, Jan 2026)`、`Kang et al. (arXiv:2611.01264v2, Nov 2026)`。
+- **前置第一性原理排雷（3 条）**：
+  - ⑦ `Geng Oct 2026` 低轨双站 `Window-Grid`：原文未补偿星历多普勒致 `Pd=43%` 属 `FUNNEL.md` 第 7 行明令禁止的裸频偏稻草人；而在已知发射全序列的主动双站下，`0.2°` 窄波束横截宽度仅 `~175 m`（星致多普勒展宽 `< 1` 格），地杂波可由时域 `ECA` 预滤除；
+  - ⑧ `Tang Oct 2026` 稀疏导频超慢时奈奎斯特速度模糊：原文令 `OFDM` 仅做零 ICI 逐子载波点除，若按 GATES §1 补齐帧内候选多普勒分支精确匹配滤波，符号内频偏同样可解慢时折叠；
+  - ⑨ 星历预补偿后的低轨宽带残余时间伸缩：终端速度 `v_UE <= 250 m/s` 在 `B=100 MHz, T=1 ms` 下径间时间伸缩仅 `0.083` 采样点（`< 0.1` 抽头），效应量级不足。
+- **探针 `d2`–`d2f`（`deinlab` 16 核实测，`r24/probes/m_r24_d2..d2f`）→ 建卡 [`I-20261205-m01`](cards/I-20261205-m01.md) 并送 `gpt-6.2-sol` Step 6**：
+  - 针对 `He, Wang, Tao & Sun (arXiv:2506.07019)` 被动多站 `MIMO-ISAC` 在强杂波（`CNR = 35 dB >> SNR_ref = 15.5 dB`）下的盲区，严格导出二阶协方差指标（`HeTao25` GLRT、线性 ECA 暗流杂波与参考热噪放大）关于 $\mathbf{W}\mapsto\mathbf{W}\mathbf{Q}$ 的右酉不变盲区及 $y_{\text{ref}}$ 多流有限字符集 MAC 容量死锁；
+  - 提出**基数-1 参考商空间杂波白化 $\leftrightarrow$ 单流盲导频重调制（`QuotWhitened+DMR`）**：`d2f` 在 $N_t=16, C=4$ 个 3 径双色散用户、连续 $2^\circ$ 杂波展宽、零真值泄漏（24 导频盲估）及对手全配白送频选杂波信道的双通道 `2ChDMR` 钢人下，三主流波形 `AFDM / OFDM / DFT-s-OFDM` 分别取得 **`54.7% / 54.7% / 55.5%`** vs 最强对手 **`4.3% / 8.2% / 5.9%`**（双向消融 `SubspaceAlign_LBFGS+2ChDMR = 1.6%–2.3%`、`QuotWhitened+LinECA = 0.0%`）。已建卡 `I-20261205-m01` 提交 `gpt-6.2-sol` Step 6 审查。
+- **[16:43 CST] `I-20261205-m01` 经 `gpt-6.2-sol` Step 6 审查（[`reviews/r24-sol-step6-m-m01.md`](reviews/r24-sol-step6-m-m01.md)，`STEP6_VERDICT: (3)`）及 `d2g/d2h` 致命夹逼检验 → 诚实置 `status: killed` 结案**：
+  - `Sol` 确认未见覆盖该信息结构的单篇同构解且两组公开痛点独立成立（`Lyu EURASIP 2022`、`Wypich Sensors 2026`），同时指出 `ActiveOracle` `32/128` 过投影、双通道秩一容量论证过强及 `d2f` 通信 `UE-FER`（`4.1%–5.4%` vs `0.1%–0.4%`）与场景先验尚未配平，预测配平通信可靠度与实际信道估计后净余量将收缩；
+  - 依审查处方在 `deinlab` 跑完 3 块连续线性卷积（`L_cp=16`）、纯导频盲 2-RX 终端接收（`UE-FER = 0.00%–0.29% ≤ 1.0%`，精确等净比特 `1,720 bits/block`）、固定 `6°` 目标扇区与精确秩 `40` `ActiveOracle_RankC`（`86.7%–87.9%`）的夹逼探针 [`r24/probes/m_r24_d2g_sol_gap_audit.py`](r24/probes/m_r24_d2g_sol_gap_audit.py) 与 [`r24/probes/m_r24_d2h_pinch_window_audit.py`](r24/probes/m_r24_d2h_pinch_window_audit.py)：理想无误差先验（`R1: -90 dB` 校准误差、`CNR=35 dB`）下 `CC_Quot+DMR = 62.1%` 确胜 `HeTao25+2ChDMR = 36.7%`（`+25.39 pp`）；但计入现实 `-25 dB` TDD 发射互易校准残差与 `±0.4°` 杂波图误差后遭遇物理剪刀差——`CNR=35 dB`（`R3`）时暗流空域零陷被 `-25 dB` 校准底限卡在 `+10 dB` 不可译残余杂波，`CC_Quot+DMR` 跌至 `17.2%` 反负于 `HeTao25/Salman25+2ChDMR`（`24.6%`，`-7.42 pp`）；降回 `CNR=25 dB`（`R2`）虽升至 `58.2%`，对手同步涨至 `48.4%`（`HeTao25`）与 `70.3%`（`Salman25`）。
+  - **教训**：凡依赖基站发射端空间零陷压制强杂波并同时在参考天线抹除对应数据流的跨层方案，其暗流残余杂波下界被发射通道互易校准精度锁死在 $\mathrm{CNR}\cdot\sigma_{\text{cal}}^2$；立卡前必须同时核验「高 CNR 下的发射校准底限」与「低 CNR 下常规接收机的回血速度」。不长子卡、不耗 L2，立即转入 Cycle 3 新战区。
+
+### Cycle 3：新下调 `性能（+0.50/+0.25 dB）` 账本与主动/多站通感深挖及收轮判定（`16:44–17:20 CST`）
+
+- **补充深读论文（8 篇 2025–2026 全文，本轮累计精读 26 篇）**：
+  1. `Bezzetto, Castañeda Garcia, Stirling-Gallacher & Giuseppe Caire (arXiv:2612.04038v1, Dec 2026)`：多频段双站 `MIMO-OFDM ISAC` 扩展目标频域各向异性散射与融合；
+  2. `Qu Luo, Zilong Liu, Musavian, Thomos, Peng & Pei Xiao (arXiv:2607.00632v1, Jul 2026)`：单啁啾感知导频子载波（`SPS`）+ 模拟去啁啾低速 `ADC` 帧结构 `AFDM-ISAC`；
+  3. `Bachl, Ferro, Peng & Nabeel (Huawei Munich, arXiv:2610.20296v2, Oct 2026)`：低轨卫星手机直连（`Direct-to-Cell`）S 波段双极化 `2x2` 琼斯级联模型（含扫描损失、法拉第旋转、Loo 阴影多径与手机姿态）；
+  4. `Henninger, Oliveira, Saur, Grudnitsky, Thorsten Wild & Mandelli (Nokia Bell Labs, arXiv:2504.19260v2)`：`5G/6G TDD` 周期上行空洞引发的脉冲多普勒栅瓣与 `PSF-CLEAN` 检测；
+  5. `Bhalli, Rossi, Joerg Widmer & Canil (arXiv:2605.16934v1, May 2026)`：异步移动多站 `ISAC` 无外反射体多普勒估计；
+  6. `Yunnuo Xu, Yumeng Zhang, Yijie Mao, Bruno Clerckx & Kim (arXiv:2512.14287v1, Dec 2025)`：含分数时延多普勒与统计 `CSIT` 的多天线低轨卫星下行 `RSMA-OTFS`；
+  7. `Yuchen Zhang, Pinjun Zheng, Jie Ma, Henk Wymeersch & Tareq Al-Naffouri (arXiv:2502.05808v4, Jan 2026)`：双时间尺度定位辅助多低轨卫星协作波束成形（`MCRB` 与残余频偏/时偏评估）；
+  8. `Obando, Udupitiya, Saman Atapattu & Sithamparanathan (arXiv:2603.11516v1, Mar 2026)`：噪声不确定与干扰失配下 `MIMO-ISAC` 标准条件数（`SCN`）恒虚警检测。
+- **前置第一性原理与跨领域查新排雷（6 条，省去无效探针）**：
+  - ⑩ `Bezzetto & Caire Dec 2026` 多频段移动目标检测：跨频段非相干弱目标检测沿物理速度流形 $f_D^\ell = (f_c^\ell/c)v$ 做频率尺度化周期图非相干累加属经典多频雷达广义似然比；
+  - ⑪ `Qu Luo & Zilong Liu Jul 2026` 低速模拟去啁啾 `AFDM-ISAC` 强杂波折叠：虽远距杂波 $\ell_c > N_G^S/K$ 会将随机通信子载波 $n\approx N/2+K\ell_c$ 混入模拟低通滤波器通带并破坏慢时 `MTI`，但单站发收共址已知全部发射符号 $\mathbf{x}_i$，跨 $N_s=64$ 符号构造已知低通降采样字典做子奈奎斯特数字 `ECA` 即可精确消去静态杂波；
+  - ⑫ `Henninger & Wild 2025` `TDD` 周期空洞下微动地物杂波栅瓣：虽 `[-120, +120] Hz` 风摆杂波经 `800 Hz` `TDD` 梳状窗卷积会在 `±4.4 m/s` 产生强栅瓣，但在已知下行支撑 $\mathcal{T}_{\text{DL}}$ 上截取精确带限杂波协方差前 $R\approx 8$ 个间隙 Slepian 特征向量（`2 W_c T_CPI = 2.4`）做正交投影即可同步抹平主杂波与全部 `TDD` 栅瓣；
+  - ⑬ `Bachl Oct 2026` 双极化低轨直连 `2x2` 开环/延迟反馈预编码：点对点 `2x2` 酉等化与旋转星座分集已被 `Palomar TSP 2003`、`Boutros & Viterbo TIT 1998` 与 `Golden Code TIT 2005` 完整覆盖；
+  - ⑭ `Gourar Sep 2026` + `Hamad Nov 2026` 双站低轨功放饱和非线性（`OSR=4 RRC + Rapp PA`）强杂波对消：跨领域检索直接命中雷达顶刊同构先例 `Searle, Lechner & Doğançay (IEEE Trans. Radar Syst., 2024, doi:10.1109/trs.2024.3462471, "Clutter Cancellation in Passive Bistatic Radar With Transmitter Nonlinearity")` 与 `Fuchs & ten Brink (Asilomar 2024)`，按 `LESSONS.md` 规则 9 当场拦截；
+  - ⑮ `Obando & Atapattu Mar 2026` 噪声方差失配与 `Clerckx Dec 2025` 下行多用户残余干扰协方差：前者在真实距离–多普勒二维检测图中可由同帧无目标参考单元中位数 `CFAR` 直接标定噪底，后者在 `3GPP NAICS` 正交多端口 `DMRS` 下可由终端直接估出同调用户等效干扰信道。
+- **探针 `d3`–`d3c` 实测与结案（`性能` 账本：星历预补偿后双低轨卫星反向残余多普勒 `2x2` 下行空间复用，锚定 `Wymeersch arXiv:2502.05808`、`Sun & Shi Jin arXiv:2607.25562`、`Bachl arXiv:2610.20296`）**：
+  - **物理设定**：双星已完成标准星历多普勒预补偿，但高速地面/航空 `2-RX` 终端相对前向星与后向星的速度投影符号相反（叠加星间本振残差），形成单个终端本振无法同时消除的反向残余多普勒（`Sat 0: +1.35~+1.75` 周/帧，`Sat 1: -1.75~-1.35` 周/帧，3 径 `Rician K=7 dB`），在严格对齐 `12.5%` 导频开销与 `Rate-1/2 16-QAM` 下检验 GATES §3 真值余量；
+  - **排查两处仿真假象（严格执行 `LESSONS.md` 规则 1、10、15）**：`d3` 单符号频域梳状导频出现 `1.000 vs 0.000` 假象，定位系单符号梳状导频上多普勒核主对角线恒为常数 $D_N(\nu)$ 与复增益完全简并不可观；`d3b` 改配多符号/保护窗导频后仍存 `0.776` 地板，按规则 15 过无噪保护带泄漏门抓出两处根因：① `DAFT` 正向时延 $+d$ 的移位方向为 $m \equiv (k + \nu - 2Nc_1 d)\bmod N$（负号使 `k=4` 导频径落入末端数据区），② 等距半帧双簇 `TDKD` 在 `|\nu|>1.0` 周/帧发生半帧奈奎斯特相位混叠；
+  - **六臂公平终测（[`r24/probes/m_r24_d3c_guard_sign_verify.py`](r24/probes/m_r24_d3c_guard_sign_verify.py)，`deinlab` 16 核，`N=256, N_fr=128`，无噪保护带泄漏 `5.707e-14`）**：虽然标准 `3GPP` 双 `DMRS` 线性插值 `NR_2DMRS_Lin = 1.0000` 及带符号内数据 `ICI` 污染的 `NR_2DMRS_NOMP_R3 = 0.8789`（`15 dB`）失锁，但配齐等 `12.5%` 开销的**非均匀三簇时域保护导频 `Kannu-Schniter TDKD3 + 2D-NOMP + 3 轮 R3 全矩阵 MIMO-PIC` 钢人**后，`9/11/13/15 dB` 处 `FER` 直接压至 **`0.9219 / 0.4219 / 0.1914 / 0.0859`**（优于同开销符号对齐 `AFDM_EP_NOMP_R3` 的 `0.8750 / 0.4414 / 0.2305 / 0.1406`），紧贴已知真信道上界 `NR_OFDM_TrueCSI`（`0.8008 / 0.3242 / 0.1133 / 0.0312`，差距约 `0.6–0.7 dB` 且由经典 `Kannu-Schniter TSP 2007` 非均匀保护簇直接取到，无需新算子）。记入 [`dropped.md`](dropped.md) 诚实淘汰。
+
+---
+
+### 第 24 轮停轮判定、20 篇目标期刊门校准与 GATES §6 健康读数（`17:20 CST`）
+
+1. **停轮理由（按 `SKILL.md` 停轮前双核验）**：
+   - **账本与层覆盖核验**：本轮 runner `m` 横跨 `3` 个独立物理层（多星上行免授权/共享导频层、被动多用户空域–流商空间预编码与重调制层、星历预补偿后双星下行反向多普勒 `MIMO` 层）与两个开放目标账本（主账本 **`检出率`** 与新下调 **`性能 +0.50/+0.25 dB`**），累计精读 `26` 篇 2024–2026 核心文献、运行 `14` 个 `deinlab` 探针脚本并完成 `1` 次 `gpt-6.2-sol` Step 6 审查。
+   - **20 篇 2025–2026 目标期刊/预印本论文门校准（若送入本漏斗各死于哪道门）**：对本轮精读的 `20` 篇代表作（`He & Tao 2506.07019`、`Salman 2512.02153`、`Rang Liu & Schober 2607.05119`、`Qu Luo & Zilong Liu 2607.00632`、`Park TAES 2025`、`Hamad 2611.20859`、`Geng 2609.30653`、`Siyi Tang 2610.23420`、`Shuntian Tang 2601.01956`、`Darabi SPAWC'26`、`Gourar 2609.14030`、`Sun & Shi Jin 2607.25562`、`Ding TVT'26`、`Cheng 2608.03293`、`Jee & Andrews 2511.15947`、`Bezzetto & Caire 2612.04038`、`Bachl 2610.20296`、`Wild 2504.19260`、`Clerckx & Mao 2512.14287`、`Wymeersch 2502.05808`）逐篇对表可见：约半数依赖未配 `R1/R3` 或忽略经典雷达/同步工具的弱基线（如 `Geng` 未做星历预补偿、`Siyi Tang` 与 `Wymeersch` 用零 `ICI` 点除、`Wild` 未配间隙 Slepian/NOMP、`Sun` 未配联合连续 `NOMP+R3`），另半数建立在无杂波、无限精度互易校准或接收端白送干扰协方差的理想先验之上（如 `He & Tao`、`Rang Liu`、`Clerckx`、`Bachl`）。一旦同时锁死 **GATES §1 满配教科书钢人（`NOMP / ECA / Slepian / TDKD + R1 + R3`）** 与 **现实射频校准/协议先验（如 `-25 dB` 发射互易校准误差）**，本战区纯信号处理改良空间被两头夹平，继续盲刷同类切口的边际期望收益已趋近零，据此停轮收尾。
+2. **GATES §6 本轮健康读数（runner `m` 分支独立口径）**：
+   - **进卡数**：**`1` 张**（[`I-20261205-m01`](cards/I-20261205-m01.md)）——按输入类型拆分：**锚定论文 `1` 张 / 自由切口 `0` 张**（另建卡前有探针数字丢弃草稿 **`3` 项**：锚定论文 `3` 项 / 自由切口 `0` 项，均记入 [`dropped.md`](dropped.md)）。
+   - **死因分布**：
+     - 卡片级（`1` 张）：Step 6 判 `(3)` 后在等通信可靠度与现实 `-25 dB` 发射互易校准误差下遭遇高/低 `CNR` 物理剪刀差、有效工作窗口闭合（`1` 张，`I-20261205-m01` → `killed`）；
+     - 建卡前探针草稿级（`3` 项）：配满 GATES §1 教科书钢人（连续 `2D-NOMP` / 非均匀保护簇 `TDKD` + `R3` 软反馈）后距白送真值上界余量不足账本门槛或由经典导频结构直接闭合（`3` 项：`d1-B`、`d1-A`、`d3c`）。
+   - **死前耗时**：
+     - `d1-B`（多星免授权 `AUD`）：约 `28 min`（L1 探针当场淘汰）；
+     - `d1-A`（多星欠定共享导频 `JCEDD`）：约 `45 min`（排查周期导频混叠后 L1 探针淘汰）；
+     - `I-20261205-m01`（被动多用户商空间通感）：约 `95 min`（含多波形探针、建卡、`Sol` Step 6 审查及 `d2g/d2h` 致命夹逼结案，未进 L2 省下全部正式核时）；
+     - `d3c`（双星反向多普勒 `2x2` 下行）：约 `36 min`（排查单符号不可观与 `DAFT` 移位符号后 L1 探针淘汰）。
+   - **A 档通过数**：**`0`**（runner `m`）。
+   - **S 档通过数**：**`0`**（runner `m`）。
+   - **GATES §6 连续无 A 轮次注记**：第 22 轮无 A 通过（第 1 轮），第 23 轮为校准轮不计入 §6；本第 24 轮 runner `m` 为 `0` A 通过——若五条并行线（`f, g, h, k, m`）合流后全轮合计仍无 A 通过，则记 **GATES §6 连续无 A 第 `2` 轮**。
+3. **规则候选（待 Eric）**：
+   - 建议在 `LESSONS.md` 增补（合并入现有规则 6 或 14）：*「依赖发射端空间零陷压制强杂波或强干扰的跨层方案，立卡前须注入现实 `-25 dB` 级 TDD 射频互易校准误差并同测中、高两档干噪比，防止理想无限深零陷制造温室假增益。」*

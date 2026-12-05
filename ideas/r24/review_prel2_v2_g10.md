@@ -1,0 +1,28 @@
+**暂缓启动 50 帧留出实验。** 我核对了本地脚本的 MD5 校验值，与 v2 开发摘要一致。用该脚本重算开发集判决，也复现了 `PASS_PRIMARY=True`。这个结果暴露了核心问题：论文基线 **0/10 帧满足硬约束**，主判决仍把它计为同精度算力胜利。本次复核仅使用已有开发数据和合成输入。
+
+## 1. 首轮八项复核
+
+1. **冻结版本与种子隔离 — `STILL BLOCKED`。** 默认入口已改为 50 帧，正常运行下开发、留出和范围实验的种子互不重叠。预注册也已把“已收集 50 帧”改为将来时。本地 `runner-g` 上脚本、预注册和开发摘要仍未被 Git 跟踪，无法核实所称的冻结提交。样本数限制使用 `assert`，会在 Python 的 `-O` 优化模式下被移除。预注册的门槛种子清单还漏了新增的 `104`。未发现留出数据泄漏的证据。 [样本数入口](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:1580) · [新增门槛种子](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:1160)
+
+2. **P1 同精度算力对照 — `STILL BLOCKED`。** 论文对照仍用允许对手不可行的配对，且只要求本方法的可行率不低于对手。开发集的 `0/10` 仍得到 P1 和 S 档速度标志为真。角度误差只设单侧 `−0.20 dB` 底线，也未执行账本规定的 `±0.20 dB` 同精度比较。分裂对照仍固定用较慢的 `o10_a15`。v2 中 `o6_a10` 同为 `10/10` 可行，快 **79.4 ms**，角度误差下界还低 **0.111 dB**，两项均占优。 [P1 判决](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:1435) · [正式门槛 §4](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/GATES.md:28)
+
+3. **P2、开发闸门和退出顺序 — `STILL BLOCKED`。** 单比特修复的胜率已退出 P2。固定归一化波形时，角度误差下界之比可以换算为等效感知信噪比。P2 的数值条件与预注册一致，入口检查失败和主判决失败也都会在范围实验前返回。剩下的问题是，同尺寸开发闸门复用了有缺陷的 P1，且留出入口没有检查同版开发闸门是否通过。现有入口只要赛前自检通过就会生成留出帧。 [开发闸门](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:1555) · [留出入口](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:1580)
+
+4. **论文复现与初始化 — `STILL BLOCKED`。** 各臂已共享静态起点，论文臂也恢复了首轮惩罚参数更新。正常点检查仍只要求时域建设性干扰约束带来更小的最大违约，并未核对图 1 的残差和违约曲线，或图 2 的性能量级。开发摘要里论文臂的最终分裂残差为 **0.862**，平均符号错误率为 **`2.59e-4`**，检查仍通过。预注册还把正常点写成 `16/64/4`，脚本与原文均为 `8/32/2`。频域加速投影梯度仍可在达到原文要求的驻点容差前因预算耗尽而返回。 [正常点检查](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:1222) · [Huang 原文 §§3.2、4](https://arxiv.org/html/2609.36745v1#S4)
+
+5. **分裂和无分裂对照的实现与预算 — `STILL BLOCKED`。** 首次可行预算、初始修正和步长扩大已对齐。投影提前退出也确实返回刚检查过的点，首轮反例的违约从 `1.49e-4` 降到 `2.35e-5`。但分裂臂每轮固定衰减对偶修正，本方法按候选接受结果及方向幅度缩放。分裂臂还会用未接受的候选重加权，并在固定 10 或 15 步后结束频域子问题。缓存更新和共轭未见错误。`o10_a15` 的最终分裂残差中位数为 **59.4**，远高于代码停止阈值 `1e-3`，因此不能当作已收敛分裂对照。投影耗尽迭代时也未报告是否达到容差。 [分裂更新](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:616) · [投影退出](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:720) · [本方法更新](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:1017)
+
+6. **BitFlip 单比特贪心 — `STILL BLOCKED`。** 前 32 个候选都无法改进时，代码现在会继续扫描，修掉了首轮的提前停止。傅里叶矩阵构造也计入耗时。但只要前 32 个中有下降步，代码就可能错过全邻域最优翻转。合成例中，短名单最优损失为 `0.405`，第 33 位可降到 `0`。开发集 50 个符号最多翻转 77 次，确实未触及 400 次上限。留出路径仍未记录退出原因，预算耗尽时无法签发局部极小证据。 [单比特扫描与退出](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:858)
+
+7. **奇异值、非有限值和有效配对 — `STILL BLOCKED`。** 首轮的端射奇异例和全 `NaN` 波形已正确处理。配对种子会核对，主判决也要求至少 45 个有效配对。剩余问题是，记录仍用 `> 0` 代替有限性检查，正无穷可计为有效。重采样会拒绝非有限输入，但原始记录与汇总仍可能把它传到严格 JSON 写出，导致结果文件只写一部分。正常点检查也会直接比较可能为 `None` 的角度误差下界。 [有效性判定](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:1300) · [严格写出](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:1691)
+
+8. **宽带、近目标和归因 — `STILL BLOCKED`。** 宽带核开销已计时，梯度差分相对误差为 `7.8e-11`，角度信息矩阵对角项也与宽带核吻合。近目标的 `6° / 0.25 µs / 40 Hz` 设置正确，合成帧返回有限下界。宽带物理模型仍有两处硬冲突。阵列相位按 **15.873 MHz** 间隔生成，时延相位按 **15.625 MHz** 生成。代码给出的有效符号长仅 **64 ns**，目标往返时延为 **300–600 ns**，却没有循环前缀或跨符号回波，模型中的时延每 64 ns 重复。归因实验已统一初始化，其两因素对照比较的是整套帧级谐波策略。高负载结果也只能给出所测求解器的可行率。 [宽带频率和时延](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:128) · [回波模型](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:268) · [对照配置](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:1504)
+
+## 2. 新增阻断
+
+- **P2 新增的“快于最快可行分裂对手”主张漏掉了一个已知对手。** 预注册自己的扫描给出 `rho0=10, o=6, a=10` 为 **90.5 ms**，比主方法的 **104.5 ms** 更快。我用同一 v2 脚本在已有开发帧上确认该配置 **10/10** 满足硬约束。这里的时间来自预注册，本地探针只核验可行性。P2 选的是 **214.1 ms** 的配置。若要排除 90.5 ms 这个点，必须先冻结对所有配置都适用的质量准入规则。 [开发扫描](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/PREDICTIONS_I-20261205-g10.md:26) · [P2 对手选择](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:1465)
+- **预注册把连续参考升级成了有证书的上界。** 代码用有限步数优化的是谐波代理目标，按代理值接受候选，并允许最大违约达到 `1e-3`。它给出一个近似连续参考点，无法认证真实角度误差下界的连续最优值。预注册的“距上界 `1.14 dB`”因此没有依据。类似地，小规模混合整数求解记录 `status=1`，只提供限时找到的可行解，预注册却称为最优性证书，并把实际的 `Ns=8` 写成了 `Ns=4`。 [连续参考](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:764) · [混合整数检查](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-g/00_Inbox/AFDM-channel-estimation/ideas/r24/l2_I-20261205-g10.py:1186)
+
+## 3. 最终判决
+
+**`BLOCK — FIX FIRST`**
