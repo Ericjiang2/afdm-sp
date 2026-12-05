@@ -1,0 +1,86 @@
+[0/4] Running machine-precision unit self-tests (v2 post-audit)...
+  Unit tests PASSED: {"err_c_ds_kw": 3.2400009975138957e-16, "err_g_ds_kw": 2.4078670462878024e-15, "err_g_ds_pub": 3.776915669074706e-15, "ss_ub_valid": true, "ss_ub_ratio": 1.0528477425648848, "err_central_fd": 2.1815785552330876e-09, "err_ud_u": 9.163421577770948e-14, "err_ud_d": 2.2658037997800435e-13, "err_ud_flat_d": 1.0050545910517651e-16, "err_pt_fast_naive": 1.9257216038104106e-16}
+
+[1/4] Exp 1: Published Lin'26 Exact Reproduction & Attribution (16x16, K=4, L=20, n=20)...
+  Exp1 block 5/20: Pub=4789.9ms, KW=39.0ms, SS=78.5ms, DS=31.1ms
+  Exp1 block 10/20: Pub=3706.7ms, KW=53.0ms, SS=73.6ms, DS=47.8ms
+  Exp1 block 15/20: Pub=3995.2ms, KW=37.5ms, SS=73.1ms, DS=26.7ms
+  Exp1 block 20/20: Pub=4535.5ms, KW=55.6ms, SS=105.5ms, DS=39.0ms
+  Exp1 Speedups: {"DS_vs_Pub_Lin26": {"point": 140.03557553436065, "ci_lo": 121.31524420715964, "ci_hi": 165.30021951337375, "gmean": 147.93461122345076, "base_mean_ms": 4429.697181936353, "prop_mean_ms": 31.632655952125788}, "DS_vs_Pub_Lin26_cold": {"point": 138.89192440957996, "ci_lo": 120.41727325662757, "ci_hi": 163.7433759069215, "gmean": 146.55529170144717, "base_mean_ms": 4429.697181936353, "prop_mean_ms": 31.893122661858797}, "DS_vs_KW_Batch": {"point": 1.2824789414452407, "ci_lo": 1.2231043513670254, "ci_hi": 1.3468222928535631, "gmean": 1.3087340883296006, "base_mean_ms": 40.56821512058377, "prop_mean_ms": 31.632655952125788}, "DS_vs_SS_MMCF": {"point": 2.440816764089952, "ci_lo": 2.2187418928541764, "ci_hi": 2.714504112440843, "gmean": 2.5621835173400234, "base_mean_ms": 77.20951694063842, "prop_mean_ms": 31.632655952125788}}
+
+[2/4] Exp 2: Full-Scale Attribution S1..S6 (n=40 per scale)...
+  S1_16x16_L20_e2     : DS= 38.12ms | vs KW= 1.32x [1.24, 1.40] | vs SS= 2.32x [2.13, 2.56] | nCRB=-5.88dB feas=1.00
+  S2_16x16_L20_e3_r85 : DS= 23.20ms | vs KW= 1.38x [1.30, 1.47] | vs SS= 4.33x [3.83, 4.94] | nCRB=-7.83dB feas=1.00
+  S3_16x32_L32_e2     : DS= 28.73ms | vs KW= 1.78x [1.67, 1.91] | vs SS= 2.85x [2.62, 3.14] | nCRB=-7.29dB feas=1.00
+  S4_16x64_L64_e2     : DS= 25.26ms | vs KW= 2.76x [2.53, 3.05] | vs SS= 3.56x [3.22, 4.00] | nCRB=-9.63dB feas=1.00
+  S5_32x64_L64_e2     : DS= 44.66ms | vs KW= 6.48x [6.01, 6.99] | vs SS= 3.88x [3.60, 4.17] | nCRB=-7.31dB feas=1.00
+  S6_32x64_L128_e2    : DS= 39.69ms | vs KW= 5.89x [5.51, 6.26] | vs SS= 4.69x [4.34, 5.05] | nCRB=-9.63dB feas=1.00
+
+[3/4] Exp 3: Finite-Frame Power Allocation & 1-Bit Arcsin Breakdown (seeds=20, MC=1000)...
+  [8x8_L16   rho=0.00 30dB] EqWF=-6.68dB(MC:-6.66, 2.30ms) | LinOpt=-6.65dB(MC:-6.65) | TDES=-5.15dB(MC:-5.18) | QU_conc=-4.78dB | Gain vs LinOpt=+0.02dB, vs TDES=+1.52dB
+  [8x8_L16   rho=0.50 30dB] EqWF=-7.05dB(MC:-7.02, 2.28ms) | LinOpt=-6.99dB(MC:-6.99) | TDES=-5.15dB(MC:-5.12) | QU_conc=-4.78dB | Gain vs LinOpt=+0.06dB, vs TDES=+1.90dB
+  [8x8_L16   rho=0.85 30dB] EqWF=-8.24dB(MC:-8.27, 2.28ms) | LinOpt=-7.18dB(MC:-7.16) | TDES=-5.10dB(MC:-5.05) | QU_conc=-4.78dB | Gain vs LinOpt=+1.06dB, vs TDES=+3.13dB
+  [8x8_L16   rho=0.95 30dB] EqWF=-8.68dB(MC:-8.70, 2.29ms) | LinOpt=-7.33dB(MC:-7.31) | TDES=-5.05dB(MC:-4.97) | QU_conc=-4.78dB | Gain vs LinOpt=+1.35dB, vs TDES=+3.63dB
+  [16x16_L20 rho=0.00 30dB] EqWF=-5.33dB(MC:-5.33, 2.41ms) | LinOpt=-5.33dB(MC:-5.33) | TDES=-4.87dB(MC:-4.86) | QU_conc=-4.76dB | Gain vs LinOpt=+0.00dB, vs TDES=+0.46dB
+  [16x16_L20 rho=0.50 30dB] EqWF=-5.82dB(MC:-5.83, 2.44ms) | LinOpt=-5.84dB(MC:-5.85) | TDES=-4.93dB(MC:-4.91) | QU_conc=-4.76dB | Gain vs LinOpt=-0.02dB, vs TDES=+0.89dB
+  [16x16_L20 rho=0.85 30dB] EqWF=-7.46dB(MC:-7.46, 2.36ms) | LinOpt=-7.33dB(MC:-7.32) | TDES=-4.78dB(MC:-4.79) | QU_conc=-4.76dB | Gain vs LinOpt=+0.13dB, vs TDES=+2.68dB
+  [16x16_L20 rho=0.95 30dB] EqWF=-8.68dB(MC:-8.61, 2.43ms) | LinOpt=-7.44dB(MC:-7.43) | TDES=-4.96dB(MC:-4.97) | QU_conc=-4.78dB | Gain vs LinOpt=+1.24dB, vs TDES=+3.72dB
+
+[4/4] Exp 4: Fair Point-Target PT Collapse & L=64 AFDM/OFDM 1-Bit TD ISAC Solve...
+  PT_16x16_L20 (n=40): Naive=10.92ms vs Fast=0.1025ms (106x), max_err=2.08e-15
+  PT_16x32_L32 (n=20): Naive=240.26ms vs Fast=0.1071ms (2243x), max_err=8.11e-16
+  Multi-carrier L=64 AFDM 1-bit TD ISAC (n=20): 20.74ms, nCRB=-9.63dB, PAPR=1.98dB, feas=1.00
+  Multi-carrier L=64 OFDM 1-bit TD ISAC (n=20): 20.82ms, nCRB=-9.63dB, PAPR=2.04dB, feas=0.95
+
+=== FORMAL VERDICTS ===
+{
+  "c1_e1_ok": true,
+  "c1_e2_ok": false,
+  "c1_e2_details": {
+    "S1_16x16_L20_e2": {
+      "acc_ok": true,
+      "ss_A_ok": true,
+      "kw_gate_ok": false
+    },
+    "S2_16x16_L20_e3_r85": {
+      "acc_ok": true,
+      "ss_A_ok": true,
+      "kw_gate_ok": false
+    },
+    "S3_16x32_L32_e2": {
+      "acc_ok": true,
+      "ss_A_ok": true,
+      "kw_gate_ok": false
+    },
+    "S4_16x64_L64_e2": {
+      "acc_ok": true,
+      "ss_A_ok": true,
+      "kw_gate_ok": true
+    },
+    "S5_32x64_L64_e2": {
+      "acc_ok": true,
+      "ss_A_ok": true,
+      "kw_gate_ok": true
+    },
+    "S6_32x64_L128_e2": {
+      "acc_ok": true,
+      "ss_A_ok": true,
+      "kw_gate_ok": true
+    }
+  },
+  "c2_details": {
+    "eq_time_ok": false,
+    "gain_16_linopt_ok": true,
+    "gain_8_linopt_ok": true,
+    "gain_16_tdes_ok": true,
+    "gain_8_tdes_ok": true,
+    "noninf_low_rho_ok": true,
+    "mc_match_ok": true,
+    "max_mc_arc_err_db": 0.07981716820392659
+  },
+  "PASS_CLAUSE_1": false,
+  "PASS_CLAUSE_2": false,
+  "PASS_PRIMARY": false
+}
+Saved strictly valid JSON to summary_I-20261205-g01.json in 470.4s
+EXIT_CODE=0

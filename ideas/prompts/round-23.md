@@ -1,8 +1,8 @@
 # 第 23 轮：两篇论文的实测校准（Eric 2026-12-05）
 
 本轮不出题，只做门槛校准测量。协议在 `ideas/calibration/ext/replay/MEASURE_PROTOCOL.md`（提交 7a38d3e19），runner 不读。
-抽签结果：池号 10 交给 runner f（Fable），池号 22 交给 runner h（Gemini 4 Carbon high）；池号 29 是替补，由 Claude 安排。
-GATES §6 计数：本轮不出题，计不计入由 Eric 定（待定）。第 22 轮的记录还没有并进 main；本轮同步清单不含 `cards/` 和 `dropped.md`，不会覆盖分支上的记录。
+抽签结果：池号 10、22，池号 29 是替补。**Eric 12-05 改由 Claude 在会话里测，下面两段 runner 提示作废**（偏离记录见协议末节）。
+GATES §6 计数：本轮不出题，不计入（Eric 12-05）。第 22 轮的记录还没有并进 main；本轮同步清单不含 `cards/` 和 `dropped.md`，不会覆盖分支上的记录。
 
 ## runner f
 
