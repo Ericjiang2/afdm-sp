@@ -60,6 +60,7 @@
 - 漏斗第 18 轮（11-27）：`P-k-C1` 判 KILL，单链路基带神经网络关闭，bentpipe 停放（[round-18](ideas/prompts/round-18.md)；死因见 PROBLEMS 第三节）。
 - 漏斗第 19 轮（11-28–30）：m 卫星 GNN 止损，g K3 停放，h m15b02 盲分支证伪，k `P_3` 导频上限联合门未过；S1（runner f）对已发表的 Sang 方法未过 P 门，60 km/h 档还在跑（[round-19](ideas/prompts/round-19.md)、[k01 卡末条](ideas/cards/I-20261125-k01.md)、`runner-f` 的 `ideas/r19/fable/`）。
 - 11-30 漏斗 v3（任务 `11-30-funnel-v3-cleanup`）：两档目标（A＝中上 Trans，S＝惊喜），[GATES.md](ideas/GATES.md) 是唯一的门槛文件；A 档尺寸等 Eric 盲标 [30 篇](ideas/calibration/label_sheet.md) 后校准。
+- 12-05 A 档正例回测（第 21–22 轮 0 个 A 后）：Sol 盲审 10 篇正例、4 篇对照，全部未过 A，主要因为缺配满对手的读数，没有一篇因余量不足判不过；按协议判"不可靠"，门槛过高与战场饱和仍分不开（[结果](ideas/calibration/ext/replay/RESULT.md)）。
 - 第 20 轮是收口轮，不开新切口（[round-20](ideas/prompts/round-20.md)）：g 做 G2B 查新，h 做 m15b02 已知信道分支，f 写 p15 报告；A 档校准完成前不开第 21 轮。
 
 **方向（贡献框架 D1，2026-11-09 登记，Eric 认可思路）**
