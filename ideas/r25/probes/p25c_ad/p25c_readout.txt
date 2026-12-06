@@ -1,0 +1,11 @@
+CHECK4 {"rate": 3.162734948363973, "winner": [40, 1.0, 0.03], "p25a": {"rate": 3.16273, "winner": [40, 1.0, 0.03], "tolerance": 0.002}, "pass": true} 
+arm          tail_nmse tail_rate tail_train best_rate  step/s
+sangAD_h40      0.9511    2.0505     0.4532    2.3481    1.03
+sangAD_h120     0.7865    2.1645     0.4400    2.2621    2.02
+sang1f(p25b)    0.4695    2.9522     0.4706    2.9628    6.50
+sangAD_h40_minus_sang1f {"nmse": 0.4816189242821623, "rate": -0.901739004037176}
+sangAD_h120_minus_sang1f {"nmse": 0.3170358878671838, "rate": -0.7876951014862539}
+item1 {"better_by_tail_nmse": "sangAD_h120", "nmse": 0.3170358878671838, "rate": -0.7876951014862539, "outcome": "AD_WORSE"}
+h120_minus_h40 {"nmse": -0.1645830364149785, "rate": 0.11404390255092212}
+ESTad@120 - ESTn@120 (24 tuning tracks): -1.588 / -1.586 [-1.709, -1.463] dB  -> CLASSICAL_STAYS_ESTn
+C10s:ESTn@120 - sang1f (tuning tracks, report only): +0.684 / +0.656 [+0.586, +0.791] dB

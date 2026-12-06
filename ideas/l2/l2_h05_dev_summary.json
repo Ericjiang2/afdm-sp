@@ -1,0 +1,2077 @@
+{
+  "_argv": [
+    "l2_h05_fd_isac_common_lo.py",
+    "--split",
+    "dev",
+    "--workers",
+    "16",
+    "--r1-config-path",
+    "r1_h05_frozen_config.json",
+    "--out-json",
+    "l2_h05_dev_summary.json"
+  ],
+  "_config": {
+    "toy_check": false,
+    "split": "dev",
+    "workers": 16,
+    "tmp_dir": "/data/guoyikun/tmp/funnel_h_r24/l2_shards",
+    "r1_config_path": "r1_h05_frozen_config.json",
+    "dev_summary_path": "l2_h05_dev_summary.json",
+    "out_json": "l2_h05_dev_summary.json",
+    "worker_mode": false,
+    "waveform": "AFDM",
+    "f3db": 15000.0,
+    "snr_ul": 16.0,
+    "indices": "0",
+    "base_seed": 20261220,
+    "r1_cfg_file": null,
+    "pll_floop": 0.0,
+    "nu_min": 0.85,
+    "nu_max": 1.95,
+    "prior_scale": 1.0,
+    "mode_kind": "h1",
+    "arms_subset": null,
+    "shard_out": null
+  },
+  "_python": "/home/guoyikun/.conda/envs/AFDM/bin/python",
+  "split": "dev",
+  "base_seed": 20261220,
+  "frozen_r1_cfg": {
+    "dpss_rank": 1,
+    "crap_rank": 16,
+    "shehata_transfer_ul": false,
+    "limasmoudi_transfer_ul": true,
+    "keskin_dom_damp": 1.0,
+    "keskin_ind_k": 8,
+    "keskin_ind_damp": 0.85,
+    "keskin_ind_transfer_ul": true
+  },
+  "toy_and_lit_checks": {
+    "rel_jac": 1.4586503119935119e-07,
+    "rel_pll_grad": 7.482251980426978e-06,
+    "gauge_inv": 5.810981303103933e-15,
+    "crap_err": 2.3546865352843345e-15,
+    "crap_r0_diff": 0.0,
+    "keskin_normal_pt_fft_loss_db": 25.59,
+    "keskin_normal_pt_recovered_db": 27.009
+  },
+  "startup_checks": {
+    "known_csi_9db": {
+      "AFDM": {
+        "fer_mean": 0.0,
+        "ber_mean": 0.0
+      },
+      "OFDM": {
+        "fer_mean": 0.0,
+        "ber_mean": 0.0
+      }
+    },
+    "clean_afdm_9db": {
+      "n_h1": 24,
+      "n_h0_cal": 100,
+      "n_h0_val": 0,
+      "pfa_target": 0.02,
+      "arms": {
+        "HalfDuplex_TridiagUL": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00047045061540026446
+        },
+        "Oracle_GenieBSLO": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.0012142711829925745,
+          "sinr_db_mean": 27.058735677232182,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "LinSIC_DPSS_TridiagUL": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.0012142711829925745,
+          "sinr_db_mean": 26.722950969730192,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Shehata17_TDWiener_R3": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.0012142711829925745,
+          "sinr_db_mean": 26.722950969730192,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "LiMasmoudi18_JointBEM": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.0011761265385006612,
+          "sinr_db_mean": 26.734136907958646,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.0012142711829925745,
+          "sinr_db_mean": 27.058735677232193,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Keskin_IndepMulti_R3": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.0012142711829925745,
+          "sinr_db_mean": 27.058735677232193,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.0013859220832061845,
+          "sinr_db_mean": 27.058748825786697,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Abl1_ClutOnly_NoULDerot": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.0012142711829925745,
+          "sinr_db_mean": 27.058735677232193,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Abl2_IsoNoSpatialWhiten": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.0012142711829925745,
+          "sinr_db_mean": 27.058735677232193,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Abl3_NoGaugeProjection": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.0012142711829925745,
+          "sinr_db_mean": 27.058735677232193,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Prop_MultiLag_CrossLink": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.0012142711829925745,
+          "sinr_db_mean": 27.058735677232193,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        }
+      },
+      "fer_vs_best_steelman": {
+        "best_steelman_name": "LinSIC_DPSS_TridiagUL",
+        "best_steelman_fer": 0.041666666666666664,
+        "prop_fer": 0.041666666666666664,
+        "ratio_point": 1.0,
+        "ratio_ci95_vs_fixed_best": [
+          0.0,
+          1.0
+        ],
+        "ratio_ci95_min_over_all_steelmen": [
+          0.0,
+          1.0
+        ]
+      },
+      "pd_vs_best_steelman": {
+        "best_steelman_name": "LinSIC_DPSS_TridiagUL",
+        "best_steelman_pd": 1.0,
+        "prop_pd": 1.0,
+        "delta_pd_point": 0.0,
+        "delta_pd_ci95_vs_fixed_best": [
+          0.0,
+          0.0
+        ],
+        "delta_pd_ci95_min_over_all_steelmen": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "clean_ofdm_9db": {
+      "n_h1": 24,
+      "n_h0_cal": 100,
+      "n_h0_val": 0,
+      "pfa_target": 0.02,
+      "arms": {
+        "HalfDuplex_TridiagUL": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00016529345946495778
+        },
+        "Oracle_GenieBSLO": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00034965924117587224,
+          "sinr_db_mean": 27.102098224538537,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "LinSIC_DPSS_TridiagUL": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00034965924117587224,
+          "sinr_db_mean": 26.820962558165366,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Shehata17_TDWiener_R3": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00034965924117587224,
+          "sinr_db_mean": 26.820962558165366,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "LiMasmoudi18_JointBEM": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00038144644491913335,
+          "sinr_db_mean": 26.77502970705041,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00034965924117587224,
+          "sinr_db_mean": 27.102098224538548,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Keskin_IndepMulti_R3": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00034965924117587224,
+          "sinr_db_mean": 27.102098224538548,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00034965924117587224,
+          "sinr_db_mean": 27.119992651239688,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Abl1_ClutOnly_NoULDerot": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00034965924117587224,
+          "sinr_db_mean": 27.102098224538548,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Abl2_IsoNoSpatialWhiten": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00034965924117587224,
+          "sinr_db_mean": 27.102098224538548,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Abl3_NoGaugeProjection": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00034965924117587224,
+          "sinr_db_mean": 27.102098224538548,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        },
+        "Prop_MultiLag_CrossLink": {
+          "fer_mean": 0.041666666666666664,
+          "ber_mean": 0.00034965924117587224,
+          "sinr_db_mean": 27.102098224538548,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02
+        }
+      },
+      "fer_vs_best_steelman": {
+        "best_steelman_name": "LinSIC_DPSS_TridiagUL",
+        "best_steelman_fer": 0.041666666666666664,
+        "prop_fer": 0.041666666666666664,
+        "ratio_point": 1.0,
+        "ratio_ci95_vs_fixed_best": [
+          0.0,
+          1.0
+        ],
+        "ratio_ci95_min_over_all_steelmen": [
+          0.0,
+          1.0
+        ]
+      },
+      "pd_vs_best_steelman": {
+        "best_steelman_name": "LinSIC_DPSS_TridiagUL",
+        "best_steelman_pd": 1.0,
+        "prop_pd": 1.0,
+        "delta_pd_point": 0.0,
+        "delta_pd_ci95_vs_fixed_best": [
+          0.0,
+          0.0
+        ],
+        "delta_pd_ci95_min_over_all_steelmen": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "genie_headroom_snr16": {
+      "oracle_fer": 0.0,
+      "best_steelman_fer": 0.6875,
+      "headroom_fer_ratio": 88.0,
+      "oracle_pd": 1.0,
+      "best_steelman_pd": 0.015625,
+      "headroom_pd_diff": 0.984375
+    }
+  },
+  "blocks": {
+    "afdm_15khz_snr16": {
+      "n_h1": 64,
+      "n_h0_cal": 150,
+      "n_h0_val": 100,
+      "pfa_target": 0.02,
+      "arms": {
+        "HalfDuplex_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.1252884688739701
+        },
+        "Oracle_GenieBSLO": {
+          "fer_mean": 0.0,
+          "ber_mean": 0.0,
+          "sinr_db_mean": 24.917295282601472,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "LinSIC_DPSS_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.5006722993591699,
+          "sinr_db_mean": -0.7340486533922195,
+          "pd_at_pfa": 0.015625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.06,
+          "h0_val_pfa_ci95": [
+            0.0135,
+            0.1065
+          ]
+        },
+        "Shehata17_TDWiener_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49992371071101616,
+          "sinr_db_mean": 3.1544279582578856,
+          "pd_at_pfa": 0.015625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.05,
+          "h0_val_pfa_ci95": [
+            0.0073,
+            0.0927
+          ]
+        },
+        "LiMasmoudi18_JointBEM": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49986172566371684,
+          "sinr_db_mean": 0.3012086139567224,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "fer_mean": 0.6875,
+          "ber_mean": 0.2087298787000305,
+          "sinr_db_mean": 11.387956101546674,
+          "pd_at_pfa": 0.015625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "Keskin_IndepMulti_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.44189378623741227,
+          "sinr_db_mean": 5.275580541543788,
+          "pd_at_pfa": 0.015625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.5000429127250534,
+          "sinr_db_mean": -0.7603346978950276,
+          "pd_at_pfa": 0.015625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.07,
+          "h0_val_pfa_ci95": [
+            0.02,
+            0.12
+          ]
+        },
+        "Abl1_ClutOnly_NoULDerot": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.3422742790662191,
+          "sinr_db_mean": 15.341049223069017,
+          "pd_at_pfa": 0.15625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "Abl2_IsoNoSpatialWhiten": {
+          "fer_mean": 0.203125,
+          "ber_mean": 0.016805099938968567,
+          "sinr_db_mean": 17.229815878511232,
+          "pd_at_pfa": 0.859375,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Abl3_NoGaugeProjection": {
+          "fer_mean": 0.203125,
+          "ber_mean": 0.015579703234665853,
+          "sinr_db_mean": 17.30522063136071,
+          "pd_at_pfa": 0.765625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "Prop_MultiLag_CrossLink": {
+          "fer_mean": 0.1875,
+          "ber_mean": 0.015357987488556608,
+          "sinr_db_mean": 17.314758812527536,
+          "pd_at_pfa": 0.765625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.05,
+          "h0_val_pfa_ci95": [
+            0.0073,
+            0.0927
+          ]
+        }
+      },
+      "fer_vs_best_steelman": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.6875,
+        "prop_fer": 0.1875,
+        "ratio_point": 3.6666666666666665,
+        "ratio_ci95_vs_fixed_best": [
+          2.4285714285714284,
+          7.003571428571441
+        ],
+        "ratio_ci95_min_over_all_steelmen": [
+          2.4285714285714284,
+          7.003571428571441
+        ]
+      },
+      "pd_vs_best_steelman": {
+        "best_steelman_name": "LinSIC_DPSS_TridiagUL",
+        "best_steelman_pd": 0.015625,
+        "prop_pd": 0.765625,
+        "delta_pd_point": 0.75,
+        "delta_pd_ci95_vs_fixed_best": [
+          0.59375,
+          0.875
+        ],
+        "delta_pd_ci95_min_over_all_steelmen": [
+          0.578125,
+          0.859375
+        ]
+      }
+    },
+    "afdm_15khz_snr13": {
+      "n_h1": 64,
+      "n_h0_cal": 150,
+      "n_h0_val": 100,
+      "pfa_target": 0.02,
+      "arms": {
+        "HalfDuplex_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.14206019224900823
+        },
+        "Oracle_GenieBSLO": {
+          "fer_mean": 0.015625,
+          "ber_mean": 2.6224443088190418e-05,
+          "sinr_db_mean": 25.22093313338614,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "LinSIC_DPSS_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.5013207583155325,
+          "sinr_db_mean": 1.2167849517848777,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Shehata17_TDWiener_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4996352418370461,
+          "sinr_db_mean": 4.171622891340052,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "LiMasmoudi18_JointBEM": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.5007509726884345,
+          "sinr_db_mean": 1.9758968088013111,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "fer_mean": 0.953125,
+          "ber_mean": 0.3462317859322551,
+          "sinr_db_mean": 10.81792749255074,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "Keskin_IndepMulti_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4847373741226732,
+          "sinr_db_mean": 5.589137299972405,
+          "pd_at_pfa": 0.015625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4993682293256027,
+          "sinr_db_mean": 1.542927073350276,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Abl1_ClutOnly_NoULDerot": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4050675160207507,
+          "sinr_db_mean": 15.988346799807701,
+          "pd_at_pfa": 0.6875,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "Abl2_IsoNoSpatialWhiten": {
+          "fer_mean": 0.53125,
+          "ber_mean": 0.0920334909978639,
+          "sinr_db_mean": 16.827265310221875,
+          "pd_at_pfa": 0.765625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "Abl3_NoGaugeProjection": {
+          "fer_mean": 0.53125,
+          "ber_mean": 0.08808313625267013,
+          "sinr_db_mean": 16.947555341117855,
+          "pd_at_pfa": 0.703125,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "Prop_MultiLag_CrossLink": {
+          "fer_mean": 0.53125,
+          "ber_mean": 0.0886004729935917,
+          "sinr_db_mean": 16.949841562831143,
+          "pd_at_pfa": 0.734375,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        }
+      },
+      "fer_vs_best_steelman": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.953125,
+        "prop_fer": 0.53125,
+        "ratio_point": 1.7941176470588236,
+        "ratio_ci95_vs_fixed_best": [
+          1.475,
+          2.3461538461538463
+        ],
+        "ratio_ci95_min_over_all_steelmen": [
+          1.475,
+          2.3461538461538463
+        ]
+      },
+      "pd_vs_best_steelman": {
+        "best_steelman_name": "Keskin_IndepMulti_R3",
+        "best_steelman_pd": 0.015625,
+        "prop_pd": 0.734375,
+        "delta_pd_point": 0.71875,
+        "delta_pd_ci95_vs_fixed_best": [
+          0.234375,
+          0.828125
+        ],
+        "delta_pd_ci95_min_over_all_steelmen": [
+          0.21875,
+          0.828125
+        ]
+      }
+    },
+    "afdm_15khz_snr19": {
+      "n_h1": 64,
+      "n_h0_cal": 150,
+      "n_h0_val": 100,
+      "pfa_target": 0.02,
+      "arms": {
+        "HalfDuplex_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.12397247863899909
+        },
+        "Oracle_GenieBSLO": {
+          "fer_mean": 0.0,
+          "ber_mean": 0.0,
+          "sinr_db_mean": 24.725558749248968,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "LinSIC_DPSS_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.499990463838877,
+          "sinr_db_mean": 1.1326867267477605,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "Shehata17_TDWiener_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4999523191943851,
+          "sinr_db_mean": 3.3360999658457193,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "LiMasmoudi18_JointBEM": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.5009726884345438,
+          "sinr_db_mean": 2.0440037396757287,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "fer_mean": 0.5625,
+          "ber_mean": 0.1313796917912725,
+          "sinr_db_mean": 11.616187614654091,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "Keskin_IndepMulti_R3": {
+          "fer_mean": 0.96875,
+          "ber_mean": 0.3561541615807141,
+          "sinr_db_mean": 5.224696230556333,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49933008468111073,
+          "sinr_db_mean": 1.1901331294738222,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Abl1_ClutOnly_NoULDerot": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.2984508506255722,
+          "sinr_db_mean": 14.920809744018722,
+          "pd_at_pfa": 0.046875,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Abl2_IsoNoSpatialWhiten": {
+          "fer_mean": 0.125,
+          "ber_mean": 0.02025480622520598,
+          "sinr_db_mean": 17.54229567050312,
+          "pd_at_pfa": 0.765625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "Abl3_NoGaugeProjection": {
+          "fer_mean": 0.125,
+          "ber_mean": 0.019584890906316755,
+          "sinr_db_mean": 17.62466872062357,
+          "pd_at_pfa": 0.640625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Prop_MultiLag_CrossLink": {
+          "fer_mean": 0.125,
+          "ber_mean": 0.020014018156850777,
+          "sinr_db_mean": 17.618207151298794,
+          "pd_at_pfa": 0.765625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        }
+      },
+      "fer_vs_best_steelman": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.5625,
+        "prop_fer": 0.125,
+        "ratio_point": 4.5,
+        "ratio_ci95_vs_fixed_best": [
+          2.7333333333333334,
+          11.008333333333363
+        ],
+        "ratio_ci95_min_over_all_steelmen": [
+          2.7333333333333334,
+          11.008333333333363
+        ]
+      },
+      "pd_vs_best_steelman": {
+        "best_steelman_name": "LinSIC_DPSS_TridiagUL",
+        "best_steelman_pd": 0.0,
+        "prop_pd": 0.765625,
+        "delta_pd_point": 0.765625,
+        "delta_pd_ci95_vs_fixed_best": [
+          0.40625,
+          0.8597656250000014
+        ],
+        "delta_pd_ci95_min_over_all_steelmen": [
+          0.359375,
+          0.859375
+        ]
+      }
+    },
+    "ofdm_15khz_snr16": {
+      "n_h1": 48,
+      "n_h0_cal": 150,
+      "n_h0_val": 100,
+      "pfa_target": 0.02,
+      "arms": {
+        "HalfDuplex_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.11932598413182789
+        },
+        "Oracle_GenieBSLO": {
+          "fer_mean": 0.0,
+          "ber_mean": 0.0,
+          "sinr_db_mean": 25.060044412908912,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "LinSIC_DPSS_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49951683450310247,
+          "sinr_db_mean": -0.7133669445372135,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "Shehata17_TDWiener_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49952637066422545,
+          "sinr_db_mean": 3.3094829232032423,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.05,
+          "h0_val_pfa_ci95": [
+            0.0073,
+            0.0927
+          ]
+        },
+        "LiMasmoudi18_JointBEM": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.5001366849760961,
+          "sinr_db_mean": 0.48741129948175327,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.05,
+          "h0_val_pfa_ci95": [
+            0.0073,
+            0.0927
+          ]
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "fer_mean": 0.6666666666666666,
+          "ber_mean": 0.16436209439528024,
+          "sinr_db_mean": 11.982135326010573,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "Keskin_IndepMulti_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4270833333333333,
+          "sinr_db_mean": 5.710887486300147,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4982930271589869,
+          "sinr_db_mean": -0.2235097740774241,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "Abl1_ClutOnly_NoULDerot": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.2895242091343709,
+          "sinr_db_mean": 16.137832030860636,
+          "pd_at_pfa": 0.25,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Abl2_IsoNoSpatialWhiten": {
+          "fer_mean": 0.1875,
+          "ber_mean": 0.012679915573186857,
+          "sinr_db_mean": 17.928240832753673,
+          "pd_at_pfa": 0.8333333333333334,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Abl3_NoGaugeProjection": {
+          "fer_mean": 0.14583333333333334,
+          "ber_mean": 0.010744074865222256,
+          "sinr_db_mean": 17.985930586915476,
+          "pd_at_pfa": 0.6875,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "Prop_MultiLag_CrossLink": {
+          "fer_mean": 0.16666666666666666,
+          "ber_mean": 0.010677321737361406,
+          "sinr_db_mean": 18.012638811810003,
+          "pd_at_pfa": 0.6875,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        }
+      },
+      "fer_vs_best_steelman": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.6666666666666666,
+        "prop_fer": 0.16666666666666666,
+        "ratio_point": 4.0,
+        "ratio_ci95_vs_fixed_best": [
+          2.4545454545454546,
+          9.333333333333334
+        ],
+        "ratio_ci95_min_over_all_steelmen": [
+          2.4545454545454546,
+          9.333333333333334
+        ]
+      },
+      "pd_vs_best_steelman": {
+        "best_steelman_name": "LinSIC_DPSS_TridiagUL",
+        "best_steelman_pd": 0.020833333333333332,
+        "prop_pd": 0.6875,
+        "delta_pd_point": 0.6666666666666666,
+        "delta_pd_ci95_vs_fixed_best": [
+          0.4375,
+          0.9166666666666666
+        ],
+        "delta_pd_ci95_min_over_all_steelmen": [
+          0.4166666666666667,
+          0.9166666666666666
+        ]
+      }
+    },
+    "ofdm_15khz_snr19": {
+      "n_h1": 48,
+      "n_h0_cal": 150,
+      "n_h0_val": 100,
+      "pfa_target": 0.02,
+      "arms": {
+        "HalfDuplex_TridiagUL": {
+          "fer_mean": 0.9583333333333334,
+          "ber_mean": 0.12116646322856271
+        },
+        "Oracle_GenieBSLO": {
+          "fer_mean": 0.0,
+          "ber_mean": 0.0,
+          "sinr_db_mean": 24.50642038653091,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.08,
+          "h0_val_pfa_ci95": [
+            0.0268,
+            0.1332
+          ]
+        },
+        "LinSIC_DPSS_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49913538805818325,
+          "sinr_db_mean": 0.5076160369195104,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.06,
+          "h0_val_pfa_ci95": [
+            0.0135,
+            0.1065
+          ]
+        },
+        "Shehata17_TDWiener_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.500934543790052,
+          "sinr_db_mean": 1.2281075236469574,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.06,
+          "h0_val_pfa_ci95": [
+            0.0135,
+            0.1065
+          ]
+        },
+        "LiMasmoudi18_JointBEM": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4986140779167938,
+          "sinr_db_mean": 0.043920063516493656,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "fer_mean": 0.5208333333333334,
+          "ber_mean": 0.10333384192859323,
+          "sinr_db_mean": 11.2827372656982,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "Keskin_IndepMulti_R3": {
+          "fer_mean": 0.9583333333333334,
+          "ber_mean": 0.331712185942427,
+          "sinr_db_mean": 5.248781058630677,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.500282906113315,
+          "sinr_db_mean": 0.720066839316221,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.07,
+          "h0_val_pfa_ci95": [
+            0.02,
+            0.12
+          ]
+        },
+        "Abl1_ClutOnly_NoULDerot": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.2594980164784864,
+          "sinr_db_mean": 14.80795916765536,
+          "pd_at_pfa": 0.041666666666666664,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "Abl2_IsoNoSpatialWhiten": {
+          "fer_mean": 0.10416666666666667,
+          "ber_mean": 0.014069016376767366,
+          "sinr_db_mean": 16.79528282307393,
+          "pd_at_pfa": 0.7708333333333334,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Abl3_NoGaugeProjection": {
+          "fer_mean": 0.10416666666666667,
+          "ber_mean": 0.01218085647441766,
+          "sinr_db_mean": 16.86193833217332,
+          "pd_at_pfa": 0.625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "Prop_MultiLag_CrossLink": {
+          "fer_mean": 0.10416666666666667,
+          "ber_mean": 0.012381115858000204,
+          "sinr_db_mean": 16.893552862930758,
+          "pd_at_pfa": 0.6666666666666666,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        }
+      },
+      "fer_vs_best_steelman": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.5208333333333334,
+        "prop_fer": 0.10416666666666667,
+        "ratio_point": 5.0,
+        "ratio_ci95_vs_fixed_best": [
+          2.75,
+          20.0
+        ],
+        "ratio_ci95_min_over_all_steelmen": [
+          2.75,
+          20.0
+        ]
+      },
+      "pd_vs_best_steelman": {
+        "best_steelman_name": "LinSIC_DPSS_TridiagUL",
+        "best_steelman_pd": 0.020833333333333332,
+        "prop_pd": 0.6666666666666666,
+        "delta_pd_point": 0.6458333333333333,
+        "delta_pd_ci95_vs_fixed_best": [
+          0.4583333333333333,
+          0.8333333333333333
+        ],
+        "delta_pd_ci95_min_over_all_steelmen": [
+          0.4166666666666667,
+          0.8125
+        ]
+      }
+    },
+    "rob_pll_200khz": {
+      "n_h1": 48,
+      "n_h0_cal": 150,
+      "n_h0_val": 100,
+      "pfa_target": 0.02,
+      "arms": {
+        "HalfDuplex_TridiagUL": {
+          "fer_mean": 0.0,
+          "ber_mean": 0.0
+        },
+        "Oracle_GenieBSLO": {
+          "fer_mean": 0.0,
+          "ber_mean": 0.0,
+          "sinr_db_mean": 24.461849080522757,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "LinSIC_DPSS_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49568647645203945,
+          "sinr_db_mean": 1.5079552943395003,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "Shehata17_TDWiener_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.47781571050757804,
+          "sinr_db_mean": 4.350738466006079,
+          "pd_at_pfa": 0.041666666666666664,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "LiMasmoudi18_JointBEM": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4966655223273319,
+          "sinr_db_mean": 1.5626910544083223,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "fer_mean": 0.6666666666666666,
+          "ber_mean": 0.14748308920760858,
+          "sinr_db_mean": 11.491836762836376,
+          "pd_at_pfa": 0.14583333333333334,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "Keskin_IndepMulti_R3": {
+          "fer_mean": 0.9375,
+          "ber_mean": 0.36663996541552235,
+          "sinr_db_mean": 8.16847829934374,
+          "pd_at_pfa": 0.041666666666666664,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49557204251856374,
+          "sinr_db_mean": 2.151760959349801,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Abl1_ClutOnly_NoULDerot": {
+          "fer_mean": 0.4166666666666667,
+          "ber_mean": 0.024196419489370357,
+          "sinr_db_mean": 16.910557186361384,
+          "pd_at_pfa": 0.8333333333333334,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "Abl2_IsoNoSpatialWhiten": {
+          "fer_mean": 0.20833333333333334,
+          "ber_mean": 0.010156011595971926,
+          "sinr_db_mean": 17.3367614784484,
+          "pd_at_pfa": 0.9166666666666666,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "Abl3_NoGaugeProjection": {
+          "fer_mean": 0.20833333333333334,
+          "ber_mean": 0.00939311870613366,
+          "sinr_db_mean": 17.439708121732306,
+          "pd_at_pfa": 0.8541666666666666,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "Prop_MultiLag_CrossLink": {
+          "fer_mean": 0.20833333333333334,
+          "ber_mean": 0.00939311870613366,
+          "sinr_db_mean": 17.440205184715694,
+          "pd_at_pfa": 0.8541666666666666,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        }
+      },
+      "fer_vs_best_steelman": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.6666666666666666,
+        "prop_fer": 0.20833333333333334,
+        "ratio_point": 3.2,
+        "ratio_ci95_vs_fixed_best": [
+          2.125,
+          6.2
+        ],
+        "ratio_ci95_min_over_all_steelmen": [
+          2.125,
+          6.2
+        ]
+      },
+      "pd_vs_best_steelman": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_pd": 0.14583333333333334,
+        "prop_pd": 0.8541666666666666,
+        "delta_pd_point": 0.7083333333333333,
+        "delta_pd_ci95_vs_fixed_best": [
+          0.47916666666666663,
+          0.875
+        ],
+        "delta_pd_ci95_min_over_all_steelmen": [
+          0.47916666666666663,
+          0.8541666666666667
+        ]
+      }
+    },
+    "rob_fro_10khz": {
+      "n_h1": 48,
+      "n_h0_cal": 150,
+      "n_h0_val": 100,
+      "pfa_target": 0.02,
+      "arms": {
+        "HalfDuplex_TridiagUL": {
+          "fer_mean": 0.8125,
+          "ber_mean": 0.014332850167836435
+        },
+        "Oracle_GenieBSLO": {
+          "fer_mean": 0.0,
+          "ber_mean": 0.0,
+          "sinr_db_mean": 24.90825982072124,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "LinSIC_DPSS_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4934581934696369,
+          "sinr_db_mean": 0.5940761280693893,
+          "pd_at_pfa": 0.0625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Shehata17_TDWiener_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49019682636557826,
+          "sinr_db_mean": 4.975786923848014,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "LiMasmoudi18_JointBEM": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49574687213915164,
+          "sinr_db_mean": 1.512923859714195,
+          "pd_at_pfa": 0.041666666666666664,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.05,
+          "h0_val_pfa_ci95": [
+            0.0073,
+            0.0927
+          ]
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "fer_mean": 0.6458333333333334,
+          "ber_mean": 0.12998423354694333,
+          "sinr_db_mean": 13.36929707520624,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "Keskin_IndepMulti_R3": {
+          "fer_mean": 0.9583333333333334,
+          "ber_mean": 0.38265753738175157,
+          "sinr_db_mean": 6.925549913484363,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49321978944156236,
+          "sinr_db_mean": 0.8018776198646882,
+          "pd_at_pfa": 0.08333333333333333,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Abl1_ClutOnly_NoULDerot": {
+          "fer_mean": 0.9791666666666666,
+          "ber_mean": 0.1402069982707761,
+          "sinr_db_mean": 16.400715168417666,
+          "pd_at_pfa": 0.5416666666666666,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "Abl2_IsoNoSpatialWhiten": {
+          "fer_mean": 0.125,
+          "ber_mean": 0.00841089411046689,
+          "sinr_db_mean": 18.321626052454608,
+          "pd_at_pfa": 0.9791666666666666,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Abl3_NoGaugeProjection": {
+          "fer_mean": 0.08333333333333333,
+          "ber_mean": 0.008372749465974978,
+          "sinr_db_mean": 18.37325850302919,
+          "pd_at_pfa": 0.875,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Prop_MultiLag_CrossLink": {
+          "fer_mean": 0.08333333333333333,
+          "ber_mean": 0.007797401078221952,
+          "sinr_db_mean": 18.418345490194962,
+          "pd_at_pfa": 0.875,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        }
+      },
+      "fer_vs_best_steelman": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.6458333333333334,
+        "prop_fer": 0.08333333333333333,
+        "ratio_point": 7.75,
+        "ratio_ci95_vs_fixed_best": [
+          3.857142857142857,
+          33.0
+        ],
+        "ratio_ci95_min_over_all_steelmen": [
+          3.857142857142857,
+          33.0
+        ]
+      },
+      "pd_vs_best_steelman": {
+        "best_steelman_name": "CRAP_Subspace_TridiagUL",
+        "best_steelman_pd": 0.08333333333333333,
+        "prop_pd": 0.875,
+        "delta_pd_point": 0.7916666666666666,
+        "delta_pd_ci95_vs_fixed_best": [
+          0.625,
+          0.9583333333333334
+        ],
+        "delta_pd_ci95_min_over_all_steelmen": [
+          0.625,
+          0.9583333333333333
+        ]
+      }
+    },
+    "rob_fro_25khz": {
+      "n_h1": 48,
+      "n_h0_cal": 150,
+      "n_h0_val": 100,
+      "pfa_target": 0.02,
+      "arms": {
+        "HalfDuplex_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.37383658834299666
+        },
+        "Oracle_GenieBSLO": {
+          "fer_mean": 0.0,
+          "ber_mean": 0.0,
+          "sinr_db_mean": 24.355345278444485,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "LinSIC_DPSS_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4993928644085037,
+          "sinr_db_mean": -1.30968131007227,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "Shehata17_TDWiener_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4988874478689859,
+          "sinr_db_mean": 2.6371823633987344,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "LiMasmoudi18_JointBEM": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4999459617536364,
+          "sinr_db_mean": -0.23821773880619335,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "fer_mean": 0.8958333333333334,
+          "ber_mean": 0.321018970603194,
+          "sinr_db_mean": 8.252921529079922,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "Keskin_IndepMulti_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.479500432305971,
+          "sinr_db_mean": 4.565181398185151,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.5,
+          "sinr_db_mean": -0.8243942109795975,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "Abl1_ClutOnly_NoULDerot": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4709274234564134,
+          "sinr_db_mean": 13.309140125200967,
+          "pd_at_pfa": 0.25,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.07,
+          "h0_val_pfa_ci95": [
+            0.02,
+            0.12
+          ]
+        },
+        "Abl2_IsoNoSpatialWhiten": {
+          "fer_mean": 0.4166666666666667,
+          "ber_mean": 0.06452484487844573,
+          "sinr_db_mean": 14.609538446181995,
+          "pd_at_pfa": 0.5416666666666666,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "Abl3_NoGaugeProjection": {
+          "fer_mean": 0.4375,
+          "ber_mean": 0.060252644695351444,
+          "sinr_db_mean": 14.772777856134658,
+          "pd_at_pfa": 0.3958333333333333,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "Prop_MultiLag_CrossLink": {
+          "fer_mean": 0.4375,
+          "ber_mean": 0.05976312175770521,
+          "sinr_db_mean": 14.736040074564484,
+          "pd_at_pfa": 0.3958333333333333,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        }
+      },
+      "fer_vs_best_steelman": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.8958333333333334,
+        "prop_fer": 0.4375,
+        "ratio_point": 2.0476190476190474,
+        "ratio_ci95_vs_fixed_best": [
+          1.5769230769230769,
+          2.9285714285714284
+        ],
+        "ratio_ci95_min_over_all_steelmen": [
+          1.5769230769230769,
+          2.9285714285714284
+        ]
+      },
+      "pd_vs_best_steelman": {
+        "best_steelman_name": "LinSIC_DPSS_TridiagUL",
+        "best_steelman_pd": 0.020833333333333332,
+        "prop_pd": 0.3958333333333333,
+        "delta_pd_point": 0.375,
+        "delta_pd_ci95_vs_fixed_best": [
+          0.20833333333333331,
+          0.5416666666666666
+        ],
+        "delta_pd_ci95_min_over_all_steelmen": [
+          0.16666666666666666,
+          0.5
+        ]
+      }
+    },
+    "rob_prior_2x_mismatch": {
+      "n_h1": 48,
+      "n_h0_cal": 150,
+      "n_h0_val": 100,
+      "pfa_target": 0.02,
+      "arms": {
+        "HalfDuplex_TridiagUL": {
+          "fer_mean": 0.9791666666666666,
+          "ber_mean": 0.12061654460380429
+        },
+        "Oracle_GenieBSLO": {
+          "fer_mean": 0.0,
+          "ber_mean": 0.0,
+          "sinr_db_mean": 24.048397120893146,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "LinSIC_DPSS_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4992625368731563,
+          "sinr_db_mean": 0.7257810622791215,
+          "pd_at_pfa": 0.041666666666666664,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "Shehata17_TDWiener_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4996408045977012,
+          "sinr_db_mean": 3.745495735263885,
+          "pd_at_pfa": 0.0625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.09,
+          "h0_val_pfa_ci95": [
+            0.0339,
+            0.1461
+          ]
+        },
+        "LiMasmoudi18_JointBEM": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49902095412470754,
+          "sinr_db_mean": 1.826843442336233,
+          "pd_at_pfa": 0.041666666666666664,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "fer_mean": 0.75,
+          "ber_mean": 0.188815990234971,
+          "sinr_db_mean": 10.233712809123954,
+          "pd_at_pfa": 0.041666666666666664,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.06,
+          "h0_val_pfa_ci95": [
+            0.0135,
+            0.1065
+          ]
+        },
+        "Keskin_IndepMulti_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.4394453768690876,
+          "sinr_db_mean": 5.477986970213368,
+          "pd_at_pfa": 0.0625,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.11,
+          "h0_val_pfa_ci95": [
+            0.0487,
+            0.1713
+          ]
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49821673787000303,
+          "sinr_db_mean": 0.7178550637622836,
+          "pd_at_pfa": 0.041666666666666664,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "Abl1_ClutOnly_NoULDerot": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.32834592106601573,
+          "sinr_db_mean": 13.936919354770135,
+          "pd_at_pfa": 0.20833333333333334,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.05,
+          "h0_val_pfa_ci95": [
+            0.0073,
+            0.0927
+          ]
+        },
+        "Abl2_IsoNoSpatialWhiten": {
+          "fer_mean": 0.2916666666666667,
+          "ber_mean": 0.028678415217170173,
+          "sinr_db_mean": 16.135328527738753,
+          "pd_at_pfa": 0.8125,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.05,
+          "h0_val_pfa_ci95": [
+            0.0073,
+            0.0927
+          ]
+        },
+        "Abl3_NoGaugeProjection": {
+          "fer_mean": 0.2708333333333333,
+          "ber_mean": 0.027613543891770925,
+          "sinr_db_mean": 16.238246338459703,
+          "pd_at_pfa": 0.6458333333333334,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.06,
+          "h0_val_pfa_ci95": [
+            0.0135,
+            0.1065
+          ]
+        },
+        "Prop_MultiLag_CrossLink": {
+          "fer_mean": 0.25,
+          "ber_mean": 0.027012765741023292,
+          "sinr_db_mean": 16.212918167075284,
+          "pd_at_pfa": 0.7291666666666666,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.11,
+          "h0_val_pfa_ci95": [
+            0.0487,
+            0.1713
+          ]
+        }
+      },
+      "fer_vs_best_steelman": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.75,
+        "prop_fer": 0.25,
+        "ratio_point": 3.0,
+        "ratio_ci95_vs_fixed_best": [
+          2.0555555555555554,
+          5.428571428571429
+        ],
+        "ratio_ci95_min_over_all_steelmen": [
+          2.0555555555555554,
+          5.428571428571429
+        ]
+      },
+      "pd_vs_best_steelman": {
+        "best_steelman_name": "Shehata17_TDWiener_R3",
+        "best_steelman_pd": 0.0625,
+        "prop_pd": 0.7291666666666666,
+        "delta_pd_point": 0.6666666666666666,
+        "delta_pd_ci95_vs_fixed_best": [
+          0.35416666666666663,
+          0.8125
+        ],
+        "delta_pd_ci95_min_over_all_steelmen": [
+          0.3333333333333333,
+          0.7916666666666666
+        ]
+      }
+    },
+    "rob_slow_target_7_14ms": {
+      "n_h1": 48,
+      "n_h0_cal": 150,
+      "n_h0_val": 100,
+      "pfa_target": 0.02,
+      "arms": {
+        "HalfDuplex_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.13646246566981995
+        },
+        "Oracle_GenieBSLO": {
+          "fer_mean": 0.0,
+          "ber_mean": 0.0,
+          "sinr_db_mean": 20.59941092057354,
+          "pd_at_pfa": 1.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "LinSIC_DPSS_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.5004068762079137,
+          "sinr_db_mean": -2.2270519038176353,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.07,
+          "h0_val_pfa_ci95": [
+            0.02,
+            0.12
+          ]
+        },
+        "Shehata17_TDWiener_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49863315023903976,
+          "sinr_db_mean": 0.06386244420041347,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.02,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0474
+          ]
+        },
+        "LiMasmoudi18_JointBEM": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.5018627301393551,
+          "sinr_db_mean": -2.003369531341137,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.05,
+          "h0_val_pfa_ci95": [
+            0.0073,
+            0.0927
+          ]
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "fer_mean": 0.7708333333333334,
+          "ber_mean": 0.1984824788932967,
+          "sinr_db_mean": 7.082600584936813,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.03,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0634
+          ]
+        },
+        "Keskin_IndepMulti_R3": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.43807216966737866,
+          "sinr_db_mean": 2.1972912777274964,
+          "pd_at_pfa": 0.0,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.49900506052283594,
+          "sinr_db_mean": -1.252246352773689,
+          "pd_at_pfa": 0.020833333333333332,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.04,
+          "h0_val_pfa_ci95": [
+            0.0016,
+            0.0784
+          ]
+        },
+        "Abl1_ClutOnly_NoULDerot": {
+          "fer_mean": 1.0,
+          "ber_mean": 0.357386710405859,
+          "sinr_db_mean": 11.705567974990478,
+          "pd_at_pfa": 0.041666666666666664,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "Abl2_IsoNoSpatialWhiten": {
+          "fer_mean": 0.2916666666666667,
+          "ber_mean": 0.042782397518055126,
+          "sinr_db_mean": 13.173989400080083,
+          "pd_at_pfa": 0.4166666666666667,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.01,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0296
+          ]
+        },
+        "Abl3_NoGaugeProjection": {
+          "fer_mean": 0.2708333333333333,
+          "ber_mean": 0.039788042925439936,
+          "sinr_db_mean": 13.279735506116689,
+          "pd_at_pfa": 0.2708333333333333,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "Prop_MultiLag_CrossLink": {
+          "fer_mean": 0.2708333333333333,
+          "ber_mean": 0.039768970603193975,
+          "sinr_db_mean": 13.251917478720083,
+          "pd_at_pfa": 0.2708333333333333,
+          "h0_cal_emp_pfa": 0.02,
+          "h0_val_realized_pfa": 0.0,
+          "h0_val_pfa_ci95": [
+            0.0,
+            0.0196
+          ]
+        }
+      },
+      "fer_vs_best_steelman": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.7708333333333334,
+        "prop_fer": 0.2708333333333333,
+        "ratio_point": 2.8461538461538463,
+        "ratio_ci95_vs_fixed_best": [
+          1.9988636363636367,
+          5.0
+        ],
+        "ratio_ci95_min_over_all_steelmen": [
+          1.9988636363636367,
+          5.0
+        ]
+      },
+      "pd_vs_best_steelman": {
+        "best_steelman_name": "LinSIC_DPSS_TridiagUL",
+        "best_steelman_pd": 0.020833333333333332,
+        "prop_pd": 0.2708333333333333,
+        "delta_pd_point": 0.24999999999999997,
+        "delta_pd_ci95_vs_fixed_best": [
+          0.020833333333333332,
+          0.5833333333333334
+        ],
+        "delta_pd_ci95_min_over_all_steelmen": [
+          0.0,
+          0.5625
+        ]
+      }
+    }
+  },
+  "verdicts": {
+    "PASS_PRIMARY": false,
+    "PASS_PRIMARY_1_FER_FLOOR_A": false,
+    "PASS_PRIMARY_1_FER_FLOOR_S_ALL3": false,
+    "PASS_PRIMARY_2_PD_EQUAL_PFA_A": true,
+    "PASS_PRIMARY_2_PD_EQUAL_PFA_S": true,
+    "p1_detail": {
+      "afdm_15khz_snr13": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.953125,
+        "prop_fer": 0.53125,
+        "ratio_point": 1.7941176470588236,
+        "ratio_ci95_low": 1.475,
+        "pass_A": false,
+        "pass_S": false
+      },
+      "afdm_15khz_snr16": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.6875,
+        "prop_fer": 0.1875,
+        "ratio_point": 3.6666666666666665,
+        "ratio_ci95_low": 2.4285714285714284,
+        "pass_A": true,
+        "pass_S": false
+      },
+      "afdm_15khz_snr19": {
+        "best_steelman_name": "Keskin_DomTap_TridiagUL",
+        "best_steelman_fer": 0.5625,
+        "prop_fer": 0.125,
+        "ratio_point": 4.5,
+        "ratio_ci95_low": 2.7333333333333334,
+        "pass_A": true,
+        "pass_S": false
+      }
+    },
+    "p2_detail": {
+      "best_steelman_name": "LinSIC_DPSS_TridiagUL",
+      "delta_pd_point": 0.75,
+      "delta_pd_ci95_low": 0.578125,
+      "delta_pd_ci_halfwidth": 0.1406
+    },
+    "total_wall_sec": 4003.38
+  }
+}

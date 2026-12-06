@@ -1,0 +1,5 @@
+上轮指定的修复已落实。留出集入口在创建单次锁前，从 `_audit_raw_vectors` 调用同一判决函数，重算置信区间、冻结对手和 C2 三个对照的合并虚警率。Case F 会拒绝虚警率为零却标记通过的摘要。契约与代码的弱导频设定均为 14.0 dB。[门控复算](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-k/00_Inbox/AFDM-channel-estimation/ideas/l2/l2_k02.py:2047) · [Case F](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-k/00_Inbox/AFDM-channel-estimation/ideas/l2/l2_k02.py:2122) · [契约](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-k/00_Inbox/AFDM-channel-estimation/ideas/l2/PREDICTIONS_k02.md:19)
+
+**仍需阻断。** 加锁前只检查无目标回波向量非空，未核验每工况每方法应有的 288 帧。若某条消融在四个工况各有一次虚警，只删去未触发虚警的帧，把每组从 288 帧减到 100 帧，合并虚警率就会从低于门槛的 0.347% 升到合规的 1%。同步修改摘要后，其余条件满足时即可通过复算。已有日志记录了冒烟测试通过。本轮只做静态核查，未运行仿真。[向量校验](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-k/00_Inbox/AFDM-channel-estimation/ideas/l2/l2_k02.py:2028) · [冻结样本数](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-k/00_Inbox/AFDM-channel-estimation/ideas/l2/l2_k02.py:2269)
+
+AUDIT_VERDICT: BLOCK_FOR_FIX

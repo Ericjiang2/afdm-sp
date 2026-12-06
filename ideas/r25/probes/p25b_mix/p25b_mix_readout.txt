@@ -1,0 +1,14 @@
+arm            tail_nmse tail_rate tail_train best_rate  step/s   params  gnorm0  gnorm1 clipped
+sang1f            0.4695    2.9522     0.4706    2.9628    6.50   176130   2.264   1.426   0.811
+sangF             0.5617    2.4987     0.5601    2.5796    5.26   224514   2.476   1.625   0.854
+sangF_zero        0.4873    2.8012     0.4893    2.8236    5.19   224514   3.176   1.566   0.845
+sangF_shuffle     0.5486    2.5527     0.5736    2.6351    5.60   224514   2.459   1.596   0.821
+sang1f_raw        0.4848    2.8221     0.4823    2.8385    5.97   176130   2.288   1.464   0.815
+sangF_w192        0.5328    2.5960     0.4865    2.6105    5.52  1680130   5.874   2.771   0.966
+container    sangF_zero - sang1f_raw: nmse +0.0026  rate -0.0210   (128-channel embedding and band scale, no other-look content)
+nuisance     sangF_shuffle - sangF_zero: nmse +0.0613  rate -0.2485   (cost of uninformative other looks)
+information  sangF - sangF_shuffle: nmse +0.0131  rate -0.0540   (what the same-beam looks add (negative = they help))
+capacity     sangF_w192 - sangF: nmse -0.0289  rate +0.0973   (width 64 -> 192)
+wide_gain    sang1f_raw - sang1f: nmse +0.0153  rate -0.1301   (removing the wideband gain from the single-look input)
+deficit      sangF - sang1f: nmse +0.0922  rate -0.4535   (the p25a deficit on this small set)
+w192_vs_1f   sangF_w192 - sang1f: nmse +0.0634  rate -0.3562   (does width alone make full band no worse than one look)

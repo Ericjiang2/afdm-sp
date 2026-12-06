@@ -1,0 +1,34 @@
+START 2026-12-05T15:24:28+00:00
+PREP {"checks": {"c1_truth_full_vs_cache": 5.699372663581904e-07, "c2_tap_sum_equals_look0": 7.160723346098895e-15, "c3_gate_floor_nmse": {"1.5": 0.023720299117406203, "1.2": 0.007064561258424521}, "c5_fast_generator": {"46100": {"fast": {"core_s": 15.337859533, "max_abs_diff_vs_cache": 0.0}, "full": {"core_s": 49.582601462999996, "max_abs_diff_vs_cache": 0.0}}, "46101": {"fast": {"core_s": 15.508872367000002, "max_abs_diff_vs_cache": 0.0}, "full": {"core_s": 50.58391300299999, "max_abs_diff_vs_cache": 0.0}}, "45700": {"fast": {"core_s": 15.584631413, "max_abs_diff_vs_cache": 0.0}, "full": {"core_s": 35.385625886, "max_abs_diff_vs_cache": 0.0}}}}, "gate_threshold_S2": 1.2, "on_fraction": {"tune": 0.7217975192599826, "learn": 0.7243940565321181}, "gate_ok": true, "fast_generator_identical": true, "truth_full_core_s_per_track": 1.0772810491083333}
+TIME prep wall=83.75 user=317.85 sys=16.58
+EXIT prep 0
+CLASSICAL {'C10s:ESTn@120': ([40, 1.0, 0.03], 3.162734948363973), 'C10s:ESTad@120': ([40, 1.0, 0.03], 2.704718196554755)} check4 True ESTad-ESTn {'mean': -1.5875110429419894, 'median': -1.5857561781084542, 'ci95': [-1.709265108773862, -1.4629332235067465]} 159s
+TIME classical wall=161.95 user=1137.41 sys=9.52
+EXIT classical 0
+5539 MiB, 86 %
+FIT  trial=00 step= 210 val_rate=1.07584 nmse=2.01552
+FIT  trial=00 step= 420 val_rate=1.38305 nmse=1.09751
+FIT  trial=00 step= 630 val_rate=1.71894 nmse=1.12120
+FIT  trial=00 step= 840 val_rate=1.41259 nmse=1.07380
+FIT  trial=00 step=1050 val_rate=1.86694 nmse=0.77256
+FIT  trial=00 step=1260 val_rate=1.60957 nmse=1.25846
+FIT  trial=00 step=1470 val_rate=2.33860 nmse=0.62669
+FIT  trial=00 step=1680 val_rate=1.79293 nmse=1.24395
+FIT  trial=00 step=1890 val_rate=2.01036 nmse=0.93634
+FIT  trial=00 step=2100 val_rate=2.34810 nmse=0.67304
+ARM sangAD_h40 steps=2100 tail={'nmse': 0.9511073539577586, 'rate': 2.050461762602661, 'train_loss': 0.45321845014890033} 2041s
+FIT  trial=00 step= 210 val_rate=1.17747 nmse=1.67526
+FIT  trial=00 step= 420 val_rate=1.29178 nmse=1.06563
+FIT  trial=00 step= 630 val_rate=1.46162 nmse=1.37882
+FIT  trial=00 step= 840 val_rate=1.44133 nmse=0.99675
+FIT  trial=00 step=1050 val_rate=1.88343 nmse=0.78012
+FIT  trial=00 step=1260 val_rate=1.64960 nmse=1.17818
+FIT  trial=00 step=1470 val_rate=1.90915 nmse=0.78441
+FIT  trial=00 step=1680 val_rate=1.98503 nmse=0.95033
+FIT  trial=00 step=1890 val_rate=2.24635 nmse=0.74268
+FIT  trial=00 step=2100 val_rate=2.26214 nmse=0.66656
+ARM sangAD_h120 steps=2100 tail={'nmse': 0.7865243175427801, 'rate': 2.164505665153583, 'train_loss': 0.4400111337502797} 1039s
+DONE train 3238s
+TIME train wall=3250.19 user=3079.41 sys=173.67
+EXIT train 0
+END 2026-12-05T16:22:44+00:00

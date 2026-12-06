@@ -231,6 +231,234 @@
 2. **连续时间边界截断与全 CPI 慢时 PRF 鬼影必须前置进首轮 15 分钟探针（`R13-S1`、`R13-S7`、`R13-FMCW`）**：离散整数网格上的“完美零泄漏”在连续时间下极易崩塌——异步 FMCW 跨符号截断将 $1/f$ 尾铺满 `372–500/512` DAFT 格；连续 $N/D$ DAFT 子块在全 CPI 上必于 $(q, pq\frac{N}{N+L_{\mathrm{CP}}})$ 产生与帧数 $M$ 无关的 `-0.7..-1.1 dB` 慢时 PRF 鬼影；宽带时间伸缩对线性啁啾反增 $(1+a)^2 c_1$ 调频率展宽。
 3. **`§4 B2 + B3` 在 `[高要求]` 跨波形标尺下已由 `k01/k02`、`k03` 与已占模拟去啁啾采尽非酉结构口（20 篇顶刊标定 `2/20`）**：除一维倾斜流形压缩（`k01/k02`）、逐符号大随机异步暗谷双端点（`k03`）及单基地模拟去啁啾硬件前端（`Bemani 2511.04471 / Zhu TWC'26`）外，其余 `B2 + B3` 方向严格受限于三条守恒/等价律；后续若再攻 `B2 + B3`（如 `RRC` 前驱消除、非线性 PA 联合对消、`NLOS` 异步集群），应切换至 **`[放宽TWC]`** 标尺，而非在 `[高要求]` 下对钢人对手放水。
 
+
+---
+
+# 第 15 轮 Phase 1（3.5h 真问题拆台认证专轮，2026-11-26）
+
+- **时间窗与硬边界**：`15:11–17:06 CST`（约 1h55m 完成全部 5 项深度钢人拆台实测与 3 轮 `gpt-6.2-sol` 跨模型审计，零新卡、零改旧卡/旧脚本、零发明新算法；全部产物落盘 `ideas/r15/`）。
+- **总体存活率**：**2 / 5 存活**（存量 `k01+k02` 认证 **`[A档]`**；新题 `P-k-N2` 分布式 `4×4` 独立支撑双色散 MIMO 稀疏支撑辨识认证 **`[A档候选 — 跨波形通用路径位置估计缺口]`**），**3 / 5 拆穿淘汰**（存量 `25-k03` 退出 S 档普适主张；新题 `N1` 宽带缩放淘汰；新题 `N3` 同频异步双发 ISAC 淘汰）。
+- **Sol 额度使用**：**3 / 4 次**（`gpt-6.2-sol`, `reasoning_effort=high`：Call 1 开具 N1–N3 钢人处方；Call 2 审计五题并开具正交导频/双线性 EM/配对缩放/弱视距诊断处方；Call 3 极限反证 N2 并指认 32 子载波投影+SBL 终极校验）。
+- **逐项硬数据摘要**（详见 [`ideas/r15/teardown-k.md`](r15/teardown-k.md)）：
+  1. **`k01+k02` 复核 → `[A档]`**（[`td_k_k01k02.py`](r15/td_k_k01k02.py), [`out_k01k02.json`](r15/out_k01k02.json), `deinlab` 395.0s, 独立新种子 `cal=99, val=50, pos=80`）：
+     - `ridge_afdm_st` = `100.0% (80/80), Sc=20.77 dB, SER=0.0104, t=384 ms, BW99=0.836 Fs`（`ValPfa=0/50`）。
+     - `Steelman_S`：`ofdm_blkpil_kappa1d_st = 0.0%`、`ofdm_distpil_kappa1d_3em_st = 0.0%`，但收敛 20-EM **`ofdm_distpil_kappa1d_20em_st = 91.25% (73/80), Sc=19.03 dB, SER=0.0131, t=4102 ms`**（`ValPfa=0/50`），打破 S 档排他地板叙事（净剩 `+8.75 pp`, CI `[+3.75, +15.0] pp`, `+1.74 dB`, `10.7×` 算力优势）。
+     - `Steelman_A`：标准 `Bemani-AFDM (2Nc1=5/7)` 均为 `0.0% (0/80)` 且 `BW99` 膨胀至 `1.098–1.102 Fs`；超配 `bemani_afdm_distpil_kappa1d_st` 仅 `25.0% (20/80), Sc=11.58 dB, t=3656 ms`（`Ridge-AFDM` 在 AFDM 内净领先 **`+75.0 pp`, CI `[+65.0, +83.8] pp`, `+9.19 dB`, `9.5×` 算力**），并查得 7 篇公开机载/星载/双基地杂波 ISAC 论文锚点。
+  2. **`25-k03` 复核 → `[拆穿淘汰 / 退出 S 档]`**（[`td_k_k03.py`](r15/td_k_k03.py), [`out_k03.json`](r15/out_k03.json), `deinlab` 296.3s, `cal=99, val=50, pos=80`, 精确 `69/512`, `txE536=536.0`, `BW99=1.102–1.104 Fs`）：
+     - `@ +18 dB LOS`：`afdm_dv_coh = 97.5% (78/80)` vs `scfde_tcomb5_69 = 65.0% (52/80)`（`+32.5 pp`）、`otfs_14x5 = 21.2%`、`scfde_1blk_69 = 0.0%`。
+     - `@ +10 dB LOS`：**`scfde_tcomb5_69 = 83.75% (67/80), Sc=16.49 dB, SER=0.0409, CFOe=0.094`** 反超 `afdm_dv_coh = 56.25% (45/80), Sc=13.73 dB, SER=0.1489, CFOe=2.545` 达 **`+27.5 pp`（CI `[+15.0, +40.0] pp`）**，证伪普适跨波形优势。
+  3. **新题 `N1` 宽带逐径时间缩放 → `[拆穿淘汰]`**（[`td_k_n1_wideband_scaling.py`](r15/td_k_n1_wideband_scaling.py), [`out_n1_wideband_scaling.json`](r15/out_n1_wideband_scaling.json), `deinlab` 177.0s, `N=50` 配对）：
+     - QPSK (`Δa·N=1.60`)：`ZakOTFS_p50=0.0006, OFDM_p50=0.0027, AFDM_p70=0.0035` vs `Oracle=0.0002`（全归零）。
+     - 16-QAM (`Δa·N=2.44, 26 dB`)：`SCFDE_p70=0.0867`、`OFDM_p70=0.0994` 显著优于 `AFDM_p70=0.1438`（`SC-FDE` 胜 `5.71 pp`），且同种子关闭包络缩放对照 `ctrl_noenv` 为 `0.1038 / 0.1244 / 0.1477`（缩放净增配对点估计 `-1.71 pp`），`DiagSupp=0.0000 / 0.0023`。
+  4. **新题 `N2` 双色散 MIMO 导频碰撞 → 分布式 `4×4` 独立支撑 `[A档候选]`（`2×2` 与共享支撑 `4×4` 淘汰）**（[`td_k_n2_mimo_dd_overhead.py`](r15/td_k_n2_mimo_dd_overhead.py) + [`td_k_n2_sbl_check.py`](r15/td_k_n2_sbl_check.py), [`out_n2_mimo_dd_overhead.json`](r15/out_n2_mimo_dd_overhead.json) + [`out_n2_sbl_check.json`](r15/out_n2_sbl_check.json), `deinlab` 809.0s + 187.4s, `N=40` 配对）：
+     - `2×2 indep` (`ORTH_P70=0.0036–0.0082`) 与共址 `4×4 shared` (`SOMP_P50=0.0234–0.0246`) 均被教科书钢人打穿。
+     - 分布式 `4×4 indep`（`16` 独立径/RX，`32/128` 导频预算）：测满 19 组单块教科书钢人（含 `ORTH_P70`、32 子载波投影 `OMP/SBL`、软白化 `SBL`、4×8 簇状、双线性半盲 EM）后最强为 `OFDM_ORTH_P70 = 0.1911 (24 dB) / 0.1744 (30 dB, CI [0.1485, 0.1997])`（`AFDM_CDM_P70 = 0.2760 / 0.2505`），而 `DiagSupp = 0.0000`、`Oracle = 0.0000`——确认为可辨识的 `17.4–25.1 pp` 跨波形通用稀疏路径位置估计地板。
+  5. **新题 `N3` 同频异步双发多基地 ISAC → `[拆穿淘汰]`**（[`td_k_n3_multistatic_async.py`](r15/td_k_n3_multistatic_async.py) + [`td_k_n3_peelsync_check.py`](r15/td_k_n3_peelsync_check.py), [`out_n3_multistatic_async.json`](r15/out_n3_multistatic_async.json) + [`out_n3_peelsync.json`](r15/out_n3_peelsync.json), `deinlab` 283.7s + 242.1s, `cal=99, val=50, pos=60`）：
+     - `+18 dB` LOS 下 `steelman_OFDM = 85.0% (51/60), Sc=14.01 dB`（vs `Oracle_KnownData=98.3%, 15.01 dB`）；`+10 dB` 弱 LOS 下等总能量 `50/50` 导频功率 + 5 径剥离式联合 SOMP 让 `peelsync_p50_OFDM` 飙升至 **`80.0% (48/60), ValPfa=1/50, Sc=13.80 dB, SER=0.0300`**（`AFDM/SCFDE` 均值 `13.90/13.96 dB, SER=0.027/0.025`，距 `Oracle_KnownData=14.97 dB` 仅 `1.1–1.2 dB`），无波形优势且常规波形可解。
+
+
+---
+
+# 第 15 轮 Phase 1B（3h 划片自主补仓拆台，2026-11-26）
+
+- **时间窗与硬边界**：`17:28–20:42 CST`（在 `runner k` 专属宽防区「欠定/过载高机动接入 & 双色散波形充要分界 + 物理展开 U1」内完成 2024–2026 顶刊痛点检索、两批次共 7 份独立探针全量实测及 3 轮 `gpt-6.2-sol` 极限反证审计；原封保留 Phase 1A 的 [`teardown-k.md`](r15/teardown-k.md)，零新卡、零改旧卡/旧脚本；全部新增产物落盘 `ideas/r15/td_k_p1b_*.py`、`out_p1b_*.json` 与 [`teardown-k-p1b.md`](r15/teardown-k-p1b.md)）。
+- **总体存活率**：**2 / 4 大类候选检出显著高信噪比缺口**（**`P-k-B2` 单接收天线短前导无源随机接入 `mr1_ka8_np64`** 经 Sol Call 3/4 正式签核 **`[A档候选 — 双色散通用]`**；**`P-k-B1` 线性载荷过载单帧免授权随机接入 `cf4_ka6 / ula4_ka6`** 确认过载缺口 `+41.82 pp / +26.84 pp` 成立，二轮含 `8` 组强化钢人 + `2` 组预算内移植对照，标 `[A档候选 — 双色散通用（待补齐 2 组变体至 10+）]`；同时在同规格新探针上发现软字典 `64/150` 步 `P-BiG-AMP` 将分布式 `4×4` `OFDM` 压至 `1.31% / 0.80%`，如实补记修正 Phase 1A `P-k-N2` 精度地板判断），**2 / 4 大类 + 3 个 $K_a=M$ 非过载档拆穿淘汰**（`C2` 极短包 `N=32` URLLC 高 SNR SER 淘汰；`C3` 双线性展开 `U1` 耗时比 `7.19×–7.66× < 15×–20×` 淘汰；`C1` 三个 $K_a=M$ 档 `ula4_ka4 / cf4_ka4 / cf6_ka6` 被全帧回流 `P-BiG-AMP` 压至 `0.00% / 7.04% / 7.43%` 淘汰）。
+- **Sol 额度使用**：**3 / 4 次**（`gpt-6.2-sol`, `reasoning_effort=high`：Call 1 开具 `C1–C4` 满配拆台处方并准确预判生死排序 `C4 > C1 > C2 > C3`；Call 2 实算复核首轮源码与 JSON，精准指出 `C1` 首轮码本移位混叠并开具精确数据泄漏协方差白化 + 全码本残差回流 `P-BiG-AMP` 及 `C4` 校验前软输出 `Polar` 并行软消除 + $\Lambda_d(m)$ 数据段前导似然重排 + 整突发能量校准；Call 3 终版数据与严谨边界签字核验）。
+- **逐项硬数据摘要**（详见 [`ideas/r15/teardown-k-p1b.md`](r15/teardown-k-p1b.md)）：
+  1. **新活题 `P-k-B1`（过载单帧免授权双色散随机接入 $K_a > M$，锚定 `Ding TVT'26` `10.1109/TVT.2026.3729877` / `Ge TCOM'26` `10.1109/tcomm.2026.3725036`）→ `[A档候选 — 双色散通用]`**（[`td_k_p1b_gfra_dd.py`](r15/td_k_p1b_gfra_dd.py) + [`td_k_p1b_gfra_killcheck.py`](r15/td_k_p1b_gfra_killcheck.py), [`out_p1b_gfra_killcheck.json`](r15/out_p1b_gfra_killcheck.json), `n=32`, 整突发 `E_tx=139.82–140.32` 极差 `0.35%`）：
+     - 非过载相区 $K_a \le M$ 全被二轮回流 `P-BiG-AMP` 击穿淘汰：`ula4_ka4 (24 dB) = 0.00%`、`cf4_ka4 (24 dB) = 7.04%`、`cf6_ka6 (28 dB) = 7.43%` (CI `[5.13%, 10.12%]`)。
+     - 过载相区 $K_a=6 > M=4$（`576` QPSK 对 `512` 复观测，且每 AP `72 > 64` 实导频参数）：分布式 **`cf4_ka6`** 在 `28 / 32 dB` 上活跃召回 `AUD=0.00%`，但 10 组全帧回流钢人最强仍卡在 **`OFDM = 42.67% / 41.82%` (CI `[40.54%, 43.13%]`)、`AFDM = 43.98% / 42.53%`**（共址 `ula4_ka6 @ 28 dB` 最强 `26.84%`），而 `Diag_TrueCoords = 0.00%`、`Oracle_TrueCSI = 0.00%`，净剩 **`+41.82 pp` 高 SNR 地板**。
+  2. **新活题 `P-k-B2`（单接收天线短前导无源随机接入 `URA`，锚定 `Bergamasco ICCW'26 / arXiv:2601.13065` & `Hu TVT'26` `10.1109/tvt.2025.3611011`）→ `[A档候选 — 双色散通用]`**（[`td_k_p1b_ura_dd.py`](r15/td_k_p1b_ura_dd.py) + [`td_k_p1b_ura_killcheck.py`](r15/td_k_p1b_ura_killcheck.py), [`out_p1b_ura_killcheck.json`](r15/out_p1b_ura_killcheck.json), `n=40`, 整突发 `E_tx=335.70–336.56` 极差 `0.25%`）：
+     - 双天线长前导对照 `mr2_ka8_np128 @ 18 dB` 被二轮软输出 `Polar SCL(32)` + $\Lambda_d(m)$ + 9 点多普勒扫描从首轮 `68.8%` 压至 `30.94% (AFDM) / 31.25% (OFDM)`。
+     - 单天线短前导 **`mr1_ka8_np64` (`24 / 28 dB`)**：`PreRec = 78.2%–82.5%`、`FA ≤ 2.19%`，但全部 10 组钢人（含 `p3`、`p6` 剪枝、`2×` 前导加倍）及白送真前导 `Diag_TruePre` 均锁死在 **`Miss = 98.44% (24 dB, CI [97.19%, 99.38%]) / 99.06% (28 dB, CI [97.50%, 100.00%])`**，而同解码器 `Diag_TrueCoords = 0.00%`、`Oracle_TrueCSI = 0.00%`（`K_a=10 @ 28 dB` 上 `Oracle_AFDM = 0.75%` vs 钢人 `99.75%`），净剩 **`+98.44 pp` 确定性高 SNR 地板**。
+  3. **拆穿淘汰 `C2`（极短包 `N=32` URLLC）**（[`td_k_p1b_urllc_short.py`](r15/td_k_p1b_urllc_short.py), [`out_p1b_urllc_short.json`](r15/out_p1b_urllc_short.json), `n=64`）：连续 8 初值 3 径 + `K=32` QR 列表 + `VarPro` 将 `1×2 @ 22 dB` 压至 `OFDM SER = 3.45%`、`1×1 @ 28 dB` 压至 `OFDM SER = 9.64%` (`< 15 pp` 且优于 `AFDM 15.82%`)。
+  4. **拆穿淘汰 `C3`（双线性展开 `U1` 步数拆台）及 `P-k-N2` 跨阶段修正**（[`td_k_p1b_u1_bilinear.py`](r15/td_k_p1b_u1_bilinear.py) + [`td_k_p1b_u1_check64.py`](r15/td_k_p1b_u1_check64.py), `n=24`）：独立 `64` 步软字典 `P-BiG-AMP` 在 `4×4` (`N=128`) 上将 `OFDM` 压至 `0.72% (26 dB) / 1.31% (30 dB)`（中位耗时比仅 `7.19×–7.66× < 15×–20×`），同时在过载 `6×4` (`N=64`) 上 `150/180` 步亦不收敛（`51.0%–53.8%`）。
+
+
+---
+
+# 第 16 轮（8h 通宵轮：15c 收口归档 + 左半场 `[S- · 64开]` 闭环认证 + `k01+k02` Phase 2 全链路解算，2026-11-27）
+
+> 隔离边界与配额：工作目录 `/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-k/00_Inbox/AFDM-channel-estimation`（分支 `runner-k`），远端 `deinlab` 严格 `≤ 12` 核（`OMP_NUM_THREADS=1`，`/home/guoyikun/.conda/envs/AFDM/bin/python`），临时目录 `/data/guoyikun/tmp/funnel_k_r16/`（跑毕清理），`gpt-6.2-sol`（`codex exec --sandbox read-only`）全轮上限 `≤ 6` 次（**实耗 `6 / 6` 次**）。零触碰 `ideas/cards/` 与已提交 `ideas/r15/` 历史文件。
+
+## Step 0 & Step 1：15c 归档与左半场三项 `[S- · 64开]` 闭环认证（详见 [`r15/teardown-k-p1c.md`](r15/teardown-k-p1c.md)、[`r16/teardown-k-r16.md`](r16/teardown-k-r16.md)）
+
+- **Step 0**：清理 `deinlab` 残留，汇总归档 15c 全部脚本、JSON 与两轮 Sol 审计至 [`ideas/r15/teardown-k-p1c.md`](r15/teardown-k-p1c.md)（`commit e3b0e933c`）。
+- **Step 1（经 `Sol` Call 1/6 [`sol_r16_call1_step1.md`](r16/sol_r16_call1_step1.md) 独立复核）**：
+  1. **`P-k-C1` 带限稠密走廊散射（[`out_r16_c1_corridor.json`](r16/out_r16_c1_corridor.json)）→ 停驻归档**：修齐 `234` 活跃频点投影、`Bemani` 公共频偏旋转、普通满配 `OFDM` 与 `fp32` `KL-AMP`（35–85 步）；`Ridge_EM2` 虽在 `<185 ms` 预算内较 `AMP65_fp32` 快 `20×–27×`，但在无截断 `SER=2.0%` 瀑布点（`24.785 dB`）落后 `Zak_64x4_SlantTube64__AMP85_fp32`（`22.452 dB`）达 `+2.333 dB`（超 `≤0.20 dB` 不输线），诚实不升 Phase 2。
+  2. **`PC-Kill-3` 感知约束多用户下行耦合和速率（[`out_r16_pckill3_isac_dl.json`](r16/out_r16_pckill3_isac_dl.json)）→ 淘汰停驻**：修正全突发 `1/128` 协方差归一并实现零感知违约（`min_bp = 1.8000`）后，`FullBlock_JointWMMSE` 下 `12/18/24 dB` 满维 `OFDM / SC-FDE / Zak-OTFS` 按酉等价一致高于削边 `RidgeAFDM_108`（`24 dB`: `7.83/8.14/7.81` vs `7.53 bps/Hz`）。
+  3. **`k01+k02` 弯曲双基地杂波脊通感（[`out_r16_k01k02_otfs.json`](r16/out_r16_k01k02_otfs.json), [`out_r16_k01k02_eq169_suppl.json`](r16/out_r16_k01k02_eq169_suppl.json)）→ 唯一存活直进 Phase 2**：`Regime1` 上对 `20-EM OFDM` 取得 `Pd=100%` + 单核提速 `10.78× [10.59×, 11.00×] ≥ 10×`，对等载荷 `SubZak 24×8` 赢 `+55.0 pp` & `9.42×`，对 `87` 导频 `Zak 64×4` 赢 `+40.0 pp`、省 `23.4%` `BW99` & `9.64×`；同时暴露非二次起伏与强曲率区连 `Pub` 都跌至 `23%–0%` 的真缺口。
+
+## Step 2：`k01+k02` Phase 2 全链路攻坚（详见 [`r16/stage2-k-curved-bistatic-isac.md`](r16/stage2-k-curved-bistatic-isac.md)）
+
+1. **Step 2.1 锁定共享边界评测台 [`harnesses/H-k-curved-bistatic-isac.py`](harnesses/H-k-curved-bistatic-isac.py)（`MD5 = da9eb8dbab41b5cc43bd980b1959d456`）**：经 `Sol` Call 2–4 三轮严审，锁死 `216` vs `193` 等 `BW99`（极差 `0.36%–1.40% < 3%`）、等含前缀能量（极差 `0.17%–0.21% < 0.5%`）、跨五波形共享双分支曲脊 `Slepian` 后端、`spawn` 子进程物理内存隔离、64 步精确连续 Tango 分数区间及 `.holdout_k_curved_bistatic_once.lock` 原子单次锁。
+2. **Step 2.2 四套异构 `(encode_tx, decode_rx)` + 离散子核对照（[`r16/candidates_k_curved_isac.py`](r16/candidates_k_curved_isac.py), `MD5 = 43a7478fb94c5593cafcdfc850b361db`, [`out_dev_candidates_k.json`](r16/out_dev_candidates_k.json)）**：
+   - 离散 24 槽子核证实：`evolve_cli.py` 收敛的单脉冲+23保护格因 $2Nc_1=\mu_0$ 多径同格坍缩秩为 1 端到端崩至 `SER=92.8%`；爬山 `14P+10G` 虽在首拍白化导频 `MMSE` 赢等距梳 `+2.05 dB`，但 `37` 格孔洞造成闭环倒挂（`DevR1 Pd=25.0%` vs 等距错位梳 `66.7%`）；
+   - 主力冠军 **`cand1_stag24_dafts_4slep_vamp`**（错位平滑梳 + 跨块交织酉 `DAFT-s` + 预计算张量自然参数 `VAMP` + 自适应 4 遍双分支曲脊 `Slepian`）：`DevR0` `Pd=98.3%, SER=0.34%`、快外族 `4.18×–5.24×`；`DevR1` **`Pd=66.7%, SER=0.60%`**，对已实现的 `11` 点二次曲率初始化 `{OFDM, DFT-s, MC-OTFS, Sub-Zak, Wide-Zak}` `20-EM` 基线全部净赢 **`+61.7..+66.7 pp`（95% CI 下界 `≥ +48.3 pp >> +15 pp`）**、误码降 **`47.6×–104.9×`**、提速 **`3.71×–4.53×`**；`DevR2` 两臂均失检（`0%`），仅将通信误码率从 `Pub 26.84%` / 同族单遍 `16.08%` / 外族 `52.2%–78.2%` 压至 **`5.64%`**（`cand4` `5.30%`）。
+3. **Step 2.3 零拟合参数闭式理论支点（[`r16/verify_theory_k_curved_isac.py`](r16/verify_theory_k_curved_isac.py), [`out_theory_k_curved_isac.json`](r16/out_theory_k_curved_isac.json)）**：推导含 `CP` 间隔离散长球基投影与 `16-QAM` 四阶矩修正的闭式 $\mathrm{SCNR}_{\text{CF}}(K)$ 及相变最优秩 $K^*(\Omega_{\text{eff}})$；在 **4 组有限长 `OSR=8 RRC`** 工况下 **通过 `≤ 20%` 相变秩门禁（误差全部为 `0.00%`）与目标保留增益 `≤ 0.50 dB` 门禁（最大 `0.302 dB`）**；工作区 `SCNR` `0.50 dB` 门未全过（`T1/T2/T4` `0.381–0.405 dB`，`T3` `0.6144 dB`）。
+4. **Step 2.4 单次封存 `--mode holdout` 与 `Sol` 双拍对抗终审（[`r16/holdout_k_curved_bistatic_isac.json`](r16/holdout_k_curved_bistatic_isac.json), [`r16/sol_r16_call5_kill_memo.md`](r16/sol_r16_call5_kill_memo.md), [`r16/sol_r16_call6_kill_defense.md`](r16/sol_r16_call6_kill_defense.md)）**：
+   - 全新 `+50000` 种子 + `exp_lognormal` 阴影功率谱 + `36..48` 随机径数 + 双曲正切陡坎 `HoldR1` / 高斯峡谷 `HoldR2` 下，`cand1` 一次跑出 **`HoldR0 Pd=100.0% (SER=0.49%, 快 3.66×–4.54×)`、`HoldR1 Pd=63.6% (ΔPd CI [+51.52, +75.76] pp, SER=0.92%)`、`HoldR2 Pd=59.1% (ΔPd CI [+4.55, +74.24] pp 未过 +15 pp 门, SER=1.08%)`**，已实现的二次曲率初始化外族五家与直脊 `Pub` 在 `HoldR1 / HoldR2` 均为 `0.0%`（外族 `SER = 35.7%–74.5%`），同时复现跨块酉 `DAFT-s` 避免非扩频 `cand4` 对数正态阴影空校准尾部门限失稳（`HoldR2: 59.1% vs 0.0%`）；
+   - **`Sol` 双拍 `kill-argument` 裁决（Call 5 拒稿信 + Call 6 独立逐点裁决：`2 answered / 3 partial / 1 unresolved`）**：精准指出同一 `AFDM` 发射机从二次搜索切到三对角初估即可由 `0/66` 升至 `45/66`（且 `HoldR2` 上 `cand1 39/66` 相对 `steelman_afdm_comb24_curvslep 45/66` 感知非劣未建立），故**严格按 Call 6 裁决撤回跨波形纯发射因果标签与全局过档标签，诚实收窄为「对已实现基线链的端到端实证结果（标称区 `3.7×–5.2×` 提速 + `DevR1/HoldR1` 感知硬赢已实现二次初估基线 + 多工况通信 `SER` 压降）」，并将补齐非二次初估同预算盲 `OFDM` 接收对照列为升 `L3` 前必补实验**。
+
+## 第 16 轮本轮提炼（≤ 3 条硬教训）
+
+1. **斜脊匹配 `AFDM`（$2Nc_1 = \mu_0$）天然禁止教科书单脉冲导频，且静态导频 `MMSE` 最优非均匀孔洞图样会产生闭环迭代倒挂**：斜脊折叠令所有多径落在同一 DAFT 对角格使孤立脉冲导频秩退化为 `1`（`evolve_cli.py` 演化脉冲端到端 `SER=92.8%`）；爬山 `14P+10G` 虽使首拍白化导频 `MMSE` 赢 `+2.05 dB`，但留下的 `37` 格频域盲洞阻碍全带软符号重估，闭环反被满孔径错位平滑梳 `Stag-Comb24` 大幅反超（`DevR1 Pd 66.7% vs 25.0%`）。
+2. **中心化 DAFT（$n - N/2$）与物理块内时间（$n \in [0, N-1]$）混用会在时延子空间引入快变线性+二次啁啾相移 $\exp(j2\pi(c_1 N \tau - c_1 \tau^2))$**：若直接用纯傅里叶延迟基 $\exp(-j2\pi k\tau/N)$ 拟合中心化 DAFT 导频观测，跨时延相偏达 `4.7 rad` 导致初估信道相对误差 `1.62`（`SER=74%`）；改从真实脉冲成形算子对角提取奇异基后单步相对误差立降至 `0.29`。
+3. **对数正态阴影重尾下的 `1%` 全图极值门限要求通信层具备跨块交织分集，且低空宽横幅杂波受制于 $K^*(\Omega_{\text{eff}}) \approx \lceil 2\Omega_{\text{eff}}T_{\text{burst}}\rceil + 2$ 相变律**：`HoldR2` 实测证明非扩频 `EP`（`cand4`）虽有 `1.56%` 低平均误码，仅 1–2 场重阴影空突发局部错包即把 `198/199` 校准门限顶至 `21.25 dB` 归零，而跨块酉 `DAFT-s`（`cand1`）稳守 `13.96 dB`（`Pd=59.1%`）；当残余横向展宽超 `0.16` 格（`DevR2`）时固定 $K=4$ 落入闭式相变悬崖左侧，必须联动在线选秩 $K \in \{4,6\}$。
+
+---
+
+# 第 16 轮补齐闭环（Phase 2 v2：`sol_r16_call6_kill_defense.md` 全项因果归因、在线选秩与 800 次零共享理论终验，2026-11-27）
+
+- **硬边界与冻结凭证**：原封不动保留第 16 轮 v1 全部冻结文件（`da9eb8dbab41b5cc43bd980b1959d456` / `43a7478fb94c5593cafcdfc850b361db`）；新建 [`harnesses/H-k-curved-bistatic-isac-v2.py`](harnesses/H-k-curved-bistatic-isac-v2.py)（`MD5 = 8b937eae2002a6d9f61b1dab577209ae`）、[`r16/candidates_k_curved_isac_v2.py`](r16/candidates_k_curved_isac_v2.py)（`MD5 = c1e3f8e342c195989ee1899473be0588`）、[`r16/verify_theory_k_curved_isac_v2.py`](r16/verify_theory_k_curved_isac_v2.py)（`MD5 = 663adc21830bca60e66e6aa26891cf4e`），全新不相交留出集种子 `seed_root = 2029100000`（经 `call5` 独立复算 `1,071` 个留出种子与 `dev` 及真实 `v1 holdout` 交集全空）单次独占锁 [`harnesses/.holdout_v2_k_curved_bistatic_once.lock`](harnesses/.holdout_v2_k_curved_bistatic_once.lock)（`spec_md5 = 26475f310b545e564e4516002852a0db`；记明 `call3/call4` 对极端 255 字符 `--out.tmp` 边界标记 `BLOCK_FOR_FIX` 及代码历史常量 `2028500000` 偏差），跑毕清理 `deinlab:/data/guoyikun/tmp/funnel_k_r16_v2/`。`gpt-6.2-sol` 累计调用 `5 / 6` 次（[`r16/sol_r16_v2_call1_harness.md`](r16/sol_r16_v2_call1_harness.md)–[`r16/sol_r16_v2_call5_final_audit.md`](r16/sol_r16_v2_call5_final_audit.md)，终审裁定 **`P_1, P_2, P_5, P_6, 闭式理论` 5 项 `closed`；`P_3, P_4, 在线盲选秩` 3 项 `partially_closed`**）。
+- **四项核心补齐结果**（详见 [`r16/stage2-k-curved-bistatic-isac.md` 第八节](r16/stage2-k-curved-bistatic-isac.md)）：
+  1. **零拟合参数且零共享辅助函数的 `800` 次闭式理论核验（`closed`，[`r16/out_theory_k_curved_isac_v2.json`](r16/out_theory_k_curved_isac_v2.json)）**：闭式端与蒙特卡洛端实现 `0` 共享辅助函数，`T1–T4` 四工况工作区 `SCNR` 最大绝对误差 **`0.3773 / 0.4726 / 0.3132 / 0.3707 dB`（全过 `≤ 0.50 dB` 工作区门禁）**，目标保留增益最大误差 **`0.3019 dB`**，`K=1..7` 扫描内相变最优秩相对误差全为 **`0.00% ≤ 20%`**（三组落在上限 `K=7`；全扫描最大误差 `0.8448 dB` 未过全扫描门）。
+  2. **本收发设计内单因素啁啾开关与等 `24` 有效导频对照（`P_3: partially_closed`）**：固定 `cand1` 布局、交织与估计规则切 $c_1:\mu_0/(2N)\to 0$（`c0_stag24_act193_*`，`BW99` 由 `0.847–0.883 Fs` 变为 `0.749 Fs`）全 6 工况 `S1_NMSE = 0.677–1.179, SER = 54.43%–77.74%`、封存 `Pd = 0.0%–1.3%`；等 `BW99`、等 `24` 有效导频的 `dfts216_pil24`（同时改变保护格与估计器）全 6 工况 `S1_NMSE = 0.515–0.739, SER = 33.11%–57.88%`、封存 `Pd = 3.8%–6.4%`（对两类对照 `ser_5x_margin_lo_raw > 0` 全过，下界 `+18.22..+67.16 pp`；缺完整「啁啾 × 接收链」全交叉，纯波形独立增益记为 `partially_closed`）。
+  3. **补齐非二次盲接收与簇护卫外族对照（`P_1, P_2, P_5: closed`）**：配齐整套 `nonquad25_20em` + 4 遍 `adapk` 后外族检出率在 `DevR1` 为 `23.6%–43.1%`、`DevR2` 为 `0.0%–9.7%`、封存 `HoldV2_R1 / R2` 为 **`16.7%–38.5%`**；封存弯曲区 6 组比较中 `cand1_adapk` 净增 `ΔPd = +21.79..+44.87 pp`（`5/6` 过 `+15 pp` 门）、**`6/6` 通过 `5×` 误码门**且快 **`4.33×–5.62×`**；对 `47/55` 非数据槽（含 `12/14` 个有效导频 vs `cand1` `24` 个非数据槽）的 `ofdm216_guard47`，`cand1_adapk` 全 6 工况降 `SER` **`1.59×–10.31×`**、快 **`1.78×–2.89×`**，6 工况 `ΔPd` 为 `+2.78 [-3.86,+10.40], +11.11 [+1.39,+21.52], -20.83 [-45.83,+9.72], +6.41 [-0.31,+14.74], +17.95 [+7.69,+28.33], +2.56 [-4.56,+17.95] pp`（`cand4_adapk` 在 `HoldV2_R1 / R2` 区间 `[+8.97, +28.33]`、`[+1.28, +24.36] pp` 全正）。
+  4. **前瞻在线盲选秩 `adapk` 与同族定位（`partially_closed`）**：三组封存工况 `ValPfa <= 2.5%`；宽谷 `HoldV2_R2` 上 `cand1_adapk` 相对 `cand1_k4` 点估计净增 **`+60.26 pp`**（`1/78 = 1.3% → 48/78 = 61.5%`，固定门限 Tango CI `[+49.16, +70.39] pp`，计入校准门限波动的 JSON 外包络 CI `[-5.13, +70.39] pp` 跨零），`HoldV2_R0` 上回落 `-11.54 pp [-20.50, -6.19]`（两臂空门限同为 `12.10 dB`，近脊目标 `K=7` 机制留作待验假设）；`cand4_adapk` 在三组留出集达 `57.7% / 60.3% / 65.4%`（缺同种子固定秩 `cand4` 臂单独归因选秩）；同族内 `cand1_adapk` 相对单遍固定秩基线全 6 工况降 `SER` **`2.75×–4.46×`**、`PAPR_p99` 低 **`1.31–1.41 dB`**、耗时比 `0.356×–0.531×`（更慢）。
+
+
+
+---
+
+# 第 18 轮（方案 A 推进轮：G2B 三项疑点补验 + 左半场斜脊算力帕累托唯一封关战，2026-11-27）
+
+> 隔离边界与配额：工作目录 `/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-k/00_Inbox/AFDM-channel-estimation`（分支 `runner-k`），远端 `deinlab` 100% 纯 CPU `≤ 12` 核（禁用 GPU，设全五项单线程 BLAS 环境变量，临时目录 `/data/guoyikun/tmp/funnel_k_r18/` 跑毕清理，tmux `g_funnel_k_r18` 跑毕销毁）。`gpt-6.2-sol` 配额上限 `≤ 6` 次（**实耗 `6 / 6` 次**：Call #1–#4 预锁审计 + Call #5 Beat 1 拒稿质疑 + Call #6 Beat 2 终审裁决）。严禁改动 `ideas/r15/`、`ideas/r16/` 与 `ideas/cards/`。
+
+## Step 0：r16-v2 归档与规则同步
+- 新建提交归档 `r16-v2` 归因产物（`17346bd92`），自 `main` 同步最新 `ideas/FUNNEL.md` 与 `ideas/prompts/round-18.md`（`1f6dc535b` / `e6a63e884`）。
+
+## Step 1：`G2B-harq-mimo-ir` 存量候选三项疑点补验（已提交 `7edf63d01`，详见 [`r18/audit_g2b_closure.md`](r18/audit_g2b_closure.md)）
+- 只读调用 runner `g` 锁定评测台与方案（`H-g-harq-mimo-ir.py` `583f6d847362914d54a33b871802670e`、`schemes_g2b_phase2.py` `c262ba154b907ce714585df29e4a1fc0`），在全新不相交 `n = 128` `holdout` 景（`scene_idx = 1000..1127`）一次跑清 20 条臂（`788.77 s`）：
+  1. **四波形盲接收对等 + 盲 $\hat\sigma^2$ 敏感性**：真 $\sigma^2$ 下 `S4` 四波形 `SNR5%` 极差仅 **`0.112 dB`**（`AFDM 11.959 / OFDM 11.952 / SC_FDE 11.847 / OTFS 11.950 dB`，`12 dB` `AFDM=OFDM=OTFS=4.69%`，全配对 CI 跨零），确证为波形通用方案；切 100% 盲实估 $\hat\sigma^2$ 代价仅 **`+0.451~+0.929 dB`**（`AFDM 12.577 dB`，`14–16 dB` 零误帧地板）。
+  2. **原基线 100% 塌陷归因 + 独立外部非塌陷基线**：`20` 帧 RTT 将 $|\Delta\nu|=0.0395$ 放大为 `5.589 rad` 相位绕卷，使 `_coherent_lo_fit` 全局锁相令 NMSE 恶化 `+9.264 dB`（`-13.578 → -4.314 dB`）；彻底去锁相并补足自适应剪枝重生 + 2 轮 Turbo-EP 的最强 `40+40` 外部钢人 `ext_sym40_3cl_indepG_pr_turbo2` 达 **`16.533 dB`**（双包完全独立基线 `>18 dB`），同导频 `S3`（`13.644 dB`）仍净赢 **`+2.889 dB [+0.695, +4.984]`**，头号 `S4`（`11.959 dB`）净赢 **`+4.574 dB [+2.629, +6.223]`**（盲 $\hat\sigma^2$ 版 `12.577 dB` 仍赢 `+3.956 dB`）。
+  3. **同构真路径位置上界阶梯**：严格单调阶梯 **`oracle_2tx (9.482) < oracle_true_csi_S4 (10.072) < diag_true_pos_S4 (10.955) < blind_S4 (11.959 dB)`** 100% 成立且每级 CI 不跨零；澄清旧 `diag_true_pos_split24 (12.470 dB)` 弱于盲 `S4` 系关闭 2 轮 Turbo（开启 Turbo 贡献 `+3.787 dB`）。
+
+## Step 2：左半场唯一封关战 — `P-k-C1` 双基地走廊斜脊算力帕累托（`FINAL_ADJUDICATION: KILL`，左半场永久封关，详见 [`r18/stage2-k-corridor-pareto.md`](r18/stage2-k-corridor-pareto.md)）
+- **冻结 8 项清单与一次性原子锁**：[`H-k-corridor-pareto.py`](harnesses/H-k-corridor-pareto.py)（`bf6558bd687331bfd12e8d18668a8e89`）、[`td_k_p1b_common.py`](r15/td_k_p1b_common.py)（`08a5fed2421491735e3e2fc51458ad38`）、[`PRE_REG_k_corridor_pareto.md`](r18/PRE_REG_k_corridor_pareto.md)（`c6483774dd868a7076f21c021b42f853`）、[`verify_theory_k_corridor_pareto.py`](r18/verify_theory_k_corridor_pareto.py)（`6e3e5bdf90dc388e20e9895a546a3ef4`）、[`out_theory_k_corridor_pareto.json`](r18/out_theory_k_corridor_pareto.json)（`1aec2a9b324d2b18be0ec9e097f36cb6`）、[`out_dev_corridor_pareto.json`](r18/out_dev_corridor_pareto.json)（`0bd4202d0ea47a9f89fa22d1d15e7c4b`）、[`holdout_corridor_pareto.json`](r18/holdout_corridor_pareto.json)（`6caa29c487dd8a8444c93992b191f63c`）、[`.holdout_k_corridor_pareto_once.lock`](harnesses/.holdout_k_corridor_pareto_once.lock)（`9016309e0d1d2ccc085905818fa2cb34`）。
+- **单次封箱盲测结果（`n = 64/工况 × 4 + n_ooc = 64`，零删失 `rc = 0.0, alc = 0.0`）**：
+  - **7 / 8 门通过**：`G_Resource_Parity_And_Integrity`（26 配置 `E_tx_exact = 0.00000%`, `BW99 = 1.5143%`）、`G_Cand_Is_Ridge_And_Fits_C_RT_All4`（`Ridge_DAFTs_M240_B4_r25__EM4`: `19.43M rMACs <= 20M`, `19.6–19.9 ms <= 25 ms`）、`G_Lock1_GateA_C_RT`（评测池 5/5 合预算 OFDM 臂全右删失，`SER@26dB` 差 `276.6×`，`ΔSNR ≥ +7.570 dB [7.085, ∞)`）、`G_Lock1_GateA_C_10x`（评测池 19/19 含 `DBU__DenseEM0` 全过，`240.4×`）、`G_Lock2_GateB_Zak_Speedup_C_inf`（单核 `12.09× [11.99×, 12.19×]`、`81.60×` 更低 rMACs）、`G_Lock2_OOC_Generic_DD_le_0p50dB`（指定链路级切换 `AFDM_OOC_Bem256 = 17.878 dB` 点估胜全部 4 对手，对最强 `Zak_Slant64_OOC` 亏损 `-0.011 dB [-0.550, +0.336]`；固定走廊发射则亏 `+0.983 dB`）、`G_Theory_ZeroFit_le_0p50dB`（`T1` 合并 `0.162` [`AFDM 0.159 / OFDM 0.162`]、`T2 = 0.329`、`C1_N256 = 0.222`、`C1_all4 = 0.529`、`qDiff = 0.0045`）。
+  - **唯一未过项与诚实判死**：**`G_Lock2_GateB_Zak_NonInf_C_inf = False` → `PASS_PRIMARY = False`**。四工况均值 `Ridge EM4 (20.430 dB)` 落后于收敛 `Zak_64x4_Inter64_r38__AMP140 (19.813 dB)` **`-0.6174 dB`**（95% CI `[-1.168, +0.833] dB`，`hw = 1.000 dB > 0.35 dB`），亦落后 `AMP120` `-0.5292 dB`（仅打平 `Slant64` `+0.0082 dB`）。亏损主导来自极端失配+曲率角点 **`R4_HiV_v165_P24_4pct`**（`-2.588 dB`）；探索性事后切片 `R1–R3` 均值 `19.480` 对 `19.519 dB`（`+0.039 dB`，`R1` 仍落后 `0.249 dB`）。
+- **Sol 6/6 全程审计与双拍终审**（[`sol_r18_call1_harness_audit.md`](r18/sol_r18_call1_harness_audit.md)–[`sol_r18_call6_kill_defense.md`](r18/sol_r18_call6_kill_defense.md)）：Call #1–#4 逐轮堵漏（Call #4 `BLOCK_FOR_FIX` 4 项在 v7 中闭环 DBU/DenseEM/理论权重/类外口径 3 项，保留 dev 精度缺口与无新版 GO 记录）；Beat 1/Beat 2 核实全部 8 项 MD5 匹配、纠正两处报告笔误并收窄措辞，出具绑定终裁 **`FINAL_ADJUDICATION: KILL`**，左半场斜脊算力帕累托路线正式封关、零补救循环。
+
+
+---
+
+# 第 22 轮（runner `k`，Gemini 4 Carbon high，2026-12-04 22:48 +0800 启动）
+
+- **预算与分工**：约 8 小时（22:48–06:48），主账本为 **跨层倒挂**、**去先验**、**省开销**（GATES.md §4；顺手碰到紧界/算力/性能好题亦可立卡并在本文件注明）。输入目标约 80% 锚定已发表论文、20% 自由切口；轨道组合目标约 50% `core`、30% `adjacent`、20% `explore`。跨家族评审使用 `codex exec`（`gpt-6.2-sol`，只读模式，`-C /tmp/codex_empty` 避开 Trellis 钩子）。远程计算使用 `deinlab:/data/guoyikun/tmp/funnel_k_r22/`（最多 20 核，tmux `g_funnel_k_r22*`）。
+- **第一性原理分解**：已独立撰写 [`abstractions/k-20261204.md`](abstractions/k-20261204.md)，随后对照 `ABSTRACTION.md` 补充三点分歧（v3 多波形/NTN/MIMO 范围更新、结构化多自由度去先验 vs 单标量 $O(1/N)$、闭环与单测准则冲突的代数根源）。
+
+## 循环 1：灵感深读（22:55–23:08 +0800）
+- **精读文献（8 篇 2024–2026 顶刊/最新预印本）**：
+  1. `Tang, Fei, Wei & Masouros, IEEE TWC 2026` (`10.1109/twc.2026.3692638`, `arXiv:2508.12215`) 及续作 `Tang et al. Sep 2026` (`arXiv:2609.09644`)：提出基于上行 SBL 信道估计的下行免均衡符号级预编码（SLP）AFDM，在无编码高 SNR 区胜过 MMSE，但假设静态上下行互易（或完美神经网络信道预测）且按最差符号间距 `max-min` 优化。
+  2. `Yuan, Guo, Jin, Z. Liu & P. Xiao, Nov 2026` (`arXiv:2611.14877`)：无保护带均匀交织导频 SISO-AFDM 因子图联合估计检测，但严格依赖整数时延与未编码 QPSK。
+  3. `Q. Luo et al., Oct 2026` (`arXiv:2610.41997`)：双分数（FDFD）AFDM 双导频 `2D-GA-SBL`，需 $3Q+2 = 59/256\ (23\%)$ 保护带开销与 $40\%$ 导频功率，并在结论自述“有色残余数据干扰建模、稳健保护带设计与未知径数”未解。
+  4. `Wang, Pan, Ren, Wu & J. Wang, IEEE JSAC Nov 2026` (`10.1109/jsac.2026.3751268`)：双分数 SIMO/MIMO-AFDM `TT-SVD` 估计，因单符号仅见耦合截距 $\mathrm{loc}_i = \nu_i T - 2Mc_1(l_i+\iota_i)$ 而连发 $N_p=10/13$ 个带保护带导频符号，自述 Fig. 10/13 中频谱效率反输 OTFS。
+  5. `Muppaneni & Chockalingam, Jul 2026` (`arXiv:2607.08247`) 与 `Sheikh & Calderbank, Oct 2026` (`arXiv:2610.16033`)：Zak-OTFS 叠加扩频导频在高斯成形下反输嵌入导频；接收匹配滤波给噪声着色被标准白噪声正则化忽略。
+  6. `Yang, Shao, Hou & Ma, Sep 2026` (`arXiv:2605.00049`)：未知稀疏度 BIC 结构估计，仅限整数格点与笛卡尔积共享多普勒支撑。
+  7. `Sun, Wang & S. Jin, Jul 2026` (`arXiv:2607.25562`)：多低轨卫星无蜂窝 OTFS 上行联合估计检测，依赖粗几何先验框定波束–时延–多普勒局部窗且假设单一 CP 覆盖各星残余时延差。
+  8. `Mirabella, Rou, de Abreu & Vitetta, IEEE JSAC Nov 2026` (`10.1109/jsac.2026.3751260`)：连续时间 AFS-AFDM 模型与脉冲成形边缘子载波抑制。
+- **零成本解析排雷（建探针前先砍伪痛点）**：
+  - 排除“上行离散网格 SBL/BEM 直接周期外推下行”：钢人必配离网多普勒参数外推；单纯高斯相位误差阻尼属教科书鲁棒预编码（Shenouda TSP'08），不单立。
+  - 排除“纯白噪下未知径数 $P$”：`NOMP + CFAR`（Mamandipoor TSP'16）本身无需已知 $P$。
+  - 排除“`Wang & Pan JSAC'26` 13 符号槽内改放双满带前导”：在 $|\nu_i T_{\mathrm{sym}}|=0.28<0.5$ 下标准双符号前导（5G Type-A 双 DMRS / `OFDM_2Pre`）直接无混叠可解，不构成新算法题。
+
+## 循环 1（续）：探针 D1 实测与丢弃（23:12–23:46 +0800）
+- **草稿 D1（去先验：单帧双色散簇信道去除统计 PDP 与多普勒谱先验）** → **丢弃（记入 `dropped.md`）**：
+  - 探针 [`r22/probes/p1_clean_ep_prior.py`](r22/probes/p1_clean_ep_prior.py) 与归因探针 [`r22/probes/p1b_kronecker_check.py`](r22/probes/p1b_kronecker_check.py)（双侧清洁保护带泄漏 `1.86e-13`，`N=256, L_cp=8, Q_bem=5`）显示：`InstGenie`（`-13.75 dB` NMSE）领先 `OnGridSBL`（`-9.76 dB`）的表观差距全部来自给上限臂喂了当帧随机抽样的瞬时连续时延真值；换成真正的统计二阶先验 `StatPDP_LMMSE`（`-9.91 dB`）后，无先验 `OnGridSBL`（`-9.76 dB`）与离网共享多普勒 `KronSBL`（`-9.81 dB`）已追至 **`0.10–0.15 dB` NMSE** 内，远低于去先验账本 `1.0 dB` 门槛。
+  - **教训**：检验“去统计协方差先验”时，上限臂必须只给系综统计先验 $\mathbb{E}[\mathbf{h}\mathbf{h}^H]$，严禁把当帧瞬时连续支撑当“统计先验”喂进上限臂（呼应 `LESSONS.md` 规则 6 与观察 2）。
+- **解析排雷 2**：对 `Tang TWC'26` 编码符号级预编码检索发现 `Law & Masouros TCOM'18` 与 `Wang, Yi & Shi Jin arXiv:2310.07436 / 2310.10296` 已覆盖平均 SER 最小化与编码 SLP 软解调，零仿真排除；对 `Sun, Wang & Shi Jin Jul 2026 (arXiv:2607.25562)` 多低轨星未知粗位置先验核算一阶导频匹配滤波信干比：$N_r=64, N_p=126, Q=4096$ 下纯导频二维互模糊匹配滤波自带 `+21.1 dB` 抗自身数据串扰比与 `+42.5 dB` 热噪比，简单波束–时延–多普勒粗搜即可零成本恢复候选框，零仿真排除。
+
+## 循环 2：跨账本深读与先例排雷（23:47–00:05 +0800）
+- **精读文献（12 篇缓存论文 + 检索查重）**：
+  1. `Mattu, Mehrotra & Calderbank, Jul 2025` (`arXiv:2507.12593`)：差分 Zak-OTFS 用上帧硬判决做互模糊信道估计省导频（原式 (8) 漏写帧间载波多普勒相移 $e^{j2\pi\nu_i T}$）；查看板发现 `c02/c46/l33` 已结案且 `Stojanovic 2006/2008`、`arXiv:2604.07308`、`arXiv:2607.09184` 已占帧间判决导向跟踪，不重开。
+  2. `Kong, Xu, Z. Liu, Tang & Y. Zeng, Nov 2026` (`arXiv:2611.06063`)：异构 $c_1$ 下行 AFDMA 剩余类正交分配，仅设理想 CSI；核算发现 `Common-Max-c1` AFDMA 在相同导频开销下与异构 $c_1$ 误码率完全一致（Fig. 8c-d），仅差接收端均衡带宽算力（归 `g` 算力账），不入主账本。
+  3. `Dai, Q. Luo, S. Li & P. Xiao, Jul 2026` (`arXiv:2607.12510`)：`AFDM-FTN` 引入双侧 $2N_I+1$ 抽头使保护带膨胀 $+4Nc_1 N_l$，且 Fig. 13 将正交 `AFDM` 锁在同 $r_c=1/2$ 未按等净吞吐升码率；反拆属已知 FTN vs 编码权衡，不做。
+  4. `Ding, Xiao, P. Xiao & T. Jiang, IEEE TVT 2026` (`10.1109/TVT.2026.3729877`)、`Xu et al. IEEE TCOM 2025`、`Ge, Guan & Z. Ding Aug 2026` (`arXiv:2608.03896`)、`Mao, Wu & Ottersten Apr 2025` (`arXiv:2504.04686`)：低轨/高机动免授权随机接入（GFRA）；若仅把在格字典换连续多普勒贪婪恢复即退化为 `MMV-NOMP`（Mamandipoor TSP'16）或离网 SBL（Shen JSAC'22）。
+  5. `Cui et al. Sep 2026` (`arXiv:2606.04698v2`) 与 `Savaux et al. Sep 2026` (`arXiv:2609.01255`)：预啁啾 $c_2$ 微扰降 PAPR，因 $|\Lambda_{c_1}|=1$ 时域包络与 OFDM 完全同构，属 $\mathbf{F}_N\to\mathbf{A}$ 符号搬运，排除。
+  6. `Zhu, Sui, Z. Liu & Farhang, Oct 2026` (`arXiv:2610.11758`)：时域+仿射域移位估计，核出其式 (17)–(18) 代数线性相关（$l_i$ 恒抵消），且保护带仅省 11%（`<15%`）。
+  7. `Tasin & Al-Imran, Oct 2026` (`arXiv:2610.33663`) 及姊妹篇 `Tasin & Rahman, Oct 2026` (`arXiv:2610.33672`)：长时延扩展下功放导频畸变指纹令频域平滑失效；检索无波形词文献命中 `Zhidkov 2016 (arXiv:1612.09222)` 与 `Olfat & Bengtsson Signal Process. 2020` 已做泰勒多项式功放+多径联合最大似然估计，当场排雷避免单篇先例撞车。
+  8. `Wang, Ren, Pan, Weng & J. Wang, Dec 2025` (`arXiv:2512.02353`) 与 `Yuan, Guo, Z. Liu & P. Xiao, Nov 2026` (`arXiv:2611.14877`)：多用户 ZC 循环移位共享保护带已被 `2512.02353` 占据；时域等距脉冲簇导频已被 `Kannu & Schniter IEEE TSP 2005/2008`（`TDKD`）占据，零仿真排除。
+
+## 循环 2（续）：探针 D2、D3 实测与丢弃（00:06–00:35 +0800）
+- **草稿 D2（跨层倒挂：多低轨星下行异步到达下空时重发预编码倒挂，锚定 `Yun, Cho & Choi, Nov 2026, arXiv:2611.10482`）** → **丢弃（记入 `dropped.md`）**：
+  - 探针 [`r22/probes/p2_yun26_async_st_inversion.py`](r22/probes/p2_yun26_async_st_inversion.py)（Ka 20 GHz, `16x16` UPA, 7 颗可见星，小区半径 30 km 星历中心预补偿后星间到达时延差中位数 `19.0–22.5 µs`）证实：原论文同步快照模型下的 `YunL3` 在物理异步到达（符号周期 `8.92 µs`）下确实从 `7.93 / 9.28 / 11.43 bit/s/Hz` 暴跌至 `2.78 / 2.59 / 2.49 bit/s/Hz`；**但**非相干星间到达使星间干扰退化为 $\sum_{\ell=1}^L |\mathbf{h}_{m,j}^H\mathbf{f}_{m,k}[\ell]|^2$（非负模平方和，时域相位零陷自由度恒为零），任何 $L=3$ 重发方案在照付 $1/3$ 预对数速率惩罚的同时毫无星间抑制增益。纯空域单快照基线 `L1_async`（`9.27 / 13.45 / 16.30 bit/s/Hz`）全面碾压异步感知分裂空时预编码 + 接收端 $L$ 抽头 MMSE 合并 `SplitL3_rxMMSE`（`4.23 / 4.75 / 5.46 bit/s/Hz`）。
+- **草稿 D3（省开销：双色散 AFDM 无保护带交织导频联合估计检测，锚定 `Yuan et al., Nov 2026, arXiv:2611.14877`）** → **丢弃（记入 `dropped.md`）**：
+  - 初版探针 [`r22/probes/p3_yuan26_guardfree_coded_headroom.py`](r22/probes/p3_yuan26_guardfree_coded_headroom.py) 检出均衡器未计入估计误差导致的信道残余导频泄漏而随 SNR 倒挂；修正后诚实钢人探针 [`r22/probes/p3b_yuan26_honest_steelman.py`](r22/probes/p3b_yuan26_honest_steelman.py)（16-QAM, `N=256, P=4, l_max=6, alpha_max=1, kv=3`）显示：虽然全保护带 DAFT 导频 `EP_Full(50%)` 在 18 dB 仅达 `2.001 bit/s/Hz`（远低于 `Oracle = 3.299 bit/s/Hz`），但补齐满足多普勒奈奎斯特采样数 $n_c = 2\alpha_{\max}+1 = 3$ 的经典周期时域双侧保护簇基线 `Kannu-Schniter TDKD`（3 簇 `[6零, 6导频, 6零]` 共 54 点，在 `N=256` 占 21%、在原论文 `N=512` 仅占 **10.5%** 开销）单次无迭代即达 **`-20.3 dB` NMSE 与 `2.615 bit/s/Hz`**。经典时域周期导频簇已直接吃掉 DAFT 保护带开销红利，立砍。
+
+## 循环 3：文献扩读与探针 D4 禁区核查丢弃（00:36–02:14 +0800）
+- **精读与零成本排雷**：
+  - `Cao & Shao Sep 2026 (arXiv:2609.07480, SFDM)`：仅带外辐射差 ~1 dB，奈奎斯特折叠与 RRC 完全同构；`Barati, Hadani & Andrews Jun 2026 (arXiv:2606.26420, MIMO Zak-OTFS)`：MIMO 共享保护带叠加导频已被 `Shen TWC'19` / `arXiv:2512.02353` 占据；`Q. Luo Oct 2026 (arXiv:2610.41997)` 双导频 vs $2Nc_1=5$ 单导频 FIM 检验显示单导频 CRLB `std(l)=0.394 vs 0.392` 无信息增益；`Shen, Wu, Chatzinotas & Ottersten TWC'25 (arXiv:2412.20806)` 多用户超 CP 异步到达已被 `Yao Ge, Chi & Guan IEEE TCOM 2026 (10.1109/tcomm.2026.3725036)` 在单 CP OTFS 上占据。
+- **草稿 D4（去先验：多天线无协调同频双色散多径干扰盲 Weyl 子空间白化，锚定 `Naraghi-Pour 2020 arXiv:2011.09010` / `Kuang TVT'25`）** → **丢弃（记入 `dropped.md`，撞 `PROBLEMS.md` §3 已封存线索）**：
+  - 探针 [`r22/probes/p4g_4rx_blind_weyl.py`](r22/probes/p4g_4rx_blind_weyl.py) 在 4Rx (`Nr=4, P1=4, P2=5>Nr, nu_max=1.8, INR=15 dB, SIR=-5 dB`) 上虽验证期望子空间边缘化盲 Weyl 协方差学习在第 0 轮即达 `GMI = 3.204 bit/sym (SER=0.1555)`、逼近已知干扰信道上界 `3.225 bit/sym` 并远超空域/频域 PRB IRC `1.740 bit/sym (SER=0.5256)`，**但**建卡前复核 `PROBLEMS.md` §3 第 43 行发现该问题直接落在已封存旧线索 `P-m-15b-02`（“盲双色散强干扰消除，期望信号单导频、干扰方零导频，Eric 11-29 关”）范围内。严守 `FUNNEL.md`（不重开 `PROBLEMS` §3 标证伪/已关项）与 `round-22.md`（“停放卡和旧判决线索本轮不动”），在建卡前主动终止并归档丢弃。
+  - **教训**：在跨轮复盘后进入新切口前，必须先逐行比对 `PROBLEMS.md` §2–§3（不仅是 `BOARD.md` 卡片标题），防止在换天线数或换账本名义下触碰已封存问题。
+
+## 循环 4：多用户双色散下行预编码深读与探针 D5 丢弃（02:15–03:24 +0800）
+- **精读与零成本排雷**：
+  - `Cheng, Lv & Peng Aug 2026 (arXiv:2608.03293)` 低轨星 DSE：星历预补偿后 $\Delta\alpha B T = 0.033 \ll 1$（`FUNNEL.md` 第 7 行排除裸频偏）；`Shi, You, Hong, Gao & Fettweis 2021 (arXiv:2105.09628)` FDD 下行 89% 导频开销：1 秒检验确认连续 `3D-NOMP` 在 64 点观测已达 `-24.05 dB` NMSE；FDD 角度–时延–多普勒部分互易已被 `Y. Liu, F. Gao et al. JSAC'20` 与 `Adhikary & Caire TIT'13 (JSDM)` 占据；上行重叠导频已被 `Zhang, Zhu, Guan & Lau TWC'25` 占据。
+  - 精读 `Rang Liu, Ming Li, Swindlehurst, Franchi & Schober Jul 2026 (arXiv:2607.05119)`、`Zhu et al. Mar 2025 (arXiv:2503.10525)`、`Shuangyang Li, Yuan & Caire IEEE TCOM 2023 (arXiv:2301.02453)`、`Pandey, Raviteja & Viterbo IEEE TVT 2021 (arXiv:2011.12241)` 与 `Viteri-Mera & Teixeira IEEE Access 2016 (arXiv:1608.06005)` 全文。
+- **草稿 D5（跨层倒挂：临界负载双色散下行 MU-MIMO 支撑受限非交换 Weyl 伴随零陷预编码，锚定 `Rang Liu Jul 2026 arXiv:2607.05119`）** → **丢弃（记入 `dropped.md`）**：
+  - 高斯和速率探针虽显示支撑受限 Weyl 伴随零陷（`8.36 bit/s/Hz`）胜过逐 DAFT 格 WMMSE（`4.20 bit/s/Hz`）与整块 RZF 预均衡（`7.70 bit/s/Hz`），且海森堡切空间加边界啁啾包裹将对易残差压至 `35–55 dB` SIR；**但**等净吞吐 16-QAM QC-LDPC 闭环实测 [`r22/probes/p5_weyl_mumimo_closedloop_probe.py`](r22/probes/p5_weyl_mumimo_closedloop_probe.py) 揭示决定性物理事实：在固定星座均匀比特加载下，R1 调优的整块 MMSE/RZF 预均衡（`Zhu et al. Mar 2025`，仅需 2 个下行导频格估标量增益 $\hat{\beta}_k$，同时把 $N$ 个衰落子信道均衡为等信噪比平坦 AWGN 信道）在 `8/10/12/14 dB` 悬崖区取得 `FER = 0.75 / 0.50 / 0.30 / 0.15`（同保护带亦达 `0.65 / 0.55 / 0.40 / 0.15`），连**白送真值 CSIR 的无约束空时块对角化 `DenseBD_True`**（`0.85 / 0.75 / 0.55 / 0.30`，因留下未预均衡瑞利子信道波动且付 ~20% DMRS 保护带开销）都被 `BlockRZF` 反超约 `2.0 dB`。`BlockRZF` 的唯一代价是 $O(K^3 N^3)$ 矩阵求逆算力（属 runner `g` 传统算力账），在 `跨层倒挂 / 省开销` 账本上无正余量，立砍。
+  - **教训**：高斯注水容量 $\sum \log_2(1+\gamma_n)$ 偏爱不预均衡的块对角化，但固定 QAM + LDPC 编码 FER 因凹互信息 Jensen 效应强烈偏爱发射端 MMSE 预均衡（且仅需标量导频）；下行预编码探针必须在第 1 步直接测编码 QAM FER，不得拿高斯容量代替（呼应 `FUNNEL.md` 第 32 行）。
+
+## 循环 5–6：上行多用户导频、音调注入与 DAFT 展宽闭环探针 D6–D8 及转向诊断（03:25–04:50 +0800）
+- **精读与代数零成本排雷**：
+  - 全文审读 `Ruizhe Wang, Cunhua Pan & Jiangzhou Wang IEEE TSP 2026`、`Hanning Wang, Chen & Farhang May 2026 (arXiv:2605.04716)`、`Priya, Hong & Viterbo TWC'24`、`Novero, Mohammed & Calderbank Oct 2026`、`Benzine, Bemani, Ksairi & Slock Nov 2025 (arXiv:2504.13762v2)`、`Sundeep Rangan Sep 2026 (arXiv:2511.09464v3)`、`Mirri, Paolini, Narayanan & Calderbank Jul 2025 (arXiv:2507.22013)`、`Yupeng Zheng, Ang Li, Yi Ma & Tafazolli Apr 2026 (arXiv:2604.18060)`、`Senger, Rou & de Abreu Oct 2026 (arXiv:2610.09851)`、`Abela & Arslan IEEE TCOM 2026`、`Mirabella, Rou, de Abreu & Vitetta IEEE JSAC Nov 2026 (arXiv:2602.20909v2)`、`Cheng Shen & Jinhong Yuan Apr 2026 (arXiv:2604.07680)`、`Tang, Shuangyang Li, Mao & Zilong Liu Sep 2026 (arXiv:2609.09644)`。
+  - 代数排雷：① 单帧双分数导频解耦（`Wang JSAC'26`）在欠扩展域已被 3 簇周期时域导频 `TDKD`（10.5% 开销）线性解开；② 长期统计协方差投影（`Rangan Sep 2026`）满足酉不变性 $\mathbb{E}[\mathbf{v}_j\mathbf{v}_j^H]=\mathbf{Q}_j\otimes\mathbf{I}_N$，统计特征波束 CDD 已被 `Dammann & Kaiser 2001` 占据，且 TDD 跨块老化碰撞停放卡 `25-h02`；③ 单天线免授权编码随机接入（`Mirri Jul 2025`）在 `BOARD.md:122`（`I-20261122-l09`）已被 Eric 明确标“单天线免授权离主场远”排除；④ 过扩展或大时延窗无保护带导频直撞 `STATE.md` SP-AFDM 主线（`res-20261015-03`，`LESSONS` 规则 3）；⑤ 无反馈 FDD 下行零陷在 $(K-1)P \ge N_t$ 且路径增益零均值独立时，自由度上界受 $(K-1)P M_j < N_t N$ 严格锁死（`Vaze & Varanasi TIT'12`）；⑥ RRC 滚降 $\alpha=0.22$ 超出 $\pm 2.5 T_s$ 的脉冲拖尾功率已低于 `-22 dB`（编码工作区热噪声下 7–10 dB），经 `R3` 软反馈即消尽。
+- **草稿 D6（省开销：上行双色散 MU-MIMO 压缩共享导频省开销，锚定 `Ruizhe Wang & Cunhua Pan IEEE TSP 2026`）** → **丢弃（记入 `dropped.md`）**：
+  - 原文为 $K=8$ 用户分配互不重叠的 $K M_p$ 导频格；探针 [`r22/probes/p6_wang_pan26_shared_nomp.py`](r22/probes/p6_wang_pan26_shared_nomp.py)（`0.48 s`）实测在总开销仅 `17.2%`（`44/256`）的随机 QPSK 共享时域导频窗上，教科书多用户联合 `3D-NOMP`（`Mamandipoor TSP 2016`）靠 $N_{\mathrm{BS}}=16$ 空域导向矢量与时延–多普勒字典直接达到 `-18.64 dB` 逐用户信道 NMSE，属于教科书参数化估计已解（`Level 1`）。
+  - **教训**：多天线论文用正交划分导频换闭式解并不意味着共享导频未解；建卡前必先跑多维 `NOMP/SBL` 检验压缩感知恢复基线。
+- **草稿 D7（跨层倒挂：音调注入降峰均比 AFDM 在功放限幅与多径闭环下的排序倒挂，锚定 `Zheng, Ang Li, Yi Ma & Tafazolli Apr 2026 arXiv:2604.18060`）** → **丢弃（记入 `dropped.md`）**：
+  - 原文仅在单径 AWGN 下测 64-QAM `IBO = 4.5 dB` 的未编码 SER；探针 [`r22/probes/p7_zheng26_ti_multipath_steelman.py`](r22/probes/p7_zheng26_ti_multipath_steelman.py) 同时检验 AWGN 与 4 径双色散信道：在 AWGN 下，零发射端改动的教科书 2 轮接收端迭代削波抵消 `RxIC_NoTI`（`Kim & Stüber JSAC 1998`）在 `26/30 dB` 达 `SER = 0.0002 / 0.0000`，反超白送注入格点真值的 `CRTI_OracleB`（`0.0021 / 0.0001`，因音调注入付了平均发射功率膨胀税）；在 4 径双色散信道下，`CRTI_OracleB`（`0.3407 / 0.2268 / 0.1510`）相对 `RxIC_NoTI`（`0.3806 / 0.2587 / 0.1748`）余量不足 `0.6 dB`，不过 `GATES §3 Q3` 真值上界门。
+  - **教训**：发射端星座扩展降峰均比方案在 `GATES §1` 下必须先对决零功率税的接收端 Bussgang/迭代削波抵消钢人。
+- **草稿 D8（跨层倒挂：DAFT 展宽上行残余啁啾率在饱和功放与 R3 迭代均衡下的凹凸性翻转，锚定 `Senger, Rou & de Abreu Oct 2026 arXiv:2610.09851` 与 `Tao IEEE TWC 2026`）** → **丢弃（记入 `dropped.md`）**：
+  - 探针 [`r22/probes/p8_senger26_dafts_closedloop.py`](r22/probes/p8_senger26_dafts_closedloop.py) 在 `N=128, M=64` 上实测线性功放与 Rapp 饱和功放（`IBO=3.5 dB`）配 2 轮软反馈 `MMSE-PIC`（`R3`）：虽然 `IBO=3.5 dB, SNR=8 dB` 处确实出现与线性功放相反的排序（`β=0` 的 `GMI_R3=1.845` 反超 `β=π mod 1` 的 `1.803`），但整个参数域摆幅仅 `0.02–0.042 bit/sym`（约 `0.3 dB < 0.8 dB` 门槛），且静态标量 $\beta$ 属离线一维可扫参数（`FUNNEL.md` 第 29 行），丢弃。
+  - **教训**：高信噪比下有限星座互信息趋近饱和（Schur 凹），把未编码 BER 指数尾部的 `4.4 dB` 差距压缩到 `<0.4 dB`。
+- **阶段反思与强制转向（Pivot 诊断，`SKILL.md` Step 5 & Pivot）**：
+  - **死因统计（前 8 个实测探针草稿 D1–D8）**：教科书/已发表满配钢人追平 `6` 个（`D1` SBL、`D3` TDKD、`D5` BlockRZF、`D6` 3D-NOMP、`D7` RxIC+OracleB、`D8` GMI 摆幅不足），物理机制反噬 `1` 个（`D2` 异步功率可加性），撞已封存旧线索主动撤回 `1` 个（`D4` 撞 `P-m-15b-02`）。
+  - **METHODS §X 诊断**：前 8 个探针 100% 集中在纯通信 `轨 A`（单向信道估计/线性预编码/降峰均比），在该拥挤街区里 `NOMP`、`TDKD`、`BlockRZF` 与 `R3` 软反馈构成了严密封顶；而 `ABSTRACTION.md` §4 的 **`轨 B`（`AFDM-ISAC` 通感双向耦合）** 与 **`紧界与分界` 账本** 至今 `0` 探针覆盖！
+  - **转向决定（04:50–05:45 +0800）**：彻底离开纯通信单向线性收发，切入 **`轨 B`（`AFDM-ISAC` 通信译码与雷达杂波/随机数据旁瓣的双向耦合 `跨层倒挂`，以及双功能波形参数分界）**，检验是否存在单向独立优化必亏 `≥0.5 dB`、闭环联合设计净赢 `≥0.8 dB` 的真问题。
+
+## 循环 7–8：轨 B 通感耦合、有限探测下行预编码与自由切口去先验探针 D9–D10（04:51–05:20 +0800）
+- **精读与代数零成本排雷**：
+  - 全文审读 `Shiqi Cui, Tianqi Mao, Sui & Masouros IEEE JSAC Nov 2026 (arXiv:2605.19759, DAFT-s-AFDM ISAC + PCS)`、`Shiqi Cui, Sui, Mao & Zhaocheng Wang Sep 2026 (arXiv:2606.04698v2, 自适应 c2 微扰 PAPR-WISL)`、`Tingjun Lyu & Shi Jun 2026 (arXiv:2606.05084, AFDM 雷达精确 FIM)`、`Novero, Mohammed & Calderbank Oct 2026 (arXiv:2610.39110v2, 过扩展模算术 Zak-OTFS)`、`Barati, Mohammed, Hadani & Jeffrey Andrews Jun 2026 (arXiv:2606.26420, MIMO Zak-OTFS)`。
+  - 代数排雷：① `Cui Sep 2026` 发射端无边信息 $c_2$ 相位微扰在高阶 QAM 下安全角按 $\arccos((\sqrt{M}-2)/[\sqrt{2}(\sqrt{M}-1)])-\pi/4$ 塌缩（64-QAM 仅 $7.7^\circ$），且接收端重演发射端确定性算子消除失真与 `Kim & Stüber JSAC 1998` 同构（`Level 1`）；② 单站/译后已知波形下非恒模 QAM 随机距离–多普勒旁瓣（`Ni TWC'26` / `Cui JSAC'26`）仅存在于匹配滤波接收机，换教科书正交杂波子空间投影 `Colone TAES 2009 (ECA)` 即消除强杂波随机旁瓣（盲分数杂波已由本库 `L3` 卡 `k02` 占据）；③ 下行多用户 `MIMO-AFDM ISAC` 在 $(K\cdot P)>N_t$ 下向 $\ker(\mathbf{H}_{\mathrm{comm}})$ 投影专用感知流，属静态 `MIMO-OFDM` 零空间通感预编码（`Liu & Masouros TWC'20`）叠加整块矩阵化（`Zhu Mar 2025`）的直接块矩阵搬运（判 `(2)`）；④ `Barati & Andrews Jun 2026` 在高导频功率比下吞吐下滑系接收机未减去已估导频响应 $\hat{\mathbf{H}}\mathbf{x}_p$，补齐零阶校准即消失；⑤ 开环莱斯 $4\times 4$ `MIMO-AFDM` 逐天线不同啁啾满足 $\sum_t \mathcal{H}_t\mathbf{U}_t\mathbf{U}_t^H\mathcal{H}_t^H = \sum_t \mathcal{H}_t\mathcal{H}_t^H$ 严格酉不变，跨天线酉扩频均化流间信噪比已被 `D-BLAST (1996)` 与历史杀卡 `I-20261122-l30` 覆盖。
+- **草稿 D9（跨层倒挂：上行有限信噪比探测误差下双色散下行 `BlockRZF` 自干扰涂抹与保稀疏 DMRS 倒挂，锚定 `Zhu et al. Mar 2025 arXiv:2503.10525`）** → **丢弃（记入 `dropped.md`）**：
+  - 机制假说：上行 SRS 估计误差 $\mathbf{E}_k$ 乘稠密矩阵求逆 $\mathbf{W}_k^{\mathrm{RZF}}(\hat{\mathbf{H}})$ 会产生铺满全帧的非稀疏 IIR 自干扰，无法被紧凑下行导频重估，从而在有限上行探测信噪比下反输给保稀疏空域/块对角预编码配 `15.6%` 下行预编码 DMRS。
+  - 探针 [`r22/probes/p9_imperfect_ul_csit_blockrzf.py`](r22/probes/p9_imperfect_ul_csit_blockrzf.py)（`Nt=4, K=2, P=3`, 16-QAM, `DL SNR=15 dB`）实测证伪：即便在恶劣上行误差 `UL_NMSE = -8.0 dB` 下，经 R1 调优正则化 $\alpha$ 的标量导频 `BlockRZF_optA` 仍达 **`2.069 bit/s/Hz/user`**，大幅击败保稀疏 `SpatialRZF+DMRS`（`1.628`）与 `BD+DMRS`（`1.079`）；更关键的是，白送全稠密级联信道真值的不可达上限 `BlockRZF_OracleDenseCSIR`（毛速率 `2.463`）一旦扣除 `15.6%` 下行 DMRS 预对数开销（`0.844 × 2.463 = 2.079`），与仅发标量导频的 `BlockRZF_optA`（`2.069`）仅差 `0.01 bit/s/Hz`。
+  - **教训**：`BlockRZF` 将期望能量高度集中于主对角标量 $\beta_k\mathbf{I}_N$，残余 IIR 自干扰被摊薄至 $O(\sigma_e^2/K)$，为重估该二阶残余而付出的 `~15%` 下行导频预对数税恰好抵消全部均衡收益。
+- **草稿 D10（去先验·自由切口：双色散 AFDM 部分频带同频干扰去除频谱掩码先验）** → **丢弃（记入 `dropped.md`）**：
+  - 探针 [`r22/probes/p10_pbi_priorfree_r3_check.py`](r22/probes/p10_pbi_priorfree_r3_check.py)（`N=256`, 16-QAM Rate-1/2 QC-LDPC, `12.5%` 未知子带受 `SIR = -3 / -6 dB` 干扰）：初测未设门限的平滑周期图白化因把干净子带上的未知数据功率涨落（`1/\sqrt{16}=0.25 >> \sigma_w^2`）误判为噪声，在悬崖区落后已知 PSD 先验接收机 `~3.5 dB`；但按 `GATES §1` 给无先验基线补齐已知信道期望信号功率扣除与 2 行 **R1 调优卡方离群门限**（`rb_obs > 1.60·rb_sig + 2.5·σ_w²`）加 QC-LDPC `R3` 软反馈后，`BlindPSD_R3` 在 `SIR=-6 dB, SNR=16/18/20 dB` 达 `FER = 0.20 / 0.08 / 0.04`，紧贴 `GivenPrior_R3`（`0.12 / 0.04 / 0.00`），差距缩至 **`0.4–0.5 dB`（`< 1.0 dB` 去先验门槛）**；且异步窄带子空间分支与历史杀卡 `I-20261126-m03` 紧邻，诚实丢弃。
+  - **教训**：检验“去噪声/干扰方差先验”时，无先验钢人必须包含基础假设检验门限（防干净区信号功率涨落虚警），否则测出的 `3–4 dB` 差距系未调参假象。
+
+## 停轮校验：20 篇 2025–2026 目标领域论文重放校准与协议停轮（05:20 +0800）
+- **停轮条件核对（`SKILL.md` 第 66–73 行）**：本轮已满 `4` 次实质性跨层/跨轨转向（SISO/多星先验与导频 → 多天线盲白化与非交换下行预编码 → 多用户共享导频与功放/展宽闭环 → 轨 B 通感耦合与部分频带去先验），累计完成 **`10` 组多工况实测探针（`D1–D10`，共 `19` 份脚本）+ `27` 项定量解析深筛 = `37` 个深度审计草稿（`> 4×8 = 32`）**，覆盖全部三个主账本（`跨层倒挂`、`去先验`、`省开销`）及 `紧界与分界`、覆盖两类输入（锚定论文 `7` 组探针 / 自由切口 `3` 组探针）与 `core / adjacent / explore` 三轨，耗时逾 `6.5` 小时。
+- **20 篇 2025–2026 最新论文过 `GATES v3` 重放结果**（详表见 [`r22/k_summary.md`](r22/k_summary.md)）：对本轮精读的 20 篇 2025–2026 顶刊/最新预印本逐篇重放 `GATES v3` 发现 **`0 / 20` 能过当前 `跨层倒挂 / 去先验 / 省开销` A 档门**——其中 `12 / 20` 死于补齐单篇经典教科书钢人（`NOMP`、`Kannu-Schniter TDKD`、`BlockRZF`、`Kim-Stüber RxIC`、`Colone ECA`），`5 / 20` 死于 `FUNNEL` 范围/品味红线（$\mathbf{F}_N\to\mathbf{A}$ 搬运、单天线免授权、纯雷达无通信、未预补偿裸频偏、主线 SP-AFDM 重叠），`3 / 20` 死于补齐 `R1+R3` 编码闭环后净余量跌入 `0.15–0.6 dB`。说明本轮在**单帧欠扩展高斯线性估计/预编码 + 常规导频省开销**这一局部战场上已触及经典钢人硬顶，而非通用物理层耗尽。
+
+## GATES §6 本轮健康读数（第 22 轮 · runner `k`）
+- **进卡数（按输入类型分开）**：**`0` 张**
+  - **锚定论文**：进卡 **`0` 张**（实测探针草稿 `7` 组：`D2, D3, D5, D6, D7, D8, D9`；另完成定量解析排雷 `21` 项，精读全文 `70+` 篇）。
+  - **自由切口**：进卡 **`0` 张**（实测探针草稿 `3` 组：`D1, D4, D10`；另完成自由度/不变量解析排雷 `6` 项）。
+- **死因分布**：
+  - **实测探针草稿（`10` 组）**：
+    1. *配满 `GATES §1` 教科书/已发表最强对手（含 `R1` 调参与 `R3` 迭代反馈）后净余量不足账本门槛*：**`8` 组（80%）**——`D1`（SBL 追至 `0.15 dB`）、`D3`（周期时域导频簇 `TDKD` 仅 `10.5%` 开销达 `-20.3 dB`）、`D5`（`BlockRZF` 预均衡在 16-QAM LDPC 下反超理想 CSIR 块对角化 `~2.0 dB`）、`D6`（`17.2%` 共享导频上联合 `3D-NOMP` 达 `-18.64 dB`）、`D7`（接收端 2 轮削波抵消反超 `OracleB`，4 径余量 `<0.6 dB`）、`D8`（Rapp 功放 + `R3` 下残余啁啾率 GMI 摆幅仅 `0.3 dB` 且属静态一维参数）、`D9`（`-8 dB` 上行误差下标量导频 `BlockRZF` 扣开销后持平全矩阵真值 `2.069 vs 2.079`）、`D10`（补 2 行卡方离群门限后 `BlindPSD_R3` 追至 `GivenPrior_R3` 的 `0.4–0.5 dB` 内）。
+    2. *物理模型修正后候选机制自身倒亏*：**`1` 组（10%）**——`D2`（多低轨星异步到达使星间干扰退化为非负功率和，空时重发白付 `1/3` 速率税）。
+    3. *建卡前查出落入已封存/停放旧线索主动撤回*：**`1` 组（10%）**——`D4`（4Rx 盲 Weyl 子空间白化虽胜空域 IRC `+1.46 bit/sym`，但撞 `PROBLEMS.md §3` 已关项 `P-m-15b-02`）。
+  - **解析/零成本深筛草稿（`27` 项）**：跨领域已有同构先例（`Level 1/2`）`14` 项（52%），自由度/秩/酉不变性理论上界锁死 `7` 项（26%），撞停放卡/`STATE.md` 主线/`BOARD` 禁区主动避让 `6` 项（22%）。
+- **死前耗时**：
+  - 解析深筛草稿：平均 `4–8 分钟/项`（零仿真，靠自由度计数、酉不变性与无波形词查新当场裁决）；
+  - 实测探针草稿：本机单线程脚本单次运行 `0.48–31.5 秒`，含文献核对、钢人搭建、跨指标（容量→编码 FER）复核与落盘平均 **`32 分钟/组`**（中位数 `24 分钟`；最短 `D6` `8 分钟`，最长 `D4` `95 分钟`、`D5` `68 分钟`）；
+  - 远程 `deinlab` 算力消耗：**`0.00 CPU 核时 / 0 GPU 分钟`**（无草稿通过 `GATES §3` 建台前四问）。
+- **A 通过数**：**`0`**
+- **S 通过数**：**`0`**
+
+## 规则候选（待 Eric，`FUNNEL.md` 第 40 行）
+1. **下行预编码与星座整形草稿首轮探针禁用高斯容量 $\log\det$ 充当编码 FER 代理**：高斯注水偏爱不预均衡的子空间正交化，而固定 QAM + LDPC 因凹互信息 Jensen 效应强烈偏爱发射端 MMSE 预均衡（`D5` 中两者排序反转逾 `2.0 dB`）；建议在 `FUNNEL.md` 第 32 行补半句“下行预编码首轮探针直测固定星座 GMI 或短码 FER，不拿 $\log\det$ 筛方向”。
+2. **区分“原论文漏掉经典教科书基线导致的假痛点”与“锚点不可用”**：2025–2026 多篇顶刊锚点（`Wang-Pan TSP'26`、`Yuan Nov'26`、`Zheng Apr'26`）原图正常点可精确复现，但仅把 1998–2016 单篇教科书方法（`TDKD`、`3D-NOMP`、`Kim-Stüber`）装进原设定就吃光全部余量；建议在 `GATES §6` 死因统计中单列“原锚点漏经典钢人”，便于后续筛选高含金量锚点源（优先选已对比过 `NOMP/MMSE-SIC/RZF` 仍卡住的论文）。
+3. **去方差/干扰谱先验类探针的 `R1` 钢人默认含卡方离群门限**：未加门限的盲方差估计会把干净区信号功率涨落（$1/\sqrt{B}$）当成干扰而虚报 `3+ dB` 假余量（`D10`），加一行奈曼–皮尔逊/卡方门限即可排除该假象。
+
+
 ---
 
 # 第 24 轮（runner `k` · Gemini 4 Carbon high · 2026-12-05）
@@ -302,5 +530,94 @@
   - 定量解析与亚秒级深筛：本机单核 `< 0.7 s`（严守本机 `< 3 s` 铁律），含全文核查与去行话检索平均 **`5 分钟/项`**；
   - `deinlab` 端到端编码实测探针（`D3–D10`，`8–16` 核并行）：单次远端运行 `11.5–166.6 秒`（合计远端墙钟约 `9.5 分钟`、`~1.1 CPU 核时`，`0 GPU 分钟`），含原论文正常点复现、编码 LDPC + `R1/R3` 钢人拆台与落盘平均 **`24 分钟/组`**；
   - `deinlab` 清理状态：所有 `g_funnel_k_r24*` `tmux` 会话与 `/data/guoyikun/tmp/funnel_k_r24/` 已于提交脚本后彻底清空校验（`NONE`）。
+- **A 通过数**：**`0`**
+- **S 通过数**：**`0`**
+
+
+---
+
+# 第 25 轮（夜间跑 · runner `k` · Gemini 4 Carbon high · 2026-12-05 23:53 +0800 起）
+
+- `2026-12-05 23:53 +0800` **开轮同步与本轮硬约束登记**：
+  - 从 `main` (`3e7b30a31`) 同步 `GATES.md`、`FUNNEL.md`、`LESSONS.md`、`PROBLEMS.md`、`dropped.md`、`cards/` 与 `prompts/round-25.md`（提交 `4a7450e17`）。注：`main` 上 `round-25.md` 追加夜间提示后为 `13,873 bytes > 8 KB`（`GATES.md §7`），`funnel.py board ideas` 按规报超限退出；依 `GATES §4/§7` 权限不擅改规则或提示文件，登记至本轮小结「待定 / 规则别扭处」留 Eric 明早定夺。
+  - 完成独立第一性原理分解与 `ABSTRACTION.md` 分歧核对（[`abstractions/k-20261205-r25.md`](abstractions/k-20261205-r25.md)）。
+  - **本轮两条硬纪律与双线拆台余量标准**：
+    1. **先拆台再复现**：每个候选设定第 1 个探针只跑「白送真值上界 `Oracle`」与「配满教科书钢人 `Steelman`（`R1` 调参 + `R3` 软回送 + 标准单模块 `MVDR/IRC/SVD/NOMP/TDKD/ECA/Bussgang`）」两条线；余量判据锁死为：
+       - `性能（SNR）`：`Oracle - Steelman ≥ 1.00 dB`（A 档 `+0.50 dB` 的 2 倍）；
+       - `地板倍数`：`Steelman / Oracle ≥ 5.0×` 且 `Steelman FER ≥ 2e-2` 跨 `≥ 5 dB`（A 档 `2.5×` 的 2 倍）；
+       - `检出率（等虚警）`：等通信可靠度下 `Oracle - Steelman ≥ +16.0 pp`（A 档 `+8 pp` 的 2 倍）；
+       - `离散硬件算力`：同精度离散约束下 `≥ 4.0×`（A 档 `2.0×` 的 2 倍）或同预算质量差 `≥ 1.0 dB`；
+       - `开销 / 硬件 / 去先验 / 贴近上界`：配满钢人距 `Oracle` 损失 `≥ 1.5 dB` 或开销余量 `≥ 30%`。
+       未过当场入 `dropped.md`；过了才复现锚点论文正常点。
+    2. **战区与本机/远端纪律**：只做离散或不理想硬件约束与第二域耦合问题，不做光滑连续纯提速；本机仅做 `≤5 秒` 解析/语法检查，凡 `>5 秒` 的仿真一律在 `deinlab` `/data/guoyikun/tmp/funnel_k_r25/`（会话 `g_funnel_k_r25*`，`≤20` 核）运行。
+- `2026-12-06 00:15 +0800` **文献快筛与 5 项硬件耦合解析排雷（零远程算力消耗）**：
+  1. *发射功放与天线互耦级联失真（锚定 `Xue, Valkama & Viikari, Dec 2026, arXiv:2612.02697`）*：基站端准静态功放与互耦矩阵 $\mathbf{S}_{\mathrm{ant}}$ 级联已被微波领域双输入/共享多天线数字预失真（`Hausmair IEEE TMTT 2018`、`Brihuega & Valkama IEEE TWC/TMTT 2019–2022`）完全占满（`Level 1/2`）。
+  2. *上行 FDMA 终端饱和功放邻道频谱再生互干扰消除*：在接收端迭代重构邻道用户三阶/五阶带外谱泄漏并从弱用户子带减除，已有 `Osawa, Ibi & Sampei (IEEE PIMRC 2015 / IEICE Trans. Commun. 2017)` 完整发表。
+  3. *无源双基地雷达参考通道发射功放非线性杂波对消*：已有 `Searle, Lechner & Doğançay (IEEE Trans. Radar Syst. 2024)` 直接占满。
+  4. *双基地通感接收公共本振相噪与强多径杂波耦合*：一旦通信载荷经 `R3` 译码重构，逐采样最大似然相位锁定（`Henninger et al. CRAP, arXiv:2306.00598`）分子分母同乘 `CNR` 自动相消（残余相位方差 $\frac{1}{2}\sigma_w^2/(M_r\cdot\mathrm{CNR})\times\mathrm{CNR}=\sigma_w^2/(2M_r)$ 与 `CNR` 无关）；共享本振差分距离相关相噪归 `h05`、模块化独立本振归 `h02–h04`。
+  5. *`DFT-s-OFDM` 功放净增益星座整形（锚定 `Lindorfer & Springer, Nov 24, 2026, arXiv:2611.32197`）*：原文表 II 全网格最大总净增益仅 `+0.46 dB < +0.50 dB` A 档门，且与 `K-ESS` 同构。
+- `2026-12-06 00:55 +0800` **探针 P1 → P1b → P1c（一比特接收单站宽带 MIMO-ISAC 强满秩静态杂波耦合，锚定 `Lin, Shen, Xu & Zhao Sep'26 arXiv:2604.07150v2` + `Salman Dec'25 arXiv:2512.02153`）→ 单部件消融证伪丢弃（记入 `dropped.md`）**：
+  - *第 1 步（双线先拆台 [`r25/probes/p1_td_1bit_adc_clutter_isac.py`](r25/probes/p1_td_1bit_adc_clutter_isac.py), `deinlab` `90.95 s`）*：`Nt=Nr=16, K=4, N=64, M=8, CNR=+28 dB, -35 dBc EVM` 下，白送无杂波前输入上界 `Oracle Pd@1e-2 = 0.200 / 0.380 / 0.620`（OFDM）与 `0.200 / 0.335 / 0.620`（AFDM），软正则 `RZF` 2D-R1 钢人取 `{Probit-GLRT, Probit-ECA, SlowTime-MTI}` 最优仅 `0.020–0.055`（差 **`+15.0 ~ +58.0 pp >= +16 pp`**，过双线拆台门）。
+  - *第 2 步（复现锚点正常点 [`r25/probes/p1b_repro_and_rqpin_probe.py`](r25/probes/p1b_repro_and_rqpin_probe.py) Part 1）*：精确复现 `Lin'26` Fig. 5（`SNR=20/30 dB`: `CRB_unq=-44.98/-54.98 dB`, `MSE_unq=-45.51/-54.77 dB`, `CRB_1bit=-43.02/-53.02 dB`, `MSE_1bit_MLE=-42.68/-50.31 dB`）与 Fig. 8a（`SEP=0.001` vs 实测 `SER=0.00100`）。
+  - *第 3 步（构造共轭对实正交固定 `RQ-Pin` 并做严格单部件复数消融 [`r25/probes/p1c_clean_check.py`](r25/probes/p1c_clean_check.py), `deinlab` `108.09 s`）*：排查修清 `P1b` 中功放线性 Bussgang 压缩泄漏（$\alpha_{\mathrm{PA}}=0.928<1$）与 $M^{-1/2}$ 零空间二次连乘后，同时给对手补齐**同构精确零多用户干扰 `CW-ZF` 与共轭对复数消融 `Ablation_ComplexSLP`（$\mu=1.0$）+ 精确功放后杂波 `Probit-GLRT`**。结果显示：适度复数部分白化（$\mu=1.0$）虽不能将两路杂波压至零，但已将约 25%–35% 时域样点拉回 1-bit 转换区，且可同时利用 **I/Q 双路比较器**（比只读单路固定轴的 `RQ-Pin` 天然多 `+3.0 dB` 观测数、通信零陷范数损失更小），独立批次实测 `Prop_RQPin`（`Nominal_AFDM: Pd=0.315, FER=0.321`；`PA_IBO7.5dB: 0.325`；`ClutNMSE_-30dB: 0.280`）与 `CW-ZF / Ablation_ComplexSLP`（`0.320` / `0.340` / `0.295`，`FER=0.250`）完全打平或微负，并识别出 `n_cal=200` 第 199 顺序统计量跨批门限抖动（单位同分布下跨种子波动达 `0.315~0.655`），当场诚实自拆丢弃。
+  - *教训*：① 1-bit 双正交比较器上“牺牲一半比较器换另一半零杂波”自带 `-3 dB` 样本数税与更高的发射零陷范数惩罚，必须与同构中等权重 $\mu=1$ 部分白化 + `Probit-GLRT` 做单部件消融对比；② `Pfa=1e-2` 经验门限若仅用 `n_cal=200`（第 199 序统计量），跨种子批次抖动高达 `±15 pp`，后续凡测 `Pfa=1e-2` 必须采用共享场景或 `n_cal ≥ 800–1000`。
+- `2026-12-06 01:28 +0800` **探针 P2 → P2e（低比特 `2/3/4-bit` ADC + `+12 dB` 强远近双色散 MU-MIMO 上行，自由切口）、探针 P3（`2/3-bit` 离散相移混合接收 + `3/4-bit` ADC 单站宽带强杂波通感，锚定 `Roberts/Heath` + `Kilic Dec'26 arXiv:2612.06126`）、探针 P4 → P4b（终端饱和 Rapp 功放 + `OSR=4 ACLR <= -30 dBc` 掩模双色散 `64-QAM` 上行，锚定 `Lindorfer Nov'26 arXiv:2611.32197`）及 1 项解析证伪（模量化阈值微扰 `MQT-Pin`）→ 全部拆穿丢弃（记入 `dropped.md`）**：
+  - *解析证伪 `MQT-Pin`*：推演将满秩杂波微扰至多比特均匀 ADC 最近比较阈值 $k\Delta$（而非零点）的 Tomlinson-Harashima 型固定方案，5 行玩具验证检出盲 RMS-AGC 步长 $\Delta \propto \sqrt{\mathrm{CNR}}$，故所需微扰功率 $\Delta^2/6 \propto \mathrm{CNR}/4^b$ 仍随 `CNR` 同阶线性增长——在死区显著的高 `CNR` 区微扰功率超发射预算，在微扰可承受区已有 `>50%` 样点天然靠近阈值，当场终止。
+  - *P2–P2e（[`p2_td_lowbit_mumimo_dd_ul.py`](r25/probes/p2_td_lowbit_mumimo_dd_ul.py) .. [`p2e_p3b_p4b_closeout.py`](r25/probes/p2e_p3b_p4b_closeout.py)）*：`2-bit` 与 `3-bit` 下连 `Oracle` 自身都因 $\Delta^2/6 = 4.39 / 1.10$ 卡死在 `0.74–0.84` 与 `0.181–0.281`；`4-bit` 初测出现的 `0.70 vs 0.02` 表观缺口经 `16-bit` 无量化自检抓出系首尾双簇导频间距 $0.87N$ 引发的 `1.09` 周杨氏干涉栅瓣加 `17` 点粗多普勒网格漏峰，换为等距三簇 `TDKD` + `81` 点细网格逐户 `3D-NOMP` + `Probit-SIC` + `R3` 后即缩至 `0.0813 / 0.0500` vs `Oracle 0.0250 / 0.0187`（`< 1.0 dB`）。
+  - *P3（[`p3_td_hybrid_ps_fd_isac.py`](r25/probes/p3_td_hybrid_ps_fd_isac.py)）*：`UE-FER=0.0000` 下配齐离散坐标下降 `W_RF` + `2D-R1 CW-ZF` + `ProbitDeq / MTI-SMIMVDR` 后，`OFDM` 余量仅 `+15.5 ~ +16.0 pp`，且因 $N_{\mathrm{RF}}+K=8 < N_t=16$，对准目标模拟波束加发射零空间即可线性消净杂波。
+  - *P4–P4b（[`p4_td_ul_pa_aclr_64qam.py`](r25/probes/p4_td_ul_pa_aclr_64qam.py), [`p2e_p3b_p4b_closeout.py`](r25/probes/p2e_p3b_p4b_closeout.py)）*：标定 `OSR=4 ACLR <= -30 dBc` 合法 `IBO` 后，换用等距四簇 `TDKD`（消除双簇栅瓣）+ `DFT-s-OFDM` + `R1-ICF` + `Kim-Stüber R3` 即将 `16/18/20 dB` `FER` 压至 `0.1250 / 0.0958 / 0.0208`（距 `Oracle` `0.0708 / 0.0000 / 0.0000` 仅 `~0.85 dB < 1.0 dB`）。
+  - *教训*：**首尾双簇导频（间距 $D \approx 0.9N$）在分数多普勒域必于 $\pm N/D \approx \pm 1.1$ 周处产生高度 `>0.95` 的杨氏双缝干涉栅瓣！** 凡覆盖 $|\nu| \ge 0.6$ 周/帧的 `TDKD` 钢人必须使用 `≥ 3–4` 个等距导频簇（将首阶栅瓣推至 $\pm 2.3 \sim 3.3$ 周以外）并通过无硬件损伤（`16-bit / 0 Hz`）极限自检。
+- `2026-12-06 01:43 +0800` **探针 P5 → P5b（宽带无蜂窝多接入点上行时域低位 ADC + 频域低位前传双级量化，锚定 `Demir & Björnson, Jan 10, 2026, arXiv:2601.06483v1`）→ `R4` 单因子消融归功经典 `HDCF` 先例丢弃（记入 `dropped.md`）**：
+  - *第 1 步（双线拆台 [`p5_td_cf_double_quant_demir26.py`](r25/probes/p5_td_cf_double_quant_demir26.py) + 正常点复现 [`p5b_demir26_repro_and_ablation.py`](r25/probes/p5b_demir26_repro_and_ablation.py) Part 1）*：精确复现 `Demir'26` Fig. 1 (QPSK) 与 Fig. 2 (16-QAM) 单接入点重构 `NMSE` 改善（`16-QAM bFRT=inf`: `-12.23 / -18.05 / -19.97 / -21.84 dB` vs 未感知 `-6.16 / -10.85 / -15.00 / -18.05 dB`）；在 `L=6, N=4, K=8, b_ADC=3, b_frt=2`（每接入点严格 `2048 bit` 前传预算）端到端编码 `16-QAM` CPU 检测中，揭露 `Demir'26` 局域 `4×8` 过载硬星座 `ADMM` 发生显著跨层倒挂（弱户 `FER = 0.730–0.855` 劣于朴素 `DirectBuss 0.510–0.638`），而补齐带限盒一致投影 + 信道辅助逐频点 `KLT` + 自适应 Kolmogorov 逆注水整数比特分配钢人 `Steelman_BoxKLT_RWF` 压至 `0.270–0.335`（距无限前传 `Oracle 0.000–0.008` 仍有显著地板）。
+  - *第 2 步（构造同 `≤2048 bit/AP` 预算跨层方案与严格 `R4` 单因子消融）*：设计 `CRC-16` 无真值泄漏校验的局域强户译码剥离 + 跨时频域 `b_ADC`-bit `Probit` 重定中 + 残差逆注水 `KLT`（`Prop` 总比特含控制头严格断言 `≤ 2040 < 2048 bit/AP`），将 `KnownCSI / EstCSI` 弱户 `FER` 从 `BoxRWF` 的 `0.270 / 0.383` 压至 `0.140–0.150 / 0.255`；**但**同步运行的 `R4` 单因子消融 `Ablation_FreqOnlyHDCF`（仅在频域剥离已校验强户并做残差逆注水 `KLT`、不做时域 ADC 区间重定中，数学上完全同构于 `Sanderovich, Somekh, Poor & Shamai TIT'09` / `Park, Simeone, Sahin & Shamai SPM'14` 经典 C-RAN 混合译码压缩转发 `HDCF`）在全部 8 组 `KnownCSI / EstCSI × OFDM / AFDM × 2b / 3b` 工况一致反超 `Prop`（`0.1225 / 0.1950` vs `0.1500 / 0.2550`），证实含噪下强加时域 ADC 硬区间投影反因噪声错格截断受损，有效增益 100% 来自经典 `HDCF` 先例（`Level 1/2`），当场止损丢弃（另顺带在 `EstCSI` 抓出频分多址导频在低位 ADC 下被强户 AGC 淹没、须用等开销时分微时隙导频的重要工程细节）。
+- `2026-12-06 02:27 +0800` **探针 P6 → P6f（多用户双色散 `64-QAM` 上行独立终端维纳相噪 + 饱和功放，锚定 `Tasin & Rahman Nov'26 arXiv:2610.33672v2`）与探针 P7 → P7b（`1-Bit / 2-Bit TX DAC` 宽带双色散 `16-QAM` MU-MIMO 下行，锚定 `Salman, Demir & Björnson Jul'26` + `Jacobsson TCOM'18`）+ 第二批 5 项硬件耦合解析排雷 → 全部诚实拆穿丢弃（记入 `dropped.md`，触发 6 连杀 Pivot 诊断！）**：
+  - *第二批解析排雷*：① 星历预补偿后单帧残余多普勒斜视/采样钟偏（`Cheng Aug'26 arXiv:2608.03293`）：按 `FUNNEL.md:7` 扣除裸星速后 `0.1–1 ppm` 在 `N=256` 内仅漂 `2.6e-4` 样点；② 部分连接混合预编码削峰掩模（`Reyhanian, Ramezani & Björnson Apr'26 arXiv:2604.17853v1`）：数字侧已为凸 `ADMM`，模拟侧坐标下降缺口 `<0.5 dB`；③ 基站发射功放 + 空间自干扰置零非交换性：因不饱和段 $\Phi_{\mathrm{PA}}$ 逐天线可逆，逐阵元本地 `DPD` + 削峰零空间 `SoftNull` 即严格消零；④ 双站无直达径多径杂波公共相噪（`Luo Jul'25 arXiv:2505.05003v2` + `Rivetti Oct'26`）：`R3` 译码后 `+30 dB` 静态杂波和矢量 $\hat{\mathbf{c}}[n]$ 本身即提供 `0.45°` 逐样点锁相信标；⑤ `3GPP Rel-19 SBFD` 强邻带终端功放频谱再生：`+40 dB` 强户第 1 轮零误码译出后，保护带 `6` 维线性 Hammerstein 最小二乘（`Osawa'15`）直接消净。
+  - *P6–P6f（[`p6_td_mumimo_ue_pn_pa_tasin26.py`](r25/probes/p6_td_mumimo_ue_pn_pa_tasin26.py) .. [`p6f_mixed_dmrs_ptrs_closeout.py`](r25/probes/p6f_mixed_dmrs_ptrs_closeout.py)）*：初版 `P6/P6b/P6c` 出现 `0.28–0.58` 强地板，逐行审查抓出正交归一 `DCT-II` 基上 `clip(step, -0.6, 0.6)` 将相位单步修正锁死在 `0.6 / sqrt(N) = 0.04 rad`！改为相位域步长信任域（`max |Delta phi| <= 0.75 rad`）+ 精确离散维纳逆特征值先验 + 分块 `LMMSE` 解缠绕初值后，`TrueCSI`（`PN=1500 Hz`）`Nr=4` 压至 `0.1750 / 0.0833 / 0.0208` vs `Oracle 0.1167 / 0.0500 / 0.0000`（`<0.8 dB`）、`Nr=8` 压至 `0.0000 / 0.0083 / 0.0000`；`EstCSI` 在 `Nr=8` 压至 `0.0042 vs 0.0000`，在临界满载 `Nr=4` 经三臂受控实验（`60` 帧，`SNR=24 dB, PN=1500 Hz`）确认一半损失来自 4 簇间距 `76` 的布朗桥中点起伏（`TrueH_4Burst = 0.1167` vs `Oracle 0.0625`），导频交替去旋 `NOMP` 已追至 `0.1833`（对同四簇真信道仅 `1.57×`，对全真值 `2.93× < 5.0×` 拆台线）。
+  - *P7–P7b（[`p7_td_lowbit_dac_dd_dl.py`](r25/probes/p7_td_lowbit_dac_dd_dl.py), [`p7b_1bit_discrete_upper_check.py`](r25/probes/p7b_1bit_discrete_upper_check.py)）*：`2-bit DAC` 宽带空时 `3` 遍爬山距无限精度发射维纳仅 `~0.8 dB`；`1-bit DAC` 距 `16` 重启 `6` 遍爬山 + 白送真复增益离散上界仅 `~0.45 dB < 1.0 dB`。
+  - *教训与 **6 连杀强制 Pivot 诊断（`SKILL.md` Step 3 & Pivot）***：
+    - *教训*：在正交归一基（幅度 $O(N^{-1/2})$）上写高斯牛顿阻尼时，绝不可在系数域硬截断常数阈值，必须在物理观测量域（如相位弧度 $|\mathbf{B}\Delta\mathbf{c}|_\infty$）设信任域。
+    - *Pivot 诊断*：前 7 组探针（`P1–P7`）之所以全部被教科书钢人追平，共同根因是它们要么在**单侧**低比特硬件上仍保留了另一侧连续线性自由度（`P1` 连续 TX 可做部分白化，`P3` 连续 TX 可做线性零空间，`P7` 无强杂波时单比特局部翻转在凸二次碗上平滑下降），要么硬件算子在局部小邻域内连续可微/可分步剥离（`P2/P4/P5/P6`）。**Pivot 方向**：切入**收发双端全 1–2 bit 离散对称架构（`1-Bit TX DAC + 1/2-Bit RX ADC`）遭遇强单站自干扰/静态杂波（`CNR = +40 dB`）同时服务宽带双色散多用户 `16-QAM` 下行**——此时连续零空间投影被 `1-bit` 发射符号截断彻底摧毁（残余 `+34 dB` 杂波钉死接收 `1/2-bit` ADC），而高杂波惩罚下离散超立方体 $\{\pm 1\pm j\}^{N_t}$ 上的近似零空间点彼此相距汉明距离 $d_H \ge 6\text{--}12$（向量子集和 / 生日碰撞刚性景观），令 `SQUID`、`1-Opt`、`2-Opt`、`模拟退火` 乃至商业级分支定界 `HiGHS MILP` 全部锁死！转用密码学/理论计算机领域的**子阵广义生日筛（`Horowitz–Sahni` / `Wagner k-Tree`）预筛离散零陪集字母表 + 宽带双色散陪集索引隧穿**！
+- `2026-12-06 03:35 +0800` **探针 P8 → P8b 立卡 [`I-20261206-k01`](cards/I-20261206-k01.md) 与 Step 6 跨家族审查（`codex` `gpt-6.2-sol` 只读）**：
+  - *P8 双线拆台（[`p8_td_1bit_dac_2bit_adc_clutter_isac.py`](r25/probes/p8_td_1bit_dac_2bit_adc_clutter_isac.py), [`p8_td_summary.json`](r25/probes/p8_td_summary.json)）与 P8b 锚点复现及双因子消融（[`p8b_repro_dd_and_ablations.py`](r25/probes/p8b_repro_dd_and_ablations.py), [`p8b_summary.json`](r25/probes/p8b_summary.json)）*：复现 `Wang et al. (IEEE TVT May 2026)` Fig. 3 与 `Salman, Demir & Björnson (Jul 2026)` Fig. 1 量级，并在宽带三径双色散信道下测得相对 `2-Opt` 赢 `+21.7~+35.8 pp`、相对 `SQUID` 赢 `+35.0~+55.8 pp`，立卡 `I-20261206-k01`。
+  - *Step 6 跨家族评审（[`reviews/r25-sol-step6-k01.md`](reviews/r25-sol-step6-k01.md)）*：**判 `(3) PARK`**。6 族算子查新未检出逐拍低比特 DAC 下用折半/生日碰撞筛消杂波或自干扰子空间的完整先例，与同批卡（`g01, g10, h01–h05, m01`）零重复；同时精准指出 `p8b` 存在单抽头杂波、外加 `-25 dB` 合成误差、步长抽样 `2-Opt`（`37/120` 对）、已知目标距离门及 `Prop` 通信 `FER`（`0.058–0.079`）略高于 `2Opt_lam2`（`0.017–0.033`）五项阻塞点，要求先跑真实 3 抽头线性卷积 + 因果低位前端校准 + 全对多起点对手 + 独立 `H0` 集的一刀夹逼。
+- `2026-12-06 04:28 +0800` **真实前端一刀夹逼探针 P8c（[`p8c_sol_step6_clamp_check.py`](r25/probes/p8c_sol_step6_clamp_check.py), [`p8c_summary.json`](r25/probes/p8c_summary.json), `deinlab` 16 核 `1138.83 s`）通过 → 派生缺口子卡 [`I-20261206-k02`](cards/I-20261206-k02.md)**：
+  - *修复记录*：烟测阶段通过 `Oracle (0.42)` vs `TrueClut (0.03)` 量纲校验当场抓出 2-bit 外侧格 `hiR = loR + delta` 误用 `-1e9` 下界引发的指数溢出，并通过 `TrueClut` 对照发现未校准先验直接代入非线性 `Probit` 分数产生的零空间选择性失配尖峰，为全臂对称补齐**帧内 `Probit-ECA` MAP 重拟合 + 三阶零多普勒正交投影**。
+  - *三层结果汇报*：
+    1. **观测**：在 3 抽头物理杂波（近场秩 2 非共线耦合 `+35 dB` + 双反射 `+27/+23 dB`，总 `+36.0 dB`）、4 块连续线性卷积 `CPI`（`272` 拍）、未知距离门 `{3,4,5,6}` 盲搜、`100×4=400` 独立无目标校准帧锁 `Pfa=1e-2` 门限及 `128` 独立未见测试场下：(a) 无杂波上界 `Oracle_PreADC_ClutFree`（`Pd = 0.867–0.984`）超最强可实现钢人 **`+31.3 ~ +46.9 pp`**；(b) 同 `192` 拍预算下，单阶段随机低位校准 `Abl_1StageCal_MitM` 仅达 `-12.2 / -17.0 dB`，令 `MitM` 检出率崩跌 **`-10.2 ~ -39.1 pp`**（`2bADC AFDM -9.5 dB`: `0.297 vs 0.633`；`OFDM`: `0.289 vs 0.680`）；而本法三阶空域渐进消零校准 + 折半筛 `Prop_CausalZoom_MitM` 达 `-13.7 / -19.7 dB`，检出率紧贴真杂波基准 `Ref_TrueClut_MitM`（`2bADC`: `0.633/0.750` vs `0.648/0.758`），在全部 8 个工作点净赢白送同三阶校准的全 120 对三起点 `2-Opt`（`lam=1.5`: **`+19.5 ~ +33.6 pp`**, CI 下界 `+12.3 ~ +25.4 pp`；`lam=5.0`: **`+8.6 ~ +21.9 pp`**）、`LLL+Babai+2Opt`（**`+14.1 ~ +26.6 pp`**, CI 下界 `+6.9 ~ +18.6 pp`）及 `3-Start SA`（**`+25.0 ~ +46.9 pp`**）；(c) `Prop` 采用频域中点初值使通信 `FER`（`0.016–0.041`）仍略高于 `2Opt_lam1.5`（`0.004–0.016`）。
+    2. **预注册判决**：过 Step 6 §5 余量夹逼线（`>= +8.0 pp`），母卡 `k01` 保持 `parked`，立缺口子卡 `I-20261206-k02`（`全低位通感空域渐进消零校准与折半碰撞预编码`）推进 Step 7 L2 预注册验证。
+    3. **待检验解释（H）**：在 `l2_k02.py` 中改用精确时变块维纳初始化 + `k_nn=8` 折半码本并在 `SNR_comm = 15.5 dB` 锁定工作点，可严格达成 `FER_Prop <= FER_Rival` 同时保持 `>= +15 pp` 检出率净增益。
+
+- `2026-12-06 07:55 +0800` **子卡 [`I-20261206-k02`](cards/I-20261206-k02.md) Step 7 跨家族静态代码预审（9 轮 `GO`）与 `--split dev` 预注册评测结案 → `R5_DEV_GATE = false`，判 `killed`（留出集零触碰）**：
+  - *Step 7 跨家族静态代码与钢人预审（`codex` `gpt-6.2-sol` 只读，[`reviews/r25-sol-step7-k02.md`](reviews/r25-sol-step7-k02.md) .. [`reviews/r25-sol-step7-k02-v9.md`](reviews/r25-sol-step7-k02-v9.md)）*：修清全部物理与计量细节并获 **`AUDIT_VERDICT: GO`**——(1) 纯数组 14 层束搜索平衡 `KD-Tree`（`K_beam=4`，显式计数精确 `1,048,576` 次欧氏距离评估）与完整共轭零空间原始到达顺序无偏去重 `Abl_ZoomCal_RandDedup`（精确 `1,048,576` 次唯一候选评估）严格同预算、同归一化杂波罚项；(2) 统一 `solve_wang26_qos_ilp_step`（`scipy.optimize.milp` `HiGHS` 分支定界）同时驱动 `Wang'26` Fig. 3 四用户 `8-PSK` 正常点校验（`QSCNR = 10.42 dB, 1-bit loss = 1.961 dB`）与宽带二次主化 `Pub_Wang26_MM_ILP`；(3) 严格因果上行正交 `CAZAC-DFT` `SRS` 导频（`<p0,p1>=0`, `Psi^H Psi = 64 I_6`, `SNR_SRS=22 dB`）多普勒斜率外推、`1-bit ADC` 零量化前估噪读数（尺度不变规范单位 `sigma2_r_hat=1.0`）、`2-bit ADC` 因果前置 `10` 拍阶段 AGC + 末段 `16` 拍 `CPI` 增益预锁定、零旁路相旋信息的 `Pub_Liu24_PhaseRot_MAGIQ`、逐样点 $\ell_\infty^2$ `SQUID-OFDM`、严格等 `272.0` 能量与时间戳噪声对齐的脉冲静默窗系统基线 `Sys_TDM_SilentWin_EqEnergy`，以及留出集加锁前对 `(24,)/(48,)/(288,)` 一维原始向量的完整独立门控重算（冒烟日志 [`l2/smoke_k02.log`](l2/smoke_k02.log) 全四工况 21 条非松弛方法干净 `FER = 0.0000`）。
+  - *`--split dev` 实测三层结论（[`l2/summary_k02_dev.json`](l2/summary_k02_dev.json)，MD5 `f4f4055b6037f909a65b2e924055e9cc`，[`l2/dev_k02.log`](l2/dev_k02.log)，`deinlab` 16 核 `2101.06 s / 9.338 core-h`）*：
+    1. **观测**：全部 21 条非松弛方法干净无杂波 `FER < 0.05`（`clean_broken_baselines = []`）。在 `+36.0 dB` 多抽头杂波四主工况下，`Prop_ZoomMitM` 相对同预算端到端冻结钢人 `R_e2e_frozen`（`St_End2End_2Opt_lam6.0 / lam18.0`）的双重差分检出率 `DiD` 达 **`+13.54 pp` `[+4.17, +23.96]`**（`1bADC_AFDM`, `Prop FER 0.0312 vs R* 0.0156`, `Prop Pfa=0/288`）、**`+18.75 pp` `[+10.42, +28.12]`**（`1bADC_OFDM`, `FER 0.0469 <= 0.0521`）、**`+38.54 pp` `[+26.04, +51.04]`**（`2bADC_AFDM`, `FER 0.0052 == 0.0052`）、**`+45.83 pp` `[+32.29, +59.38]`**（`2bADC_OFDM`, `FER 0.0208 <= 0.0260`），合并 **`DiD = +29.17 pp [+23.44, +35.42]`**，并大幅领先 `Sun'26`、`Wang'26`、`SQUID`、`Liu'24` 及等能量脉冲 `Sys_TDM_SilentWin_EqEnergy`（`2bADC_AFDM`: `0.625 vs 0.438`，`FER 0.0417 vs 0.0833`）。**但 `R4` 单因子分解揭露关键真相**：合并配对比较中，`Prop` 虽赢 `Abl_1StageCal_MitM` **`+24.22 pp [+19.27, +29.17]`**、赢 `Abl_ZoomCal_RandDedup` **`+19.01 pp [+14.58, +23.44]`**，一旦将三阶空域渐进校准与前置锁定 `vmax_zoom` 白送给教科书 `2-Opt / LLL+Babai`（`St_ZoomGifted_*`），`Prop` 相对 `ZoomGifted` 合并净增益仅剩 **`+4.17 pp [+0.52, +7.55] < +8.0 / +5.0 pp`**（`2bADC_AFDM` 上 `St_ZoomGifted_2Opt_lam6.0` 达 `0.7292 > Prop 0.7083`，反赢 `2.08 pp`）。
+    2. **冻结预注册判决**：`C1 = false, C2 = false, R5_DEV_GATE = false, PASS_PRIMARY = false`。严守 `GATES R5` 铁律不跑留出集（`.holdout_k02_once.lock` 未创建），`I-20261206-k02` 当场置 **`status: killed`**。
+    3. **未检验解释 `[H]` 与教训**：一旦因果前置 `vmax_zoom` 将 `2-bit ADC` 动态范围正确缩入消零后残余区，教科书 `2-Opt` 的 `+20.4 dB` 残余杂波与折半码本的 `+18.6 dB` 残余杂波均处于不饱和转换区内，经对称帧内 `Probit-ECA` 后检出率几乎打平；端到端 `+29.2 pp` 增益逾 `85%` 来自预帧 `ZoomCal`。单拆预帧校准既触碰 `FUNNEL.md:11` 独立射频校准禁区，又在连续多帧通感中可被“用上一帧已知 `2-Opt` 发射波形做判决引导杂波重估”的自然级联免费替代，故诚实封死该问题链。
+    - *教训*：① 双因子耦合卡在 `GATES R4` 下必须检验“把校准/前端模块白送给教科书后端优化器（`ZoomGifted_2Opt`）”这一交叉对照，否则极易把前端动态范围解锁的 `+25~+40 pp` 收益误归功给后端组合搜索算子；② `Pfa=10^-2` 门限在 `240` 空校准帧 + `288` 空测试帧下存在显著泊松零虚警（`0/288`）与超上界（`9/288`）自然尾波动，必须在协议设计期将空假设标定样本数与重预编码循环解耦至 `≥1,000` 帧。
+
+## 停轮判定与明确理由（`2026-12-06 07:56 +0800`）
+1. **协议时长与探索广度停轮条件已满足（`FUNNEL.md` 第 43 行 & `round-25.md` 第 52、113 行）**：
+   - 自 `2026-12-05 23:53` 至 `2026-12-06 07:56` 已连续运行满 **`8.0` 小时**（达 `FUNNEL.md:43` 单轮约 8 小时预算及早 8 点节点）。
+   - 本轮严格遵循「先拆台再复现」与「离散/不理想规范硬件约束耦合第二域」两条硬规则，系统测遍 **`8` 个独立硬件耦合大类（共 `19` 份可复现实验脚本 + `10` 项定量解析排雷）**，完成 1 次强制 6 连杀跨领域 Pivot、立卡 2 张（母卡 `k01` `parked`、子卡 `k02` 走完 9 轮 `Sol` Step-7 代码预审与完整 `960` 场景 `dev` 集实测后按 `GATES R4/R5` 诚实判 `killed`）。
+2. **剩余方向期望收益判定为负**：
+   - `FUNNEL.md:12` 允许的三类规范硬件模型（功放非线性、低比特收发量化、相噪）与双色散多径、多用户 MIMO、全双工/单站通感、无蜂窝前传量化组合均已在本轮经配满 `R1 + R3` 的教科书钢人（`Probit-ECA / BoxKLT-RWF / HDCF / 等距多簇 TDKD / 相位域信任域 DCT-GN / 全 120 对多起点 2-Opt`）实测检验：单侧硬件损伤一旦配齐经典单模块校准与软回送，距 `Oracle` 余量普遍落入 `0.2–0.85 dB`；唯独跨过 `2×` 拆台线的双端极低位单站强杂波通感（`P8`），经 `dev` 集严格 `R4` 分解亦证实核心缺口在预帧静态校准而非宽带双色散数据预编码。继续在清晨收尾窗口硬凑新草稿无正期望收益，故按规停轮、提交全部脚本与结果并彻底清空 `deinlab` 远程目录。
+
+## GATES §6 本轮健康读数（第 25 轮 · runner `k`）
+- **进卡数（按输入类型分开）**：**`2` 张**（母卡 [`I-20261206-k01`](cards/I-20261206-k01.md) `parked` + 缺口子卡 [`I-20261206-k02`](cards/I-20261206-k02.md) `killed`，属同一问题链）
+  - **锚定论文**：进卡 **`2` 张**（端到端实测探针 **`7` 组 / `15` 份探针脚本 + `1` 份 L2 脚本**：`P1, P3, P4, P5, P6, P7, P8`，占实测探针 `87.5%`；另完成定量解析排雷 **`9` 项**）。
+  - **自由切口**：进卡 **`0` 张**（端到端实测探针 **`1` 组 / `3` 份探针脚本**：`P2–P2e` 低比特强远近双色散 MU-MIMO，占实测探针 `12.5%`；另完成解析排雷 **`1` 项** `MQT-Pin`，整体对齐八二输入配比）。
+- **死因分布**：
+  - **进卡项（`2` 张）**：
+    1. *Step 6 跨家族初筛指出物理建模缺口（单抽头杂波与外加合成误差）转停放并派生子卡*：**`1` 张**（`I-20261206-k01`，`status: parked`）。
+    2. *Step 7 `dev` 闸门 `GATES R4/R5` 单因子归因分解证伪后端模块独立净增益（白送前端三阶校准与前置锁定 AGC 后，折半码本相对教科书 `2-Opt` 合并仅 `+4.17 pp < +8.0 pp` A 档门，且单拆预帧校准触碰 `FUNNEL.md:11` 独立射频校准禁区）*：**`1` 张**（`I-20261206-k02`，`status: killed`，留出集零触碰）。
+  - **未进卡探针草稿（`7` 组丢弃：`P1–P7`）**：
+    1. *配满 `GATES §1` 教科书钢人（`R1` 调参 + `R3` 软反馈 + 等距多簇 `TDKD` + 相位域信任域高斯牛顿）后距 `Oracle` 余量不足 `2×` A 档拆台线*：**`5` 组（71.4%）**——`P2`（`4-bit` 修清双簇杨氏栅瓣后 `<1.0 dB`，`2/3-bit` 连 `Oracle` 同地板）、`P3`（线性发射零空间下 `<16 pp`）、`P4`（四簇 `TDKD + DFT-s-OFDM + Kim-Stüber R3` 距 `Oracle` `~0.85 dB < 1.0 dB`）、`P6`（修清正交归一基步长信任域后 `Nr=8` 归零、`Nr=4` 距同导频真信道仅 `1.57× < 5.0×`）、`P7`（`1/2-bit DAC` 宽带局部爬山距上界 `0.45–0.80 dB < 1.0 dB`）。
+    2. *过双线拆台与正常点复现后，被 `R4` 单部件消融归功于经典单模块先例（`Level 1/2`）*：**`2` 组（28.6%）**——`P1`（复数部分白化 `CW-ZF` 利用双路比较器打平固定单轴 `RQ-Pin`）、`P5`（纯频域强户译码剥离 `HDCF` 反超跨时频双量化重定中）。
+  - **定量解析排雷（`10` 项）**：跨领域微波/雷达/C-RAN 先例已占（`Xue'26/Brihuega`、`Osawa'15`、`Searle'24`、`Lindorfer'26`）`5` 项，代数可逆/信噪比分子分母对消/极微弱漂移 `5` 项。
+- **死前耗时**：
+  - 定量解析排雷：本机 `< 1 s`，含文献核查平均 **`~5 分钟/项`**；
+  - 未进卡双线拆台探针（`P1–P7`）：`deinlab` 单次运行 `18–140 s`，含排错与钢人补强平均 **`~28 分钟/组`**；
+  - 进卡链（`P8 → k01 → P8c → k02` Step 7 `dev` 结案）：含 Step-6 初筛、9 轮 Step-7 代码预审与 `deinlab` `dev` 集（`2101 s / 9.34 core-h`），共约 **`5.2 小时`** 在 `dev` 闸门干净止损（未污染 `holdout`）；
+  - `deinlab` 清理状态：所有 `g_funnel_k_r25*` 会话已结束，`/data/guoyikun/tmp/funnel_k_r25/` 在提交全部脚本与 JSON 后彻底清空核验。
 - **A 通过数**：**`0`**
 - **S 通过数**：**`0`**

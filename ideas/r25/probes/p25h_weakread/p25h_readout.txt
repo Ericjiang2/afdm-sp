@@ -1,0 +1,19 @@
+CHECKS {"c1": {"mean_dev_rate": 3.2825906077004685, "winner": [40, 1.0, 0.03], "max_abs_track_diff_vs_p25a": 3.641192192205267e-08, "max_abs_track_epoch_diff_vs_p25a": 6.278990305474963e-08, "target": {"rate": 3.28259, "winner": [40, 1.0, 0.03], "tolerance": 0.002, "per_track_tolerance": 0.001}, "pass": true}, "c2": {"pass": true, "note": "asserted in infer: learn 46100-46195, tune 45700-45723, none in the dev block"}, "c3": {"p25b:sang1f": {"sha256_ok": true}, "p25g:sang1f_h120": {"sha256_ok": true}, "p25g:sang1f_h200": {"sha256_ok": true}, "p25g:sang1f_h40": {"sha256_ok": true}, "p25d:sang1f_decay": {"sha256_ok": true}, "p25d:sang1f_const": {"sha256_ok": true}, "pass": true}, "c4": {"seed": 45850, "obs_max_abs_diff": 0.0, "truth_max_abs_diff": 0.0, "pass": true}, "c5": {"recomputed": 2.9628121426409497, "recorded": 2.9628, "pass": true}}
+S_weak = p25d:sang1f_decay  recorded best tuning rate 3.1148  train steps 8400  best step 8190  alpha 0.03
+classical winners {'C10s:ESTn@120': [40, 1.0, 0.03], 'C10s:ESTn': [40, 1.1, 0.03]}  tuning rates {'C10s:ESTn@120': 3.162734948363973, 'C10s:ESTn': 3.2184159435595334}
+== v90_track dev block  band=WOULD_KILL_BELOW_A
+MAIN_weak_ESTnBlind_minus_S_weak: +0.283 / +0.295 [+0.203, +0.365] dB
+ESTn_true_minus_S_weak: +0.487 / +0.470 [+0.412, +0.564] dB
+ESTnBlind_minus_p25b:sang1f: +0.782 / +0.819 [+0.700, +0.865] dB
+ESTnBlind_minus_p25g:sang1f_h120: +0.395 / +0.374 [+0.318, +0.473] dB
+p25g:sang1f_h120_minus_p25b:sang1f: +0.388 / +0.374 [+0.339, +0.434] dB
+ESTnBlind_minus_p25g:sang1f_h200: +0.455 / +0.442 [+0.373, +0.541] dB
+p25g:sang1f_h200_minus_p25b:sang1f: +0.327 / +0.312 [+0.274, +0.382] dB
+ESTnBlind_minus_p25g:sang1f_h40: +0.534 / +0.548 [+0.454, +0.618] dB
+p25g:sang1f_h40_minus_p25b:sang1f: +0.249 / +0.258 [+0.211, +0.286] dB
+ESTnBlind_minus_p25d:sang1f_decay: +0.283 / +0.295 [+0.203, +0.365] dB
+p25d:sang1f_decay_minus_p25b:sang1f: +0.500 / +0.503 [+0.457, +0.541] dB
+ESTnBlind_minus_p25d:sang1f_const: +0.419 / +0.419 [+0.334, +0.507] dB
+p25d:sang1f_const_minus_p25b:sang1f: +0.363 / +0.340 [+0.316, +0.410] dB
+reference_p25a_ESTnBlind_minus_p25a_sang1f: +0.519 / +0.505 [+0.441, +0.600] dB
+mean dev rate (bit/s/Hz): {"p25b:sang1f": 3.052, "p25g:sang1f_h120": 3.1656, "p25g:sang1f_h200": 3.1476, "p25g:sang1f_h40": 3.1246, "p25d:sang1f_decay": 3.1987, "p25d:sang1f_const": 3.1586, "C10s:ESTn@120": 3.2826, "C10s:ESTn": 3.3434}

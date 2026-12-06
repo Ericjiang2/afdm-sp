@@ -1,0 +1,2 @@
+- 2026-12-05 runner-f：Fable 请求 0 个；按 Eric 直接指示跑 1 个 probe（p25a_fullband_sang，status ok，结果 e130da307）；CPU 合计约 29.8 核时（超出 p25a 预注册上限 20），GPU 墙钟 3.8 h；deinlab /data/guoyikun/tmp/funnel_f_r25/ 已删除，无 g_funnel_f_r25* 会话。
+- 2026-12-06 runner-f 夜间：Fable 请求 7 个（p25b、p25c、p25g、p25d、p25h、p25n 运行，status 均 ok；p25f 条件不满足未运行）；CPU 合计约 9.3 核时（p25b 2.27、p25c 1.31、p25g 0.61、p25d 0.58、p25h 0.27、p25n 3.51，另冒烟约 0.3），GPU 墙钟约 2.7 h，均未超各请求上限；deinlab /data/guoyikun/tmp/funnel_f_r25/（6.0G：缓存与检查点）按 README 保留到 Eric 定 p25e，无 g_funnel_f_r25* 会话。

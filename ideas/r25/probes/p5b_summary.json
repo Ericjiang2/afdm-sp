@@ -1,0 +1,441 @@
+{
+  "_argv": [
+    "p5b_demir26_repro_and_ablation.py"
+  ],
+  "_config": {
+    "n_trials": 100
+  },
+  "Demir26_Fig1_Fig2_repro": {
+    "QPSK": {
+      "bADC_1": {
+        "bFRT_2": {
+          "Demir26_NMSE_dB": -7.66,
+          "Unaware_NMSE_dB": -4.7
+        },
+        "bFRT_4": {
+          "Demir26_NMSE_dB": -10.53,
+          "Unaware_NMSE_dB": -5.75
+        },
+        "bFRT_inf": {
+          "Demir26_NMSE_dB": -10.97,
+          "Unaware_NMSE_dB": -5.86
+        }
+      },
+      "bADC_2": {
+        "bFRT_2": {
+          "Demir26_NMSE_dB": -8.69,
+          "Unaware_NMSE_dB": -7.46
+        },
+        "bFRT_4": {
+          "Demir26_NMSE_dB": -13.8,
+          "Unaware_NMSE_dB": -10.39
+        },
+        "bFRT_inf": {
+          "Demir26_NMSE_dB": -14.79,
+          "Unaware_NMSE_dB": -10.77
+        }
+      },
+      "bADC_3": {
+        "bFRT_2": {
+          "Demir26_NMSE_dB": -9.06,
+          "Unaware_NMSE_dB": -8.51
+        },
+        "bFRT_4": {
+          "Demir26_NMSE_dB": -15.04,
+          "Unaware_NMSE_dB": -13.18
+        },
+        "bFRT_inf": {
+          "Demir26_NMSE_dB": -16.48,
+          "Unaware_NMSE_dB": -14.04
+        }
+      },
+      "bADC_4": {
+        "bFRT_2": {
+          "Demir26_NMSE_dB": -9.25,
+          "Unaware_NMSE_dB": -8.96
+        },
+        "bFRT_4": {
+          "Demir26_NMSE_dB": -15.98,
+          "Unaware_NMSE_dB": -14.74
+        },
+        "bFRT_inf": {
+          "Demir26_NMSE_dB": -17.82,
+          "Unaware_NMSE_dB": -16.05
+        }
+      }
+    },
+    "16QAM": {
+      "bADC_1": {
+        "bFRT_2": {
+          "Demir26_NMSE_dB": -7.5,
+          "Unaware_NMSE_dB": -4.57
+        },
+        "bFRT_4": {
+          "Demir26_NMSE_dB": -11.63,
+          "Unaware_NMSE_dB": -6.06
+        },
+        "bFRT_inf": {
+          "Demir26_NMSE_dB": -12.23,
+          "Unaware_NMSE_dB": -6.16
+        }
+      },
+      "bADC_2": {
+        "bFRT_2": {
+          "Demir26_NMSE_dB": -8.67,
+          "Unaware_NMSE_dB": -7.04
+        },
+        "bFRT_4": {
+          "Demir26_NMSE_dB": -16.08,
+          "Unaware_NMSE_dB": -10.48
+        },
+        "bFRT_inf": {
+          "Demir26_NMSE_dB": -18.05,
+          "Unaware_NMSE_dB": -10.85
+        }
+      },
+      "bADC_3": {
+        "bFRT_2": {
+          "Demir26_NMSE_dB": -8.77,
+          "Unaware_NMSE_dB": -8.14
+        },
+        "bFRT_4": {
+          "Demir26_NMSE_dB": -17.21,
+          "Unaware_NMSE_dB": -13.96
+        },
+        "bFRT_inf": {
+          "Demir26_NMSE_dB": -19.97,
+          "Unaware_NMSE_dB": -15.0
+        }
+      },
+      "bADC_4": {
+        "bFRT_2": {
+          "Demir26_NMSE_dB": -8.89,
+          "Unaware_NMSE_dB": -8.59
+        },
+        "bFRT_4": {
+          "Demir26_NMSE_dB": -18.09,
+          "Unaware_NMSE_dB": -16.07
+        },
+        "bFRT_inf": {
+          "Demir26_NMSE_dB": -21.84,
+          "Unaware_NMSE_dB": -18.05
+        }
+      }
+    }
+  },
+  "regimes": {
+    "KnownCSI_ADC2b_FRT2b": {
+      "OFDM": {
+        "snr_12.0dB": {
+          "Oracle_InfFRT": 0.2125,
+          "Pub_DirectBuss": 0.785,
+          "Pub_Demir26_ADMM": 0.98,
+          "Steelman_BoxKLT_RWF": 0.7375,
+          "Ablation_FreqOnlyHDCF": 0.6425,
+          "Prop_CrossDomain_PeelProbitRWF": 0.715,
+          "ratio_BestOpp_over_Prop": 0.9
+        },
+        "snr_15.0dB": {
+          "Oracle_InfFRT": 0.25,
+          "Pub_DirectBuss": 0.765,
+          "Pub_Demir26_ADMM": 0.96,
+          "Steelman_BoxKLT_RWF": 0.715,
+          "Ablation_FreqOnlyHDCF": 0.605,
+          "Prop_CrossDomain_PeelProbitRWF": 0.705,
+          "ratio_BestOpp_over_Prop": 0.86
+        },
+        "snr_18.0dB": {
+          "Oracle_InfFRT": 0.2675,
+          "Pub_DirectBuss": 0.7525,
+          "Pub_Demir26_ADMM": 0.97,
+          "Steelman_BoxKLT_RWF": 0.6875,
+          "Ablation_FreqOnlyHDCF": 0.5675,
+          "Prop_CrossDomain_PeelProbitRWF": 0.6525,
+          "ratio_BestOpp_over_Prop": 0.87
+        },
+        "snr_21.0dB": {
+          "Oracle_InfFRT": 0.3075,
+          "Pub_DirectBuss": 0.735,
+          "Pub_Demir26_ADMM": 0.975,
+          "Steelman_BoxKLT_RWF": 0.7125,
+          "Ablation_FreqOnlyHDCF": 0.5725,
+          "Prop_CrossDomain_PeelProbitRWF": 0.6875,
+          "ratio_BestOpp_over_Prop": 0.83
+        }
+      },
+      "AFDM": {
+        "snr_12.0dB": {
+          "Oracle_InfFRT": 0.26,
+          "Pub_DirectBuss": 0.835,
+          "Pub_Demir26_ADMM": 1.0,
+          "Steelman_BoxKLT_RWF": 0.765,
+          "Ablation_FreqOnlyHDCF": 0.6725,
+          "Prop_CrossDomain_PeelProbitRWF": 0.77,
+          "ratio_BestOpp_over_Prop": 0.87
+        },
+        "snr_15.0dB": {
+          "Oracle_InfFRT": 0.2075,
+          "Pub_DirectBuss": 0.8125,
+          "Pub_Demir26_ADMM": 1.0,
+          "Steelman_BoxKLT_RWF": 0.7575,
+          "Ablation_FreqOnlyHDCF": 0.6175,
+          "Prop_CrossDomain_PeelProbitRWF": 0.74,
+          "ratio_BestOpp_over_Prop": 0.83
+        },
+        "snr_18.0dB": {
+          "Oracle_InfFRT": 0.2525,
+          "Pub_DirectBuss": 0.7875,
+          "Pub_Demir26_ADMM": 0.9975,
+          "Steelman_BoxKLT_RWF": 0.71,
+          "Ablation_FreqOnlyHDCF": 0.625,
+          "Prop_CrossDomain_PeelProbitRWF": 0.715,
+          "ratio_BestOpp_over_Prop": 0.87
+        },
+        "snr_21.0dB": {
+          "Oracle_InfFRT": 0.295,
+          "Pub_DirectBuss": 0.78,
+          "Pub_Demir26_ADMM": 0.9975,
+          "Steelman_BoxKLT_RWF": 0.75,
+          "Ablation_FreqOnlyHDCF": 0.5975,
+          "Prop_CrossDomain_PeelProbitRWF": 0.7325,
+          "ratio_BestOpp_over_Prop": 0.82
+        }
+      }
+    },
+    "KnownCSI_ADC3b_FRT2b": {
+      "OFDM": {
+        "snr_12.0dB": {
+          "Oracle_InfFRT": 0.0175,
+          "Pub_DirectBuss": 0.6175,
+          "Pub_Demir26_ADMM": 0.7725,
+          "Steelman_BoxKLT_RWF": 0.3575,
+          "Ablation_FreqOnlyHDCF": 0.2375,
+          "Prop_CrossDomain_PeelProbitRWF": 0.245,
+          "ratio_BestOpp_over_Prop": 0.97
+        },
+        "snr_15.0dB": {
+          "Oracle_InfFRT": 0.0,
+          "Pub_DirectBuss": 0.525,
+          "Pub_Demir26_ADMM": 0.75,
+          "Steelman_BoxKLT_RWF": 0.2725,
+          "Ablation_FreqOnlyHDCF": 0.155,
+          "Prop_CrossDomain_PeelProbitRWF": 0.1775,
+          "ratio_BestOpp_over_Prop": 0.87
+        },
+        "snr_18.0dB": {
+          "Oracle_InfFRT": 0.0025,
+          "Pub_DirectBuss": 0.51,
+          "Pub_Demir26_ADMM": 0.7575,
+          "Steelman_BoxKLT_RWF": 0.2775,
+          "Ablation_FreqOnlyHDCF": 0.1475,
+          "Prop_CrossDomain_PeelProbitRWF": 0.14,
+          "ratio_BestOpp_over_Prop": 1.05
+        },
+        "snr_21.0dB": {
+          "Oracle_InfFRT": 0.0075,
+          "Pub_DirectBuss": 0.5475,
+          "Pub_Demir26_ADMM": 0.73,
+          "Steelman_BoxKLT_RWF": 0.27,
+          "Ablation_FreqOnlyHDCF": 0.1225,
+          "Prop_CrossDomain_PeelProbitRWF": 0.15,
+          "ratio_BestOpp_over_Prop": 0.82
+        }
+      },
+      "AFDM": {
+        "snr_12.0dB": {
+          "Oracle_InfFRT": 0.0225,
+          "Pub_DirectBuss": 0.6425,
+          "Pub_Demir26_ADMM": 0.845,
+          "Steelman_BoxKLT_RWF": 0.3775,
+          "Ablation_FreqOnlyHDCF": 0.2725,
+          "Prop_CrossDomain_PeelProbitRWF": 0.27,
+          "ratio_BestOpp_over_Prop": 1.01
+        },
+        "snr_15.0dB": {
+          "Oracle_InfFRT": 0.0075,
+          "Pub_DirectBuss": 0.6375,
+          "Pub_Demir26_ADMM": 0.8525,
+          "Steelman_BoxKLT_RWF": 0.34,
+          "Ablation_FreqOnlyHDCF": 0.19,
+          "Prop_CrossDomain_PeelProbitRWF": 0.2275,
+          "ratio_BestOpp_over_Prop": 0.84
+        },
+        "snr_18.0dB": {
+          "Oracle_InfFRT": 0.0,
+          "Pub_DirectBuss": 0.5675,
+          "Pub_Demir26_ADMM": 0.8275,
+          "Steelman_BoxKLT_RWF": 0.315,
+          "Ablation_FreqOnlyHDCF": 0.1725,
+          "Prop_CrossDomain_PeelProbitRWF": 0.1875,
+          "ratio_BestOpp_over_Prop": 0.92
+        },
+        "snr_21.0dB": {
+          "Oracle_InfFRT": 0.0,
+          "Pub_DirectBuss": 0.5875,
+          "Pub_Demir26_ADMM": 0.8325,
+          "Steelman_BoxKLT_RWF": 0.335,
+          "Ablation_FreqOnlyHDCF": 0.1825,
+          "Prop_CrossDomain_PeelProbitRWF": 0.225,
+          "ratio_BestOpp_over_Prop": 0.81
+        }
+      }
+    },
+    "EstCSI_ADC2b_FRT2b": {
+      "OFDM": {
+        "snr_12.0dB": {
+          "Oracle_InfFRT": 0.6125,
+          "Pub_DirectBuss": 0.9175,
+          "Pub_Demir26_ADMM": 1.0,
+          "Steelman_BoxKLT_RWF": 0.9375,
+          "Ablation_FreqOnlyHDCF": 0.825,
+          "Prop_CrossDomain_PeelProbitRWF": 0.925,
+          "ratio_BestOpp_over_Prop": 0.89
+        },
+        "snr_15.0dB": {
+          "Oracle_InfFRT": 0.545,
+          "Pub_DirectBuss": 0.915,
+          "Pub_Demir26_ADMM": 0.995,
+          "Steelman_BoxKLT_RWF": 0.93,
+          "Ablation_FreqOnlyHDCF": 0.7525,
+          "Prop_CrossDomain_PeelProbitRWF": 0.8875,
+          "ratio_BestOpp_over_Prop": 0.85
+        },
+        "snr_18.0dB": {
+          "Oracle_InfFRT": 0.5775,
+          "Pub_DirectBuss": 0.855,
+          "Pub_Demir26_ADMM": 0.995,
+          "Steelman_BoxKLT_RWF": 0.89,
+          "Ablation_FreqOnlyHDCF": 0.75,
+          "Prop_CrossDomain_PeelProbitRWF": 0.855,
+          "ratio_BestOpp_over_Prop": 0.88
+        },
+        "snr_21.0dB": {
+          "Oracle_InfFRT": 0.57,
+          "Pub_DirectBuss": 0.83,
+          "Pub_Demir26_ADMM": 0.9925,
+          "Steelman_BoxKLT_RWF": 0.905,
+          "Ablation_FreqOnlyHDCF": 0.735,
+          "Prop_CrossDomain_PeelProbitRWF": 0.84,
+          "ratio_BestOpp_over_Prop": 0.88
+        }
+      },
+      "AFDM": {
+        "snr_12.0dB": {
+          "Oracle_InfFRT": 0.6475,
+          "Pub_DirectBuss": 0.93,
+          "Pub_Demir26_ADMM": 1.0,
+          "Steelman_BoxKLT_RWF": 0.95,
+          "Ablation_FreqOnlyHDCF": 0.845,
+          "Prop_CrossDomain_PeelProbitRWF": 0.94,
+          "ratio_BestOpp_over_Prop": 0.9
+        },
+        "snr_15.0dB": {
+          "Oracle_InfFRT": 0.56,
+          "Pub_DirectBuss": 0.915,
+          "Pub_Demir26_ADMM": 1.0,
+          "Steelman_BoxKLT_RWF": 0.91,
+          "Ablation_FreqOnlyHDCF": 0.7775,
+          "Prop_CrossDomain_PeelProbitRWF": 0.885,
+          "ratio_BestOpp_over_Prop": 0.88
+        },
+        "snr_18.0dB": {
+          "Oracle_InfFRT": 0.5725,
+          "Pub_DirectBuss": 0.9,
+          "Pub_Demir26_ADMM": 1.0,
+          "Steelman_BoxKLT_RWF": 0.93,
+          "Ablation_FreqOnlyHDCF": 0.7725,
+          "Prop_CrossDomain_PeelProbitRWF": 0.9,
+          "ratio_BestOpp_over_Prop": 0.86
+        },
+        "snr_21.0dB": {
+          "Oracle_InfFRT": 0.56,
+          "Pub_DirectBuss": 0.91,
+          "Pub_Demir26_ADMM": 1.0,
+          "Steelman_BoxKLT_RWF": 0.9225,
+          "Ablation_FreqOnlyHDCF": 0.7625,
+          "Prop_CrossDomain_PeelProbitRWF": 0.885,
+          "ratio_BestOpp_over_Prop": 0.86
+        }
+      }
+    },
+    "EstCSI_ADC3b_FRT2b": {
+      "OFDM": {
+        "snr_12.0dB": {
+          "Oracle_InfFRT": 0.1875,
+          "Pub_DirectBuss": 0.71,
+          "Pub_Demir26_ADMM": 0.8675,
+          "Steelman_BoxKLT_RWF": 0.54,
+          "Ablation_FreqOnlyHDCF": 0.4225,
+          "Prop_CrossDomain_PeelProbitRWF": 0.46,
+          "ratio_BestOpp_over_Prop": 0.92
+        },
+        "snr_15.0dB": {
+          "Oracle_InfFRT": 0.09,
+          "Pub_DirectBuss": 0.675,
+          "Pub_Demir26_ADMM": 0.8175,
+          "Steelman_BoxKLT_RWF": 0.495,
+          "Ablation_FreqOnlyHDCF": 0.32,
+          "Prop_CrossDomain_PeelProbitRWF": 0.355,
+          "ratio_BestOpp_over_Prop": 0.9
+        },
+        "snr_18.0dB": {
+          "Oracle_InfFRT": 0.05,
+          "Pub_DirectBuss": 0.6125,
+          "Pub_Demir26_ADMM": 0.8,
+          "Steelman_BoxKLT_RWF": 0.43,
+          "Ablation_FreqOnlyHDCF": 0.2425,
+          "Prop_CrossDomain_PeelProbitRWF": 0.2825,
+          "ratio_BestOpp_over_Prop": 0.86
+        },
+        "snr_21.0dB": {
+          "Oracle_InfFRT": 0.04,
+          "Pub_DirectBuss": 0.565,
+          "Pub_Demir26_ADMM": 0.7775,
+          "Steelman_BoxKLT_RWF": 0.3825,
+          "Ablation_FreqOnlyHDCF": 0.195,
+          "Prop_CrossDomain_PeelProbitRWF": 0.255,
+          "ratio_BestOpp_over_Prop": 0.76
+        }
+      },
+      "AFDM": {
+        "snr_12.0dB": {
+          "Oracle_InfFRT": 0.1775,
+          "Pub_DirectBuss": 0.8025,
+          "Pub_Demir26_ADMM": 0.96,
+          "Steelman_BoxKLT_RWF": 0.615,
+          "Ablation_FreqOnlyHDCF": 0.4975,
+          "Prop_CrossDomain_PeelProbitRWF": 0.5075,
+          "ratio_BestOpp_over_Prop": 0.98
+        },
+        "snr_15.0dB": {
+          "Oracle_InfFRT": 0.075,
+          "Pub_DirectBuss": 0.7125,
+          "Pub_Demir26_ADMM": 0.93,
+          "Steelman_BoxKLT_RWF": 0.4875,
+          "Ablation_FreqOnlyHDCF": 0.3375,
+          "Prop_CrossDomain_PeelProbitRWF": 0.4,
+          "ratio_BestOpp_over_Prop": 0.84
+        },
+        "snr_18.0dB": {
+          "Oracle_InfFRT": 0.07,
+          "Pub_DirectBuss": 0.695,
+          "Pub_Demir26_ADMM": 0.9025,
+          "Steelman_BoxKLT_RWF": 0.495,
+          "Ablation_FreqOnlyHDCF": 0.3,
+          "Prop_CrossDomain_PeelProbitRWF": 0.3525,
+          "ratio_BestOpp_over_Prop": 0.85
+        },
+        "snr_21.0dB": {
+          "Oracle_InfFRT": 0.0525,
+          "Pub_DirectBuss": 0.605,
+          "Pub_Demir26_ADMM": 0.855,
+          "Steelman_BoxKLT_RWF": 0.445,
+          "Ablation_FreqOnlyHDCF": 0.25,
+          "Prop_CrossDomain_PeelProbitRWF": 0.3125,
+          "ratio_BestOpp_over_Prop": 0.8
+        }
+      }
+    }
+  },
+  "elapsed_sec": 131.54
+}

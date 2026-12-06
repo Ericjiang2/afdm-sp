@@ -1,0 +1,11 @@
+**The patch can report a false catch-up, and its residual anchors can weaken the steelmen independently of residual clutter.**
+
+- **The ratio floor changes the verdict.** With one steelman frame error and zero Prop errors in 64 trials, the steelman’s frame error rate is \(1/64 > 0.01\). The frozen helper divides by half an error and returns \(2.0 < 2.5\), triggering catch-up. Section 3 specifies the raw ratio. With zero Prop errors, a positive steelman error count should fail the ratio gate. When both counts are zero, the absolute gate already triggers. [Decision code](/private/tmp/claude-501/s/058537347319/scratchpad/ptrs_check_h05.py:198) · [Frozen estimator](/Users/guoyikun/Downloads/share/claode_birain/afdm-funnel-h/00_Inbox/AFDM-channel-estimation/ideas/l2/l2_h05_fd_isac_common_lo.py:1480)
+
+- **Puncturing happens in the wrong order.** The patch removes 512 mother-code bits and then interleaves the 12,608 survivors. Section 2 specifies equispaced puncturing of the already-interleaved 13,120-bit stream. The decoder correctly inverts the implemented order, but the two orders erase different convolutional-code positions. [Transmit patch](/private/tmp/claude-501/s/058537347319/scratchpad/ptrs_check_h05.py:91)
+
+- **Anchor quality depends on the payload waveform.** The phase sign, per-arm derotation, and residual input are correct. The reference uses the random payload waveform, so a weak reference sample makes its angle unreliable. Even without clutter or thermal noise, fractional-delay multipath and receive filtering mix samples with different oscillator phases, so the measured angle need not equal the local phase. This adds a failure mechanism beyond clutter corrupting a known pilot. [Anchor implementation](/private/tmp/claude-501/s/058537347319/scratchpad/ptrs_check_h05.py:96)
+
+- **The supplied scratchpad path resolves the wrong simulator directory.** The script looks for `../l2` relative to itself. That directory is absent beside the scratchpad, so launch from the supplied location requires staging under the intended layout or correcting path resolution. [Path setup](/private/tmp/claude-501/s/058537347319/scratchpad/ptrs_check_h05.py:45)
+
+VERDICT: FIX-FIRST (ratio gate, puncturing order, anchor model, launch path)

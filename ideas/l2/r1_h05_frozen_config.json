@@ -1,0 +1,182 @@
+{
+  "_argv": [
+    "l2_h05_fd_isac_common_lo.py",
+    "--split",
+    "tune",
+    "--workers",
+    "16",
+    "--r1-config-path",
+    "r1_h05_frozen_config.json"
+  ],
+  "tune_seed": 20261100,
+  "frozen_r1_cfg": {
+    "dpss_rank": 1,
+    "crap_rank": 16,
+    "shehata_transfer_ul": false,
+    "limasmoudi_transfer_ul": true,
+    "keskin_dom_damp": 1.0,
+    "keskin_ind_k": 8,
+    "keskin_ind_damp": 0.85,
+    "keskin_ind_transfer_ul": true
+  },
+  "tune_log": {
+    "dpss_rank_sweep": {
+      "0": {
+        "pd": 0.0,
+        "sinr_db": -2.669
+      },
+      "1": {
+        "pd": 0.0,
+        "sinr_db": -1.869
+      },
+      "2": {
+        "pd": 0.0,
+        "sinr_db": -2.703
+      },
+      "3": {
+        "pd": 0.0,
+        "sinr_db": -2.326
+      },
+      "4": {
+        "pd": 0.0,
+        "sinr_db": -2.854
+      }
+    },
+    "crap_rank_sweep": {
+      "4": {
+        "fer": 1.0,
+        "ber": 0.50021,
+        "pd": 0.0,
+        "sinr_db": -2.121
+      },
+      "8": {
+        "fer": 1.0,
+        "ber": 0.49943,
+        "pd": 0.0,
+        "sinr_db": -2.545
+      },
+      "16": {
+        "fer": 1.0,
+        "ber": 0.49857,
+        "pd": 0.0,
+        "sinr_db": -1.919
+      },
+      "32": {
+        "fer": 1.0,
+        "ber": 0.49994,
+        "pd": 0.0,
+        "sinr_db": -1.915
+      },
+      "48": {
+        "fer": 1.0,
+        "ber": 0.49958,
+        "pd": 0.0,
+        "sinr_db": -2.175
+      }
+    },
+    "transfer_switch_sweep": {
+      "False": {
+        "shehata_fer": 1.0,
+        "shehata_ber": 0.49947,
+        "limasmoudi_fer": 1.0,
+        "limasmoudi_ber": 0.49997,
+        "keskin_ind_fer": 1.0,
+        "keskin_ind_ber": 0.4984,
+        "keskin_ind_pd": 0.0
+      },
+      "True": {
+        "shehata_fer": 1.0,
+        "shehata_ber": 0.50167,
+        "limasmoudi_fer": 1.0,
+        "limasmoudi_ber": 0.49993,
+        "keskin_ind_fer": 1.0,
+        "keskin_ind_ber": 0.49357,
+        "keskin_ind_pd": 0.041666666666666664
+      }
+    },
+    "keskin_ind_k_sweep": {
+      "2": {
+        "fer": 1.0,
+        "ber": 0.49914,
+        "pd": 0.0,
+        "sinr_db": -0.313
+      },
+      "3": {
+        "fer": 1.0,
+        "ber": 0.49896,
+        "pd": 0.0,
+        "sinr_db": -0.019
+      },
+      "5": {
+        "fer": 1.0,
+        "ber": 0.49357,
+        "pd": 0.041666666666666664,
+        "sinr_db": 4.213
+      },
+      "8": {
+        "fer": 1.0,
+        "ber": 0.4832,
+        "pd": 0.041666666666666664,
+        "sinr_db": 5.392
+      }
+    },
+    "keskin_ind_damp_sweep": {
+      "0.55": {
+        "fer": 1.0,
+        "ber": 0.4973,
+        "pd": 0.041666666666666664,
+        "sinr_db": 4.182
+      },
+      "0.75": {
+        "fer": 1.0,
+        "ber": 0.49451,
+        "pd": 0.041666666666666664,
+        "sinr_db": 5.299
+      },
+      "0.85": {
+        "fer": 1.0,
+        "ber": 0.4832,
+        "pd": 0.041666666666666664,
+        "sinr_db": 5.392
+      },
+      "1.0": {
+        "fer": 1.0,
+        "ber": 0.46743,
+        "pd": 0.0,
+        "sinr_db": 5.267
+      },
+      "1.15": {
+        "fer": 1.0,
+        "ber": 0.45822,
+        "pd": 0.0,
+        "sinr_db": 5.159
+      }
+    },
+    "keskin_dom_damp_sweep": {
+      "0.55": {
+        "fer": 1.0,
+        "ber": 0.36135
+      },
+      "0.75": {
+        "fer": 0.9583333333333334,
+        "ber": 0.32076
+      },
+      "0.9": {
+        "fer": 0.875,
+        "ber": 0.31385
+      },
+      "1.0": {
+        "fer": 0.875,
+        "ber": 0.31126
+      },
+      "1.1": {
+        "fer": 0.875,
+        "ber": 0.31347
+      },
+      "1.2": {
+        "fer": 0.9166666666666666,
+        "ber": 0.31996
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+START 2026-12-05T17:12:49+00:00
+RUN {'tune': {'GENIE': 3.1627, 'RAW': 1.5617, 'AGG': 2.5697, 'CHAIN': 2.7989, 'LOO': 2.8469, 'LOO8': 2.7216, 'LOOE': 2.9049, 'SYNC_LOO': 3.0217, 'LOO_TRUTHINIT': 3.0957, 'SYNC': 3.0015}, 'learn': {'GENIE': 3.2844, 'RAW': 1.6512, 'AGG': 2.6617, 'CHAIN': 2.9013, 'LOO': 2.9696, 'LOO8': 2.8327, 'LOOE': 2.988, 'SYNC_LOO': 3.1243, 'LOO_TRUTHINIT': 3.2194, 'SYNC': 3.1175}} 1614s
+TIME run wall=1614.28 user=12623.09 sys=4.24
+EXIT run 0
+== tuning tracks (selection)
+arm               rate  alpha resid_rms    p90  >1rad |shift|p90   GENIE - arm (dB, mean [95% CI])
+GENIE           3.1627   0.03     0.000  0.000  0.000          0   
+RAW             1.5617    0.1     1.428  1.679  0.496       1762   
+AGG             2.5697   0.03     1.144  1.690  0.363       1380   
+CHAIN           2.7989   0.03     1.233  1.824  0.414       1232   
+LOO             2.8469   0.03     1.205  1.828  0.395         56   
+LOO8            2.7216   0.03     1.209  1.836  0.396         76   
+LOOE            2.9049   0.03     1.123  1.820  0.363         47   
+SYNC_LOO        3.0217   0.03     0.612  1.088  0.132         56   
+LOO_TRUTHINIT   3.0957   0.03     0.156  0.248  0.002          0   
+SYNC            3.0015   0.03     0.587  1.039  0.122         76   
+== held-out tracks (scored)
+arm               rate  alpha resid_rms    p90  >1rad |shift|p90   GENIE - arm (dB, mean [95% CI])
+GENIE           3.2844   0.03     0.000  0.000  0.000          0   
+RAW             1.6512    0.1     1.440  1.686  0.505       1820   +6.128 [+5.884, +6.360]
+AGG             2.6617   0.03     1.169  1.747  0.383       1377   +2.153 [+1.998, +2.317]
+CHAIN           2.9013   0.03     1.194  1.804  0.396       1247   +1.307 [+1.192, +1.416]
+LOO             2.9696   0.03     1.172  1.820  0.385         60   +1.071 [+0.991, +1.155]
+LOO8            2.8327   0.03     1.174  1.826  0.379         94   +1.551 [+1.430, +1.670]
+LOOE            2.9880   0.03     1.114  1.854  0.350         48   +1.009 [+0.909, +1.098]
+SYNC_LOO        3.1243   0.03     0.591  1.092  0.123         45   +0.542 [+0.479, +0.605]
+LOO_TRUTHINIT   3.2194   0.03     0.165  0.279  0.004          0   +0.219 [+0.174, +0.266]
+SYNC            3.1175   0.03     0.575  1.047  0.112         69   +0.564 [+0.495, +0.630]
+CHECKS {"genie_reproduces_p25c": true, "constant_phase_invariance": true, "raw_collapses": true} | 20 Hz shift rate diff (readout) 0.07846334327004989
+MARGIN = GENIE - SYNC_LOO (held-out tracks) = +0.542 dB [+0.479, +0.605]  -> NO_MARGIN
+readout: GENIE - LOO_TRUTHINIT = +0.219 dB [+0.174, +0.266]  (refinement started at the true phases)
+readout: GENIE - SYNC = +0.564 dB [+0.495, +0.630]  (global synchronization without refinement)
+readout: GENIE - CHAIN = +1.307 dB [+1.192, +1.416]  (chain only)
+readout: GENIE - AGG = +2.153 dB [+1.998, +2.317]  (correlation-phase tracking)
+core seconds per track 263.1
+END 2026-12-05T17:39:44+00:00

@@ -1,0 +1,65 @@
+START 2026-12-05T10:19:55+00:00 v90_track 
+1 MiB, 0 %
+TUNE v90_track {'C10s:ESTn': ((40, 1.1, 0.03), 3.2184159562341055), 'C10s:EST1n': ((40, 1.0, 0.03), 2.9341656361120965), 'C10s:ESTn@120': ((40, 1.0, 0.03), 3.162734959125194)} 348s
+DONE classical v90_track {'C10s:ESTn': 3.343410471732411, 'C10s:EST1n': 3.05972583290576, 'C10s:ESTn@120': 3.282590616433522} 1027s
+TIME classical wall=1029.32 user=9054.07 sys=157.76
+EXIT classical 0
+1 MiB, 0 %
+PARITY {'parity_46100': {'obs1f_vs_p15': 4.915124804938387e-07, 'truth_vs_p15': 0.0}, 'parity_45700': {'obs1f_vs_p15': 9.555351425660774e-07, 'truth_vs_p15': 0.0}} True
+DATA v90_track learn=(576, 8, 246, 64, 32) tune=(24, 8, 246, 64, 32) 4768s
+FIT  trial=00 step= 210 val_rate=2.19888 nmse=0.66443
+FIT  trial=00 step= 420 val_rate=2.72421 nmse=0.52942
+FIT  trial=00 step= 630 val_rate=2.82117 nmse=0.50345
+FIT  trial=00 step= 840 val_rate=2.86238 nmse=0.49148
+FIT  trial=00 step=1050 val_rate=2.90180 nmse=0.48132
+FIT  trial=00 step=1260 val_rate=2.92584 nmse=0.47482
+FIT  trial=00 step=1470 val_rate=2.94589 nmse=0.47108
+FIT  trial=00 step=1680 val_rate=2.98343 nmse=0.46465
+FIT  trial=00 step=1890 val_rate=2.96236 nmse=0.46787
+FIT  trial=00 step=2100 val_rate=2.99181 nmse=0.46341
+FIT  trial=00 step=2310 val_rate=2.97535 nmse=0.46398
+FIT  trial=00 step=2520 val_rate=2.99856 nmse=0.45636
+FIT  trial=00 step=2730 val_rate=2.98929 nmse=0.46051
+FIT  trial=00 step=2940 val_rate=2.98258 nmse=0.46085
+FIT  trial=00 step=3150 val_rate=3.02749 nmse=0.45285
+FIT  trial=00 step=3360 val_rate=3.03165 nmse=0.44982
+FIT  trial=00 step=3570 val_rate=3.03817 nmse=0.44856
+FIT  trial=00 step=3780 val_rate=2.98870 nmse=0.45674
+FIT  trial=00 step=3990 val_rate=2.98764 nmse=0.45760
+FIT  trial=00 step=4200 val_rate=3.04751 nmse=0.44588
+PLATEAU v90_track sang1f step=4200 gain_last630=0.0093 unsettled=False
+TRAINED v90_track sang1f {'final_step': 4200, 'last_window_gain': 0.009334277917528944, 'unsettled_at_cap': False} best=3.0475 5508s
+FIT  trial=00 step= 210 val_rate=1.20949 nmse=0.87414
+FIT  trial=00 step= 420 val_rate=1.49897 nmse=0.79616
+FIT  trial=00 step= 630 val_rate=1.56528 nmse=0.78751
+FIT  trial=00 step= 840 val_rate=1.63969 nmse=0.77731
+FIT  trial=00 step=1050 val_rate=1.93904 nmse=0.71328
+FIT  trial=00 step=1260 val_rate=2.27013 nmse=0.62084
+FIT  trial=00 step=1470 val_rate=2.45798 nmse=0.57552
+FIT  trial=00 step=1680 val_rate=2.53979 nmse=0.55430
+FIT  trial=00 step=1890 val_rate=2.60677 nmse=0.53420
+FIT  trial=00 step=2100 val_rate=2.61211 nmse=0.53912
+FIT  trial=00 step=2310 val_rate=2.71705 nmse=0.50809
+FIT  trial=00 step=2520 val_rate=2.72709 nmse=0.50209
+FIT  trial=00 step=2730 val_rate=2.74575 nmse=0.49931
+FIT  trial=00 step=2940 val_rate=2.74725 nmse=0.49920
+FIT  trial=00 step=3150 val_rate=2.79752 nmse=0.48871
+FIT  trial=00 step=3360 val_rate=2.82749 nmse=0.48359
+FIT  trial=00 step=3570 val_rate=2.82892 nmse=0.48332
+FIT  trial=00 step=3780 val_rate=2.81038 nmse=0.48283
+FIT  trial=00 step=3990 val_rate=2.81837 nmse=0.48328
+FIT  trial=00 step=4200 val_rate=2.86121 nmse=0.47758
+PLATEAU v90_track sangF step=4200 gain_last630=0.0323 unsettled=True
+FIT  trial=00 step=4410 val_rate=2.86622 nmse=0.47414
+FIT  trial=00 step=4620 val_rate=2.87363 nmse=0.47120
+FIT  trial=00 step=4830 val_rate=2.84326 nmse=0.47396
+FIT  trial=00 step=5040 val_rate=2.88519 nmse=0.47095
+FIT  trial=00 step=5250 val_rate=2.84162 nmse=0.47864
+PLATEAU v90_track sangF step=5250 gain_last630=0.0116 unsettled=False
+TRAINED v90_track sangF {'final_step': 5250, 'last_window_gain': 0.011552007319604929, 'unsettled_at_cap': False} best=2.8852 6407s
+TEST v90_track sang1f rate=3.1290 nmse=0.4381 step=4200
+TEST v90_track sangF rate=2.9679 nmse=0.4634 step=5040
+DONE learned v90_track 6601s
+TIME learned wall=6604.95 user=38799.17 sys=585.77
+EXIT learned 0
+END 2026-12-05T12:27:10+00:00
