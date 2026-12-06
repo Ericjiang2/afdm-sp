@@ -1,0 +1,111 @@
+{
+  "_argv": [
+    "l2_h05_r25_rerun.py",
+    "--split",
+    "tune_r25_acq",
+    "--workers",
+    "20",
+    "--tmp-dir",
+    "/data/guoyikun/tmp/funnel_h_r25/h05/shards_tacq",
+    "--r25-config-path",
+    "l2_h05_r25_tuned_config.json",
+    "--acq-config-path",
+    "l2_h05_r25_acq_tuned_config.json"
+  ],
+  "_config": {
+    "toy_check": false,
+    "split": "tune_r25_acq",
+    "workers": 20,
+    "tmp_dir": "/data/guoyikun/tmp/funnel_h_r25/h05/shards_tacq",
+    "r1_config_path": "r1_h05_frozen_config.json",
+    "dev_summary_path": "l2_h05_dev_summary.json",
+    "out_json": "l2_h05_summary.json",
+    "r25_config_path": "l2_h05_r25_tuned_config.json",
+    "holdout2_summary_path": "l2_h05_holdout2_summary.json",
+    "acq_config_path": "l2_h05_r25_acq_tuned_config.json",
+    "holdout3_summary_path": "l2_h05_holdout3_summary.json",
+    "tune_r25_snr": 17.0,
+    "tune_r25_n": "64,150",
+    "worker_mode": false,
+    "waveform": "AFDM",
+    "f3db": 15000.0,
+    "snr_ul": 16.0,
+    "indices": "0",
+    "base_seed": 20261220,
+    "r1_cfg_file": null,
+    "pll_floop": 0.0,
+    "nu_min": 0.85,
+    "nu_max": 1.95,
+    "prior_scale": 1.0,
+    "mode_kind": "h1",
+    "arms_subset": null,
+    "shard_out": null
+  },
+  "tune_seed": 20261100,
+  "frozen_r1_cfg": {
+    "dpss_rank": 1,
+    "crap_rank": 32,
+    "shehata_transfer_ul": false,
+    "limasmoudi_transfer_ul": true,
+    "keskin_dom_damp": 1.0,
+    "keskin_ind_k": 16,
+    "keskin_ind_damp": 0.85,
+    "keskin_ind_transfer_ul": true,
+    "crap_template_proj": true,
+    "crap_acq_4x": true
+  },
+  "tune_log": {
+    "snr_ul_db": 17.0,
+    "n_h1": 64,
+    "n_h0_cal": 150,
+    "crap_rank_sweep_acq_4x": {
+      "4": {
+        "fer": 1.0,
+        "ber": 0.50096,
+        "pd": 0.0,
+        "sinr_db": -0.163
+      },
+      "8": {
+        "fer": 1.0,
+        "ber": 0.50025,
+        "pd": 0.0,
+        "sinr_db": -0.521
+      },
+      "16": {
+        "fer": 1.0,
+        "ber": 0.50109,
+        "pd": 0.015625,
+        "sinr_db": -0.051
+      },
+      "32": {
+        "fer": 1.0,
+        "ber": 0.49974,
+        "pd": 0.015625,
+        "sinr_db": -0.085
+      },
+      "48": {
+        "fer": 1.0,
+        "ber": 0.4992,
+        "pd": 0.015625,
+        "sinr_db": -0.21
+      },
+      "64": {
+        "fer": 1.0,
+        "ber": 0.5002,
+        "pd": 0.015625,
+        "sinr_db": -0.225
+      }
+    },
+    "selected_at_grid_edge": false
+  },
+  "toy_and_lit_checks": {
+    "rel_jac": 1.4586503119935119e-07,
+    "rel_pll_grad": 7.482251980426978e-06,
+    "gauge_inv": 5.810981303103933e-15,
+    "crap_err": 2.3546865352843345e-15,
+    "crap_r0_diff": 0.0,
+    "keskin_normal_pt_fft_loss_db": 25.59,
+    "keskin_normal_pt_recovered_db": 27.009
+  },
+  "total_wall_sec": 242.79
+}

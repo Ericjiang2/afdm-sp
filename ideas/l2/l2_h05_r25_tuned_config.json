@@ -1,0 +1,163 @@
+{
+  "_argv": [
+    "l2_h05_r25_rerun.py",
+    "--split",
+    "tune_r25",
+    "--workers",
+    "20",
+    "--tmp-dir",
+    "/data/guoyikun/tmp/funnel_h_r25/h05/shards_tune",
+    "--r1-config-path",
+    "r1_h05_frozen_config.json",
+    "--r25-config-path",
+    "l2_h05_r25_tuned_config.json"
+  ],
+  "_config": {
+    "toy_check": false,
+    "split": "tune_r25",
+    "workers": 20,
+    "tmp_dir": "/data/guoyikun/tmp/funnel_h_r25/h05/shards_tune",
+    "r1_config_path": "r1_h05_frozen_config.json",
+    "dev_summary_path": "l2_h05_dev_summary.json",
+    "out_json": "l2_h05_summary.json",
+    "r25_config_path": "l2_h05_r25_tuned_config.json",
+    "holdout2_summary_path": "l2_h05_holdout2_summary.json",
+    "tune_r25_snr": 17.0,
+    "tune_r25_n": "64,150",
+    "worker_mode": false,
+    "waveform": "AFDM",
+    "f3db": 15000.0,
+    "snr_ul": 16.0,
+    "indices": "0",
+    "base_seed": 20261220,
+    "r1_cfg_file": null,
+    "pll_floop": 0.0,
+    "nu_min": 0.85,
+    "nu_max": 1.95,
+    "prior_scale": 1.0,
+    "mode_kind": "h1",
+    "arms_subset": null,
+    "shard_out": null
+  },
+  "tune_seed": 20261100,
+  "frozen_r1_cfg": {
+    "dpss_rank": 1,
+    "crap_rank": 32,
+    "shehata_transfer_ul": false,
+    "limasmoudi_transfer_ul": true,
+    "keskin_dom_damp": 1.0,
+    "keskin_ind_k": 16,
+    "keskin_ind_damp": 0.85,
+    "keskin_ind_transfer_ul": true,
+    "crap_template_proj": true
+  },
+  "tune_log": {
+    "snr_ul_db": 17.0,
+    "n_h1": 64,
+    "n_h0_cal": 150,
+    "selection_key": "max (pd - 0.5*fer, 0.01*sinr_db - ber), frozen R1 key",
+    "crap_rank_sweep_with_template_proj": {
+      "4": {
+        "fer": 1.0,
+        "ber": 0.50125,
+        "pd": 0.0,
+        "sinr_db": -0.155
+      },
+      "8": {
+        "fer": 1.0,
+        "ber": 0.50078,
+        "pd": 0.0,
+        "sinr_db": -0.461
+      },
+      "16": {
+        "fer": 1.0,
+        "ber": 0.50034,
+        "pd": 0.015625,
+        "sinr_db": -0.11
+      },
+      "32": {
+        "fer": 1.0,
+        "ber": 0.49963,
+        "pd": 0.015625,
+        "sinr_db": -0.034
+      },
+      "48": {
+        "fer": 1.0,
+        "ber": 0.50003,
+        "pd": 0.015625,
+        "sinr_db": -0.028
+      },
+      "64": {
+        "fer": 1.0,
+        "ber": 0.50055,
+        "pd": 0.015625,
+        "sinr_db": -0.139
+      }
+    },
+    "keskin_ind_k_sweep": {
+      "2": {
+        "fer": 1.0,
+        "ber": 0.49035,
+        "pd": 0.0,
+        "sinr_db": 1.753
+      },
+      "3": {
+        "fer": 1.0,
+        "ber": 0.47876,
+        "pd": 0.0,
+        "sinr_db": 2.588
+      },
+      "5": {
+        "fer": 1.0,
+        "ber": 0.46455,
+        "pd": 0.03125,
+        "sinr_db": 4.915
+      },
+      "8": {
+        "fer": 1.0,
+        "ber": 0.43525,
+        "pd": 0.015625,
+        "sinr_db": 6.311
+      },
+      "12": {
+        "fer": 0.96875,
+        "ber": 0.38784,
+        "pd": 0.0,
+        "sinr_db": 7.931
+      },
+      "16": {
+        "fer": 0.96875,
+        "ber": 0.36852,
+        "pd": 0.03125,
+        "sinr_db": 9.325
+      },
+      "20": {
+        "fer": 0.984375,
+        "ber": 0.36717,
+        "pd": 0.03125,
+        "sinr_db": 10.363
+      },
+      "26": {
+        "fer": 1.0,
+        "ber": 0.36691,
+        "pd": 0.015625,
+        "sinr_db": 10.589
+      }
+    },
+    "selected_at_grid_edge": {
+      "crap_rank": false,
+      "keskin_ind_k": false,
+      "note": "upper edges are structural caps (K_acq=64 acquisitions; 26 delayed taps), not grid limits"
+    }
+  },
+  "toy_and_lit_checks": {
+    "rel_jac": 1.4586503119935119e-07,
+    "rel_pll_grad": 7.482251980426978e-06,
+    "gauge_inv": 5.810981303103933e-15,
+    "crap_err": 2.3546865352843345e-15,
+    "crap_r0_diff": 0.0,
+    "keskin_normal_pt_fft_loss_db": 25.59,
+    "keskin_normal_pt_recovered_db": 27.009
+  },
+  "total_wall_sec": 580.51
+}
