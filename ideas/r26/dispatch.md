@@ -48,3 +48,28 @@ deinlab：目录 /data/guoyikun/tmp/funnel_<x>_r26/，tmux 以 g_funnel_<x>_r26 
 
 收尾（3 小时到点）：本轮记录写进 ideas/runs-<x>.md（含 GATES §6 健康读数、每个设定的三线读数），小结写进 ideas/r26/<x>_summary.md，末尾列"待 Eric 定"和规则别扭处。提交写明路径，不 push，不用 git add .。
 ```
+
+
+## 云端 runner c（Devin 云端 Fable，M4，12-06 12:10 补开，到 15:30 停）
+
+云端碰不到 deinlab 和本地工作树，只读写镜像 `Ericjiang2/afdm-sp`。开跑前 f 的 `criterion.md` v2 已并进 main 并同步镜像。
+
+```text
+你是 idea 漏斗第 26 轮的云端 runner c（Devin 云端，Fable，一台 M4 机器），到北京时间 15:30 硬停（用 TZ=Asia/Shanghai date 判断，云端时钟可能是 UTC）。不碰 deinlab，算力只用本机。
+
+仓库：GitHub 私有镜像 Ericjiang2/afdm-sp（本机没有就 clone），仓库根就是项目根。从 origin/main 开分支 funnel/20261206-c；只改 ideas/ 下的文件，只推这个分支，不推 main，不开 PR。每完成一步就提交并推送。
+
+先读：ideas/prompts/round-26.md 全文；ideas/r26/criterion.md（runner f 定稿的打勾标准 v2，§2 标准、§3 三线台约定、§5 预测，这份是标准本身，不改）；ideas/GATES.md；ideas/LESSONS.md；ideas/dropped.md 里 2026-12-03 以后的行；ideas/r25/requests/p25q_pattern.md（f 的丙类点，你不重复它）。协议在 .sync/idea-funnel/SKILL.md。
+
+你的任务：丙类（离散图样或协议几何的冲突，"紧界与分界"或性能行）。criterion.md 里丙类只有 p25q 一个点，g 拿乙类、k 拿甲类；你检验这份标准对丙类预测得准不准。
+
+按时间做：
+1. 前 40 分钟，不跑程序：按 criterion.md §2 逐条打勾（X1–X7、L1–L5，每条写依据），选 3 个丙类设定，一半取公开标准的参数冲突（3GPP 参考信号图样、帧结构等），一半取论文。每个设定写：锚点（标准条款或论文 DOI 与图号）、账本、上界臂 U、配满钢人臂 S（R1 调参 + R3 软回送，加别的领域里不用改造就能套用的现成工具，如最小冗余 / 互素采样、阵列处理的图样设计）、第 3 条对照线 C、诊断臂 D、命中阈值（round-26.md 的"命中"定义；非性能行写死具体数值）、你给的命中概率；再写总预测（3 个里命中几个）。查 dropped.md，被否过的不选。写进 ideas/r26/c_predictions.md，提交并推送之后才准跑任何探针。
+2. 按 criterion.md §3 搭三线台（编码 FER，配对，R=1/2 LDPC，SNR 网格与读法照 §3），冒烟后逐个设定拆台；阈值用你写死的值，不改。可参考 experiments/data_pilot_fer_20261121/stageA.py 的 setup() / one_arm() 现成管线，接不上就自己写并在 runs 记一行。
+3. 命中且在开跑 90 分钟内：可按协议建 L1 卡（python3 .sync/idea-funnel/scripts/funnel.py new ideas --runner c --generator claude-fable-5.2 ...），不做第 8 步，卡上 next_cost 写 cross-model review；改卡后跑 funnel.py board ideas。没命中：在 dropped.md 末尾加一行。
+4. 契约：结果 JSON 带 _argv 和 _config；有检出率门的保存各臂原始检验统计量（T_H0_cal、T_H0_val、T_H1）；盲接收机不偷读真 sigma2、真数据或真信道；开关切换不错位随机数流。
+
+算力：开轮记下 sysctl -n hw.ncpu；数值命令前设 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1，并行用 multiprocessing（NCPU−2 个进程），单个设定 ≤ 5 核时；后台跑、前台准备下一个设定，不空等。脚本和小结果放 ideas/r26/c/，文件名带 c_ 前缀；大于 5 MB 的不提交。
+
+收尾（15:30 到点，或 3 个设定都跑完，先到者为准）：杀掉自己的后台进程；本轮记录写进 ideas/runs-c.md（含 GATES §6 健康读数、每个设定的 U/S/C/D 读数）；小结写进 ideas/r26/c_summary.md：你的预测对错（单独记分，不并进 f 的记分）、三层读法（观测 / 预注册判读 / 未检验解释 H/M/L）、对 criterion.md 丙类部分的修改建议、"待 Eric 定"、规则别扭处。最后提交并推送，用简体中文汇报。
+```
