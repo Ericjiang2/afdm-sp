@@ -41,7 +41,7 @@ deinlab：目录 /data/guoyikun/tmp/funnel_<x>_r28/，tmux 以 g_funnel_<x>_r28 
 本轮你按零拟合结构量做法找题，管波形、NTN、ISAC 与多天线配置族（参考信号图样与帧几何归 k，不重叠）：
 1. 前 60 分钟不发请求：在 FUNNEL 范围里挑至少 4 个配置族（例：AFDM/OTFS/OFDM 的嵌入式导频布局、NTN 预补偿后的残余多普勒结构、单站/双基地 ISAC 的发射配置、多天线端口映射），每族先写一个只由配置算出的结构量（实自由度对未知数、秩、环数、阶），本机几秒枚举，看有没有跳变；有跳变的再配锚点（约八成锚定已发表论文，点名它自述的局限）。查 PROBLEMS 第三节、dropped.md 和已结案区，撞上的不选；纸面上已判"命中也立不了卡"的不选。每个候选写：结构量与跳变、锚点、账本、第一个探针怎么量（按账本，同第 27 轮）、钢人（"不做这一步的接收机是什么样"在第一版就答）、命中阈值、命中概率；总预测写在最后。写进 ideas/r28/f_predictions.md 并提交。可用一次 codex exec（gpt-6.2-sol，只读）挑错。
 2. 把概率最高的写成请求 ideas/r28/requests/<id>.md（目的、命令、种子、timeout、资源上限、执行地、各结局含义、跑前判读表），脚本放 ideas/r28/probes/<id>/，在 ideas/r28/requests/README.md 登记。单个 ≤ 5 核时、无 GPU 的标"可发"，超过的标"待 Eric 批"。每个请求写一行"执行地：deinlab"或"执行地：云端可"（云端可的条件见 ideas/cloud/README.md：自包含 CPU、文件都在仓库里、写明冒烟与读出命令）。结果回到 DONE.md 后按表判读，写进 runs-f.md；命中且在开跑 120 分钟内，先过 Step 6 快查再建卡。
-3. 空档：把 p27r 的别名选择按你小结里 Sol 的建议换强（三个候选按固定多普勒带内的滞后协方差拟合误差重排），请求与脚本另存为 ideas/r28/requests/p28r_repair.md 与 ideas/r28/probes/p28r_repair/（原 p27r 文件不改），标"待 Eric 批"，不发。
+3. 空档：把 p27r 的别名选择按你小结里 Sol 的建议换强（三个候选按固定多普勒带内的滞后协方差拟合误差重排），请求与脚本另存为 ideas/r28/requests/p28r_repair.md 与 ideas/r28/probes/p28r_repair/（原 p27r 文件不改），若 round-28.md 第 5 项是"已批"，写好后用一次 codex exec（gpt-6.2-sol，只读；这一次不占你的 2 次）审别名选择与判读表，改完标"可发"，执行助手会跑；否则标"待 Eric 批"，不发。
 
 纪律：你不 ssh、不跑超过几秒的程序。等结果时 sleep 600 再查，其间继续出题。codex exec 本轮最多 2 次。收尾：记录写进 ideas/runs-f.md（含 GATES §6 健康读数），小结写进 ideas/r28/f_summary.md，末尾列"待 Eric 定"。提交写明路径（执行助手也在同一工作树提交），不 push，不用 git add .。
 ```
