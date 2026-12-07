@@ -1,0 +1,165 @@
+{
+  "mode": "smoke_repro_k1",
+  "runner_k_commit": "74fd2016ea8d9fbeae7ff36b23f9c3ff4a7e2763",
+  "elapsed_sec": 144.94,
+  "smoke_ok": true,
+  "r1_tuning": {
+    "tune_snrs": [
+      17.0,
+      21.0
+    ],
+    "bem_order": {
+      "best_param": 24,
+      "best_score": 1.0,
+      "tested": {
+        "12": 1.0,
+        "24": 1.0,
+        "48": 1.0
+      },
+      "expansions": [],
+      "on_unexpanded_boundary": false
+    },
+    "dom_damp": {
+      "best_param": 0.75,
+      "best_score": 0.96875,
+      "tested": {
+        "0.55": 0.96875,
+        "0.75": 0.96875,
+        "0.9": 0.96875
+      },
+      "expansions": [],
+      "on_unexpanded_boundary": false
+    },
+    "k_taps": {
+      "best_param": 5,
+      "best_score": 1.0,
+      "tested": {
+        "2": 1.0,
+        "5": 1.0,
+        "8": 1.0
+      },
+      "expansions": [],
+      "on_unexpanded_boundary": false
+    },
+    "k_taps_x7": {
+      "best_param": 3,
+      "best_score": 0.53125,
+      "tested": {
+        "2": 0.5625,
+        "3": 0.53125,
+        "5": 0.5625,
+        "8": 0.65625
+      },
+      "expansions": [
+        2
+      ],
+      "on_unexpanded_boundary": false
+    },
+    "win_half_x7": {
+      "best_param": 1,
+      "best_score": 0.15625,
+      "tested": {
+        "1": 0.15625,
+        "3": 0.53125,
+        "6": 0.90625
+      },
+      "expansions": [],
+      "on_unexpanded_boundary": false
+    },
+    "sm_tune_scores": {
+      "S1_MultiTapLS": 1.0,
+      "S2_CommonWiener_BEM": 1.0,
+      "S3_DomTap": 0.96875,
+      "S4_IndepTapFusion": 1.0,
+      "S5_RedCal_AngSync_X7": 0.15625
+    },
+    "frozen_r1_cfg": {
+      "bem_order": 24,
+      "dom_damp": 0.75,
+      "k_taps": 5,
+      "k_taps_x7": 3,
+      "win_half": 1,
+      "s2_ul_transfer": true,
+      "s3_ul_transfer": true,
+      "s4_ul_transfer": true,
+      "s5_ul_transfer": true,
+      "best_sm": "S5_RedCal_AngSync_X7"
+    }
+  },
+  "got_err_counts": {
+    "1.0dB": {
+      "U_imp": 196,
+      "S_imp": 220,
+      "C_clean_S": 193,
+      "U_clean": 190,
+      "D_true_data": 220
+    },
+    "3.0dB": {
+      "U_imp": 134,
+      "S_imp": 220,
+      "C_clean_S": 128,
+      "U_clean": 128,
+      "D_true_data": 220
+    },
+    "13.0dB": {
+      "U_imp": 0,
+      "S_imp": 197,
+      "C_clean_S": 0,
+      "U_clean": 0,
+      "D_true_data": 183
+    },
+    "15.0dB": {
+      "U_imp": 0,
+      "S_imp": 163,
+      "C_clean_S": 0,
+      "U_clean": 0,
+      "D_true_data": 151
+    }
+  },
+  "expected_err_counts": {
+    "1.0dB": {
+      "U_imp": 196,
+      "S_imp": 220,
+      "C_clean_S": 193,
+      "U_clean": 190,
+      "D_true_data": 220
+    },
+    "3.0dB": {
+      "U_imp": 134,
+      "S_imp": 220,
+      "C_clean_S": 128,
+      "U_clean": 128,
+      "D_true_data": 220
+    },
+    "13.0dB": {
+      "U_imp": 0,
+      "S_imp": 197,
+      "C_clean_S": 0,
+      "U_clean": 0,
+      "D_true_data": 183
+    },
+    "15.0dB": {
+      "U_imp": 0,
+      "S_imp": 163,
+      "C_clean_S": 0,
+      "U_clean": 0,
+      "D_true_data": 151
+    }
+  },
+  "mismatches": [],
+  "_argv": [
+    "/data/guoyikun/tmp/funnel_f_r26/p26a/p26a_k1_bspn.py",
+    "smoke",
+    "--k1-json",
+    "/data/guoyikun/tmp/funnel_f_r26/k1_summary.json",
+    "--workers",
+    "16",
+    "--out",
+    "/data/guoyikun/tmp/funnel_f_r26/p26a/out/p26a_smoke.json"
+  ],
+  "_config": {
+    "mode": "smoke_repro_k1",
+    "workers": 16,
+    "runner_k_commit": "74fd2016ea8d9fbeae7ff36b23f9c3ff4a7e2763"
+  }
+}

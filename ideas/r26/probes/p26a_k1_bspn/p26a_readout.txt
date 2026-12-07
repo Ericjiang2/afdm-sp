@@ -1,0 +1,20 @@
+=== p26a_k1_bspn READOUT ===
+runner-k base commit: 74fd2016ea8d9fbeae7ff36b23f9c3ff4a7e2763 | elapsed_sec: 382.75
+
+[1] K1 under TR 38.803 §6.1.11.2 BS Model 2 (fc=28 GHz, CNR=+40 dB, OFDM, N=220)
+  R1 selected steelman : S3_DomTap | tune scores: {'S1_MultiTapLS': 0.125, 'S2_CommonWiener_BEM': 0.08333333333333333, 'S3_DomTap': 0.020833333333333332, 'S4_IndepTapFusion': 0.020833333333333332, 'S5_RedCal_AngSync_X7': 0.052083333333333336}
+  U clean check        : U_clean - C_clean_S = -0.1105 dB (<= 0.3 dB: True)
+  readout_mode         : performance_snr_at_fer_0.1
+  SNR@0.1              : {'U_imp': 6.634683322711724, 'S_imp': 7.37798579177108, 'C_clean_S': 6.656994059109435, 'U_clean': 6.5465060793179815, 'D_true_data': 7.1302591680238825}
+  headroom (S - U)     : +0.7433 dB  95% CI [0.30049801289610123, 1.211320302606933]
+  net headroom (S - C) : +0.7210 dB  95% CI [0.30728609740094387, 1.1689762926869096]
+  diag (D - U)         : +0.4956 dB
+  X7 diagnostic S5     : mode=performance_snr_at_fer_0.1 snr@0.1={'U_imp': 6.634683322711724, 'S_imp': 8.059058601849525, 'C_clean_S': 6.656994059109435, 'U_clean': 6.5465060793179815, 'D_true_data': 7.1302591680238825}
+  -> PRE-REGISTERED VERDICT (Readout 1): 其间
+
+[2] K1 Free-Running 15 kHz LO with Clutter OFF (OFDM, N=80)
+  U clean check        : U_clean - C_clean_S = +0.0644 dB (<= 0.3 dB: True)
+  readout_mode         : floor_ratio_top2
+  SNR@0.1              : {'U_imp': 5.82383363628651, 'S_imp': None, 'C_clean_S': 5.662204926976578, 'U_clean': 5.72656378262134, 'D_true_data': 5.82383363628651}
+  top2_points          : {'21.0dB': {'N': 80, 'FER_U_raw': 0.0, 'FER_S_raw': 0.55, 'FER_C_raw': 0.0, 'FER_D_raw': 0.0, 'headroom_ratio_S_over_U': 88.0, 'headroom_ratio_ci95': [70.99999999999999, 106.99999999999999], 'net_ratio_S_over_C': 88.0, 'net_ratio_ci95': [70.99999999999999, 106.99999999999999], 'point_pass': True}, '23.0dB': {'N': 80, 'FER_U_raw': 0.0, 'FER_S_raw': 0.525, 'FER_C_raw': 0.0, 'FER_D_raw': 0.0, 'headroom_ratio_S_over_U': 84.0, 'headroom_ratio_ci95': [66.99999999999999, 102.99999999999999], 'net_ratio_S_over_C': 84.0, 'net_ratio_ci95': [66.99999999999999, 102.99999999999999], 'point_pass': True}}
+  -> PRE-REGISTERED VERDICT (Readout 2): S 到不了 0.1（仍 ≥ 1.0 dB 分支：K1 的命中至少有一部分不是多延迟杂波造成的，K1 不能当作 h05 机制的独立复现）
