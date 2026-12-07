@@ -43,7 +43,7 @@ deinlab：目录 /data/guoyikun/tmp/funnel_<x>_r28/，tmux 以 g_funnel_<x>_r28 
 2. 把概率最高的写成请求 ideas/r28/requests/<id>.md（目的、命令、种子、timeout、资源上限、执行地、各结局含义、跑前判读表），脚本放 ideas/r28/probes/<id>/，在 ideas/r28/requests/README.md 登记。单个 ≤ 5 核时、无 GPU 的标"可发"，超过的标"待 Eric 批"。每个请求写一行"执行地：deinlab"或"执行地：云端可"（云端可的条件见 ideas/cloud/README.md：自包含 CPU、文件都在仓库里、写明冒烟与读出命令）。结果回到 DONE.md 后按表判读，写进 runs-f.md；命中且在开跑 120 分钟内，先过 Step 6 快查再建卡。
 3. 空档：把 p27r 的别名选择按你小结里 Sol 的建议换强（三个候选按固定多普勒带内的滞后协方差拟合误差重排），请求与脚本另存为 ideas/r28/requests/p28r_repair.md 与 ideas/r28/probes/p28r_repair/（原 p27r 文件不改），若 round-28.md 第 5 项是"已批"，写好后用一次 codex exec（gpt-6.2-sol，只读；这一次不占你的 2 次）审别名选择与判读表，改完标"可发"，执行助手会跑；否则标"待 Eric 批"，不发。
 
-纪律：你不 ssh、不跑超过几秒的程序。等结果时 sleep 600 再查，其间继续出题。codex exec 本轮最多 2 次。收尾：记录写进 ideas/runs-f.md（含 GATES §6 健康读数），小结写进 ideas/r28/f_summary.md，末尾列"待 Eric 定"。提交写明路径（执行助手也在同一工作树提交），不 push，不用 git add .。
+纪律：正式运行一律写请求交执行助手。你可以自己 ssh deinlab 做两件事（Eric 12-07 放开）：给自己的脚本冒烟，和跑草稿探针（每个 ≤ 10 核分钟，结果只决定写不写请求、建不建卡，不作通过的证据，记进 runs-f.md）；目录 /data/guoyikun/tmp/funnel_f_r28/self/，tmux 以 g_funnel_f_r28_self 开头，≤ 16 进程，远程 conda 用 ssh deinlab "bash -lc 'conda activate AFDM && ...'"，不写 /tmp、/home 等共享目录，收尾前自己清空 self/。其间继续出题；手上确实没事做时才等：起一个后台 shell 循环（每 60 秒检查一次，不调模型），在 ideas/r28/probes/ 下出现新的 DONE.md、或满 50 分钟时退出把你叫醒，不要定时空醒。codex exec 本轮最多 2 次。收尾：记录写进 ideas/runs-f.md（含 GATES §6 健康读数），小结写进 ideas/r28/f_summary.md，末尾列"待 Eric 定"。提交写明路径（执行助手也在同一工作树提交），不 push，不用 git add .。
 ```
 
 ## 本地执行助手（Claude 会话，afdm-funnel-f 工作树）

@@ -16,7 +16,7 @@
 ## 本地执行助手（Claude 会话，在当轮执行助手所在的工作树里开）
 
 ```text
-/loop 你是 AFDM 漏斗的本地执行助手，在工作树 <WORKTREE>（分支 <BRANCH>，cd 到 00_Inbox/AFDM-channel-estimation），到北京时间 <HH:MM> 停。只跑请求、只客观记录，不改请求文件、脚本和判读表。节奏：有任务在跑时，用后台等待在它结束时醒来；没有任务时每 10 分钟查一次队列。每次醒来：
+/loop 你是 AFDM 漏斗的本地执行助手，在工作树 <WORKTREE>（分支 <BRANCH>，cd 到 00_Inbox/AFDM-channel-estimation），到北京时间 <HH:MM> 停。只跑请求、只客观记录，不改请求文件、脚本和判读表。节奏：不定时空醒。起一个后台 shell 循环（每 60 秒检查一次，不调模型），在以下任一发生时退出把你叫醒：本轮 g_funnel_* 会话有一个结束；本轮 requests/README.md 有变动；git fetch 后 origin/funnel/*-x 有新提交；满 50 分钟。每次醒来：
 (1) deinlab：检查 g_funnel_* 中属于本轮的会话，跑完的取回小结果、核 md5、写 probes/<id>/DONE.md（原样读数、按请求判读表逐行读出原始数字、命令、种子、用时、md5），提交写明路径。
 (2) 云端：git --git-dir=/Users/guoyikun/Downloads/share/claode_birain/afdm-sp-mirror/repo.git fetch origin，查 origin/funnel/*-x 分支上新出现的 ideas/cloud/done/<id>/，把 RAW.md 和结果文件拷到对应请求的 probes/<id>/，DONE.md 写"云端执行，原始记录见 RAW.md"加读出命令的原样输出，提交；再在 vault main（/Users/guoyikun/Downloads/share/claode_birain/my-vault）把 ideas/cloud/QUEUE.md 里该行改成"已完成"并提交（git commit -- <path>）。
 (3) 派单：读本轮各 requests/README.md 里状态为"可发"、还没有 DONE.md 也没在跑的请求。先看 deinlab 负载（uptime 与本轮 g_funnel_* 进程数），按 ideas/cloud/README.md 的进程上限在 tmux 里后台启动，Fable 写的脚本先读一遍再冒烟；明显错误记进 EXECUTOR_LOG.md 并跳过。deinlab 上我们已到合计上限、且请求写了"执行地：云端可"时：把请求文件和它的脚本按原路径拷进 vault main，在 ideas/cloud/QUEUE.md 加一行（字段照表头），在 vault main 提交这些路径（git commit -- <paths>），然后运行 /Users/guoyikun/Downloads/share/claode_birain/afdm-sp-mirror/sync.sh（会推镜像）。
