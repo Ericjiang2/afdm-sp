@@ -1,0 +1,211 @@
+{
+  "_argv": [
+    "/data/guoyikun/tmp/funnel_h_r27/r27/h05_pngrade/h27_h05_pngrade.py",
+    "run-all",
+    "--workers",
+    "16",
+    "--n-tune",
+    "16",
+    "--n-eval",
+    "120",
+    "--n-boot",
+    "4000",
+    "--grades",
+    "UE,BS",
+    "--max-wall-sec",
+    "2700",
+    "--max-core-hours",
+    "10.0",
+    "--out-dir",
+    "/data/guoyikun/tmp/funnel_h_r27/out"
+  ],
+  "_config": {
+    "workers": 16,
+    "out_json": "/data/guoyikun/tmp/funnel_h_r27/out/h27_smoke.json"
+  },
+  "_python": "/home/guoyikun/.conda/envs/AFDM/bin/python",
+  "_frozen_l2_md5": "d9f238d3d80af0be825c9f81aa57ac5e",
+  "_r1_cfg_md5": "584a733d72919bddf66b8ada54effd25",
+  "_runner_k_commit": "74fd2016ea8d9fbeae7ff36b23f9c3ff4a7e2763",
+  "dev_base_seed": 20261220,
+  "n_trials": 64,
+  "reference_files": [
+    "ideas/r25/ptrs_check_h05_summary.json (17 & 19 dB)",
+    "ideas/l2/l2_h05_dev_summary.json (16 & 19 dB)"
+  ],
+  "checks_ptrs_check_h05": {
+    "snr17": {
+      "Prop_noPTRS": {
+        "got": 11,
+        "expected": 11,
+        "match": true
+      },
+      "LinSIC_DPSS_TridiagUL+PTRS": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "Shehata17_TDWiener_R3+PTRS": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "LiMasmoudi18_JointBEM+PTRS": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "Keskin_DomTap_TridiagUL+PTRS": {
+        "got": 52,
+        "expected": 52,
+        "match": true
+      },
+      "Keskin_IndepMulti_R3+PTRS": {
+        "got": 63,
+        "expected": 63,
+        "match": true
+      },
+      "CRAP_Subspace_TridiagUL+PTRS": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "HalfDuplex_TridiagUL+PTRS": {
+        "got": 0,
+        "expected": 0,
+        "match": true
+      }
+    },
+    "snr19": {
+      "Prop_noPTRS": {
+        "got": 8,
+        "expected": 8,
+        "match": true
+      },
+      "LinSIC_DPSS_TridiagUL+PTRS": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "Shehata17_TDWiener_R3+PTRS": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "LiMasmoudi18_JointBEM+PTRS": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "Keskin_DomTap_TridiagUL+PTRS": {
+        "got": 43,
+        "expected": 43,
+        "match": true
+      },
+      "Keskin_IndepMulti_R3+PTRS": {
+        "got": 63,
+        "expected": 63,
+        "match": true
+      },
+      "CRAP_Subspace_TridiagUL+PTRS": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "HalfDuplex_TridiagUL+PTRS": {
+        "got": 0,
+        "expected": 0,
+        "match": true
+      }
+    }
+  },
+  "checks_l2_h05_dev": {
+    "afdm_15khz_snr16": {
+      "Prop_MultiLag_CrossLink": {
+        "got": 12,
+        "expected": 12,
+        "match": true
+      },
+      "Oracle_GenieBSLO": {
+        "got": 0,
+        "expected": 0,
+        "match": true
+      },
+      "LinSIC_DPSS_TridiagUL": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "Shehata17_TDWiener_R3": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "LiMasmoudi18_JointBEM": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "Keskin_DomTap_TridiagUL": {
+        "got": 44,
+        "expected": 44,
+        "match": true
+      },
+      "Keskin_IndepMulti_R3": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "CRAP_Subspace_TridiagUL": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      }
+    },
+    "afdm_15khz_snr19": {
+      "Prop_MultiLag_CrossLink": {
+        "got": 8,
+        "expected": 8,
+        "match": true
+      },
+      "Oracle_GenieBSLO": {
+        "got": 0,
+        "expected": 0,
+        "match": true
+      },
+      "LinSIC_DPSS_TridiagUL": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "Shehata17_TDWiener_R3": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "LiMasmoudi18_JointBEM": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      },
+      "Keskin_DomTap_TridiagUL": {
+        "got": 36,
+        "expected": 36,
+        "match": true
+      },
+      "Keskin_IndepMulti_R3": {
+        "got": 62,
+        "expected": 62,
+        "match": true
+      },
+      "CRAP_Subspace_TridiagUL": {
+        "got": 64,
+        "expected": 64,
+        "match": true
+      }
+    }
+  },
+  "mismatches": [],
+  "SMOKE_PASS": true,
+  "wall_sec": 172.58
+}

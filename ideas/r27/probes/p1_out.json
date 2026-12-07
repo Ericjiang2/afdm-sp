@@ -1,0 +1,298 @@
+{
+  "_argv": [
+    "/data/guoyikun/tmp/funnel_g_r27/p1_r27_sbfd_ue_cli.py",
+    "--n-eval",
+    "220",
+    "--n-tune",
+    "20",
+    "--workers",
+    "16",
+    "--run-afdm-scope",
+    "--out",
+    "/data/guoyikun/tmp/funnel_g_r27/p1_out.json"
+  ],
+  "_config": {
+    "probe_id": "P1_FR2_2_60GHz_SBFD_UE_CLI",
+    "fc_ghz": 60.0,
+    "scs_khz": 120.0,
+    "N_fft": 256,
+    "L_cp": 18,
+    "M_sym": 4,
+    "pad_samples": 274,
+    "Nr": 2,
+    "inr_db": 40.0,
+    "dn1_true": 34,
+    "dn2_true": 44,
+    "pn_ue_model": "3GPP_TR_38.803_Table_6.1.10.1-3_scaled_60GHz",
+    "pn_bs_model": "3GPP_TR_38.803_6.1.11.2_Model2_scaled_60GHz",
+    "snr_grid": [
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0
+    ],
+    "n_tune": 20,
+    "n_eval": 220,
+    "workers": 16,
+    "smoke": false,
+    "git_rev": "unknown",
+    "saved_at_epoch": 1796591527.023
+  },
+  "primary_ofdm": {
+    "waveform": "OFDM",
+    "elapsed_sec": 85.24,
+    "r1_selected_arm": "S3_Joint_WL_Wiener",
+    "r1_selected_hyper": {
+      "irc_load": 0.1,
+      "k_dct": 32,
+      "skirt_reg": 0.5
+    },
+    "r1_tune_scores": {
+      "0:S1_IRC:{'irc_load': 0.05}": 1.0247,
+      "1:S1_IRC:{'irc_load': 0.2}": 1.0248,
+      "2:S2_VdB_ShiftFFT:{'irc_load': 0.05}": 1.0245,
+      "3:S2_VdB_ShiftFFT:{'irc_load': 0.15}": 1.0245,
+      "4:S3_Joint_WL_Wiener:{'irc_load': 0.1, 'k_dct': 32, 'skirt_reg': 0.5}": 1.0245,
+      "5:S3_Joint_WL_Wiener:{'irc_load': 0.1, 'k_dct': 64, 'skirt_reg': 1.0}": 1.0247,
+      "6:S3_Joint_WL_Wiener:{'irc_load': 0.1, 'k_dct': 96, 'skirt_reg': 2.0}": 1.0246,
+      "7:S4_StrongFirst_SIC:{'irc_load': 0.1, 'k_dct_buf': 64}": 1.0247,
+      "8:S4_StrongFirst_SIC:{'irc_load': 0.1, 'k_dct_buf': 128}": 1.0246,
+      "9:S4_StrongFirst_SIC:{'irc_load': 0.1, 'k_dct_buf': 256}": 1.0247
+    },
+    "verdict": {
+      "readout_mode": "floor_ratio_top2",
+      "hit": true,
+      "death_category": "hit_floor",
+      "n_eval": 220,
+      "snr_grid": [
+        6.0,
+        8.0,
+        10.0,
+        12.0,
+        14.0,
+        16.0,
+        18.0,
+        20.0
+      ],
+      "fer_raw": {
+        "U_imp": [
+          0.8818181818181818,
+          0.6318181818181818,
+          0.37727272727272726,
+          0.15454545454545454,
+          0.1,
+          0.05,
+          0.06363636363636363,
+          0.07727272727272727
+        ],
+        "S_imp": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "C_clean_S": [
+          0.6727272727272727,
+          0.33181818181818185,
+          0.12272727272727273,
+          0.022727272727272728,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "U_clean": [
+          0.6727272727272727,
+          0.33181818181818185,
+          0.12272727272727273,
+          0.022727272727272728,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "D_true_data": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "cross_status": {
+        "U_imp": "crossed",
+        "S_imp": "all_above_target",
+        "C_clean_S": "crossed",
+        "U_clean": "crossed",
+        "D_true_data": "all_above_target"
+      },
+      "snr_at_0p1": {
+        "U_imp": 14.0,
+        "S_imp": null,
+        "C_clean_S": 10.242877774814136,
+        "U_clean": 10.242877774814136,
+        "D_true_data": null
+      },
+      "u_clean_diff_db": 0.0,
+      "u_clean_ok": true,
+      "u_clean_note": "ok",
+      "floor_thr_ratio": 5.0,
+      "top2_points": {
+        "18.0dB": {
+          "FER_U_raw": 0.06363636363636363,
+          "FER_S_raw": 1.0,
+          "FER_C_raw": 0.0,
+          "FER_D_raw": 1.0,
+          "u_le_0p1": true,
+          "ratio_S_over_U": 15.714285714285715,
+          "ratio_S_over_U_ci95": [
+            10.476190476190476,
+            31.42857142857143
+          ],
+          "ratio_S_over_C": 440.0,
+          "ratio_S_over_C_ci95": [
+            440.0,
+            440.0
+          ],
+          "point_pass": true
+        },
+        "20.0dB": {
+          "FER_U_raw": 0.07727272727272727,
+          "FER_S_raw": 1.0,
+          "FER_C_raw": 0.0,
+          "FER_D_raw": 1.0,
+          "u_le_0p1": true,
+          "ratio_S_over_U": 12.941176470588236,
+          "ratio_S_over_U_ci95": [
+            8.8,
+            22.0
+          ],
+          "ratio_S_over_C": 440.0,
+          "ratio_S_over_C_ci95": [
+            440.0,
+            440.0
+          ],
+          "point_pass": true
+        }
+      }
+    }
+  },
+  "scope_readouts": {
+    "AFDM": {
+      "waveform": "AFDM",
+      "elapsed_sec": 55.34,
+      "r1_selected_arm": "S2_VdB_ShiftFFT",
+      "r1_selected_hyper": {
+        "irc_load": 0.05
+      },
+      "r1_tune_scores": {
+        "0:S1_IRC:{'irc_load': 0.05}": 1.0249,
+        "1:S1_IRC:{'irc_load': 0.2}": 1.0249,
+        "2:S2_VdB_ShiftFFT:{'irc_load': 0.05}": 1.0247,
+        "3:S2_VdB_ShiftFFT:{'irc_load': 0.15}": 1.0247,
+        "4:S3_Joint_WL_Wiener:{'irc_load': 0.1, 'k_dct': 32, 'skirt_reg': 0.5}": 1.0248,
+        "5:S3_Joint_WL_Wiener:{'irc_load': 0.1, 'k_dct': 64, 'skirt_reg': 1.0}": 1.025,
+        "6:S3_Joint_WL_Wiener:{'irc_load': 0.1, 'k_dct': 96, 'skirt_reg': 2.0}": 1.0249,
+        "7:S4_StrongFirst_SIC:{'irc_load': 0.1, 'k_dct_buf': 64}": 1.0249,
+        "8:S4_StrongFirst_SIC:{'irc_load': 0.1, 'k_dct_buf': 128}": 1.0249,
+        "9:S4_StrongFirst_SIC:{'irc_load': 0.1, 'k_dct_buf': 256}": 1.0248
+      },
+      "verdict": {
+        "readout_mode": "upper_bound_collapsed",
+        "hit": false,
+        "death_category": "upper_bound_collapsed",
+        "n_eval": 120,
+        "snr_grid": [
+          6.0,
+          8.0,
+          10.0,
+          12.0,
+          14.0,
+          16.0,
+          18.0,
+          20.0
+        ],
+        "fer_raw": {
+          "U_imp": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.975,
+            0.9916666666666667
+          ],
+          "S_imp": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "C_clean_S": [
+            0.9916666666666667,
+            0.9833333333333333,
+            0.9916666666666667,
+            0.9666666666666667,
+            0.9416666666666667,
+            0.95,
+            0.9166666666666666,
+            0.9166666666666666
+          ],
+          "U_clean": [
+            0.9916666666666667,
+            0.9833333333333333,
+            0.9916666666666667,
+            0.9666666666666667,
+            0.9416666666666667,
+            0.95,
+            0.9166666666666666,
+            0.9166666666666666
+          ],
+          "D_true_data": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "cross_status": {
+          "U_imp": "all_above_target",
+          "S_imp": "all_above_target",
+          "C_clean_S": "all_above_target",
+          "U_clean": "all_above_target",
+          "D_true_data": "all_above_target"
+        },
+        "snr_at_0p1": {
+          "U_imp": null,
+          "S_imp": null,
+          "C_clean_S": null,
+          "U_clean": null,
+          "D_true_data": null
+        },
+        "u_clean_diff_db": NaN,
+        "u_clean_ok": true,
+        "u_clean_note": "no_crossing_max_fer_gap_0.0000"
+      }
+    }
+  }
+}

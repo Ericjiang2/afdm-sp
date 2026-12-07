@@ -4,7 +4,7 @@
 
 | 顺序 | 请求 | 状态 | 依赖 | 上限 |
 |---|---|---|---|---|
-| 1 | [p26a_k1_bspn](p26a_k1_bspn.md)（12-06 11:40） | **可发**：K1 的台换成 TR 38.803 基站相噪模型读一次，另读一次"有相噪、无杂波"（h05 机制的前提检查） | `runner-k` 提交 `9bb0e7dab` | ≤ 5.3 核时（`timeout 20m`、16 进程），无 GPU |
-| 2 | [p26b_k3_pngrade](p26b_k3_pngrade.md)（12-06 11:55） | **可发**：K3 的台把中继相噪换成 TR 38.803 的两档再读一次（K3 的命中是不是只出在相噪档次上） | `runner-k` 提交 `9bb0e7dab` | ≤ 4.8 核时（`timeout 18m`、16 进程），无 GPU |
+| 1 | [p26a_k1_bspn](p26a_k1_bspn.md)（12-06 11:40） | **已跑完**（DONE.md：BS 相噪档「其间」+0.74/+0.72 dB；关杂波 S 到不了 0.1） | `runner-k` 提交 `74fd2016e`（同 `9bb0e7dab`） | ≤ 5.3 核时（`timeout 20m`、16 进程），无 GPU |
+| 2 | [p26b_k3_pngrade](p26b_k3_pngrade.md)（12-06 11:55） | **已跑完**（DONE.md：「只在自由振荡档成立」，BS/UE 两档多抽头余量均 0.00 dB） | `runner-k` 提交 `74fd2016e`（同 `9bb0e7dab`） | ≤ 4.8 核时（`timeout 18m`、16 进程），无 GPU |
 
-另一个可发的请求是 r25 的 `p25q_pattern`（状态在 `ideas/r25/requests/README.md`，09:32 改为可发；到第 26 轮结束没有人跑）。
+另一个请求是 r25 的 `p25q_pattern`（状态在 `ideas/r25/requests/README.md`，现已跑完，见 `ideas/r25/probes/p25q_pattern/DONE.md`）。

@@ -1,0 +1,106 @@
+START p26b all 2026-12-06T09:05:26+00:00
+{
+  "smoke_ok": true,
+  "elapsed_sec": 221.85,
+  "got_err_counts": {
+    "4.0dB": {
+      "U_imp": 220,
+      "S_imp": 220,
+      "C_clean_S": 220,
+      "U_clean": 220,
+      "D_true_data": 220
+    },
+    "6.0dB": {
+      "U_imp": 219,
+      "S_imp": 220,
+      "C_clean_S": 219,
+      "U_clean": 219,
+      "D_true_data": 220
+    },
+    "8.0dB": {
+      "U_imp": 207,
+      "S_imp": 220,
+      "C_clean_S": 209,
+      "U_clean": 210,
+      "D_true_data": 217
+    }
+  },
+  "mismatches": []
+}
+TIME smoke wall=222.43 user=3339.27 sys=49.13
+EXIT smoke 0
+=== p26b_k3_pngrade READOUT ===
+runner-k base commit: 74fd2016ea8d9fbeae7ff36b23f9c3ff4a7e2763 | elapsed_sec: 966.22
+
+[bs_multitap] pn_mode=BS_TR38803_61112_28GHz d2_lags=[0, 3, 5, 8]
+  R1 selected steelman : S1_RxSide_DCTWiener | tune scores: {'S1_RxSide_DCTWiener': 0.15, 'S2_TxSide_DCTWiener': 0.15, 'S3_SampleTridiagMAP': 0.15}
+  readout_mode         : performance_snr_at_fer_0.1 | HIT=False | clean_control_ok=True
+  SNR@0.1              : {'U_imp': 16.87365841074735, 'S_imp': 16.87365841074735, 'C_clean_S': 16.87365841074735, 'U_clean': 16.87365841074735, 'D_true_data': 16.87365841074735}
+  headroom (S - U)     : +0.0000 dB  95% CI [0.0, 0.16395951271162815]
+  net headroom (S - C) : +0.0000 dB  95% CI [0.0, 0.16395951271162815]
+  diag (D - U)         : +0.0000 dB
+
+[bs_singletap] pn_mode=BS_TR38803_61112_28GHz d2_lags=[0]
+  R1 selected steelman : S1_RxSide_DCTWiener | tune scores: {'S1_RxSide_DCTWiener': 0.475, 'S2_TxSide_DCTWiener': 0.475, 'S3_SampleTridiagMAP': 0.475}
+  readout_mode         : performance_snr_at_fer_0.1 | HIT=False | clean_control_ok=True
+  SNR@0.1              : {'U_imp': 22.0, 'S_imp': 21.255856609534685, 'C_clean_S': 21.255856609534685, 'U_clean': 21.56858502398156, 'D_true_data': 21.255856609534685}
+  headroom (S - U)     : -0.7441 dB  95% CI [-1.4045870637261078, 0.0]
+  net headroom (S - C) : +0.0000 dB  95% CI [0.0, 0.0]
+  diag (D - U)         : -0.7441 dB
+
+[ue_multitap] pn_mode=UE_TR38803_6110_28GHz d2_lags=[0, 3, 5, 8]
+  R1 selected steelman : S1_RxSide_DCTWiener | tune scores: {'S1_RxSide_DCTWiener': 0.225, 'S2_TxSide_DCTWiener': 0.225, 'S3_SampleTridiagMAP': 0.225}
+  readout_mode         : performance_snr_at_fer_0.1 | HIT=False | clean_control_ok=True
+  SNR@0.1              : {'U_imp': 16.0, 'S_imp': 16.0, 'C_clean_S': 16.15661831752652, 'U_clean': 16.15661831752652, 'D_true_data': 16.0}
+  headroom (S - U)     : +0.0000 dB  95% CI [-0.5356756050655608, 0.5410685615971274]
+  net headroom (S - C) : -0.1566 dB  95% CI [-0.5694501403535008, 0.06970091770380542]
+  diag (D - U)         : +0.0000 dB
+
+[ue_singletap] pn_mode=UE_TR38803_6110_28GHz d2_lags=[0]
+  R1 selected steelman : S1_RxSide_DCTWiener | tune scores: {'S1_RxSide_DCTWiener': 0.3, 'S2_TxSide_DCTWiener': 0.3, 'S3_SampleTridiagMAP': 0.3}
+  readout_mode         : performance_snr_at_fer_0.1 | HIT=False | clean_control_ok=True
+  SNR@0.1              : {'U_imp': 19.050766937847097, 'S_imp': 19.050766937847097, 'C_clean_S': 19.050766937847097, 'U_clean': 19.050766937847097, 'D_true_data': 19.050766937847097}
+  headroom (S - U)     : +0.0000 dB  95% CI [-0.11288898915203499, 0.09538483414842247]
+  net headroom (S - C) : +0.0000 dB  95% CI [-0.11288898915203499, 0.09538483414842247]
+  diag (D - U)         : +0.0000 dB
+
+-> PRE-REGISTERED VERDICT: 只在自由振荡档成立
+TIME run wall=966.75 user=13243.95 sys=258.92
+EXIT run 0
+=== p26b_k3_pngrade READOUT ===
+runner-k base commit: 74fd2016ea8d9fbeae7ff36b23f9c3ff4a7e2763 | elapsed_sec: 966.22
+
+[bs_multitap] pn_mode=BS_TR38803_61112_28GHz d2_lags=[0, 3, 5, 8]
+  R1 selected steelman : S1_RxSide_DCTWiener | tune scores: {'S1_RxSide_DCTWiener': 0.15, 'S2_TxSide_DCTWiener': 0.15, 'S3_SampleTridiagMAP': 0.15}
+  readout_mode         : performance_snr_at_fer_0.1 | HIT=False | clean_control_ok=True
+  SNR@0.1              : {'U_imp': 16.87365841074735, 'S_imp': 16.87365841074735, 'C_clean_S': 16.87365841074735, 'U_clean': 16.87365841074735, 'D_true_data': 16.87365841074735}
+  headroom (S - U)     : +0.0000 dB  95% CI [0.0, 0.16395951271162815]
+  net headroom (S - C) : +0.0000 dB  95% CI [0.0, 0.16395951271162815]
+  diag (D - U)         : +0.0000 dB
+
+[bs_singletap] pn_mode=BS_TR38803_61112_28GHz d2_lags=[0]
+  R1 selected steelman : S1_RxSide_DCTWiener | tune scores: {'S1_RxSide_DCTWiener': 0.475, 'S2_TxSide_DCTWiener': 0.475, 'S3_SampleTridiagMAP': 0.475}
+  readout_mode         : performance_snr_at_fer_0.1 | HIT=False | clean_control_ok=True
+  SNR@0.1              : {'U_imp': 22.0, 'S_imp': 21.255856609534685, 'C_clean_S': 21.255856609534685, 'U_clean': 21.56858502398156, 'D_true_data': 21.255856609534685}
+  headroom (S - U)     : -0.7441 dB  95% CI [-1.4045870637261078, 0.0]
+  net headroom (S - C) : +0.0000 dB  95% CI [0.0, 0.0]
+  diag (D - U)         : -0.7441 dB
+
+[ue_multitap] pn_mode=UE_TR38803_6110_28GHz d2_lags=[0, 3, 5, 8]
+  R1 selected steelman : S1_RxSide_DCTWiener | tune scores: {'S1_RxSide_DCTWiener': 0.225, 'S2_TxSide_DCTWiener': 0.225, 'S3_SampleTridiagMAP': 0.225}
+  readout_mode         : performance_snr_at_fer_0.1 | HIT=False | clean_control_ok=True
+  SNR@0.1              : {'U_imp': 16.0, 'S_imp': 16.0, 'C_clean_S': 16.15661831752652, 'U_clean': 16.15661831752652, 'D_true_data': 16.0}
+  headroom (S - U)     : +0.0000 dB  95% CI [-0.5356756050655608, 0.5410685615971274]
+  net headroom (S - C) : -0.1566 dB  95% CI [-0.5694501403535008, 0.06970091770380542]
+  diag (D - U)         : +0.0000 dB
+
+[ue_singletap] pn_mode=UE_TR38803_6110_28GHz d2_lags=[0]
+  R1 selected steelman : S1_RxSide_DCTWiener | tune scores: {'S1_RxSide_DCTWiener': 0.3, 'S2_TxSide_DCTWiener': 0.3, 'S3_SampleTridiagMAP': 0.3}
+  readout_mode         : performance_snr_at_fer_0.1 | HIT=False | clean_control_ok=True
+  SNR@0.1              : {'U_imp': 19.050766937847097, 'S_imp': 19.050766937847097, 'C_clean_S': 19.050766937847097, 'U_clean': 19.050766937847097, 'D_true_data': 19.050766937847097}
+  headroom (S - U)     : +0.0000 dB  95% CI [-0.11288898915203499, 0.09538483414842247]
+  net headroom (S - C) : +0.0000 dB  95% CI [-0.11288898915203499, 0.09538483414842247]
+  diag (D - U)         : +0.0000 dB
+
+-> PRE-REGISTERED VERDICT: 只在自由振荡档成立
+END p26b rc=0 2026-12-06T09:25:15+00:00

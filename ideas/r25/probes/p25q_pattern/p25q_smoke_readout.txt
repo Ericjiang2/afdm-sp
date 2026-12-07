@@ -1,0 +1,19 @@
+pattern   d arm               rate window  alpha resid_rms  >1rad
+D0        0 GENIE           2.6606     40   0.03     0.000  0.000
+D0        0 SYNC_LOO        2.6052     40   0.03     0.476  0.039
+D0        0 LOO_TRUTHINIT   2.6770     40   0.03     0.133  0.000
+D0        0 SYNC_LOO_P25NGAUGE  1.9681     40   0.03     0.476  0.062
+D3        3 GENIE           2.9680     40   0.03     0.000  0.000
+D3        3 SYNC_LOO        2.3957     40   0.03     0.837  0.240
+D3        3 LOO_TRUTHINIT   2.9404     40   0.03     0.109  0.000
+C10s      1 GENIE           3.0997     40   0.03     0.000  0.000
+C10s      1 SYNC_LOO        2.9960     40   0.03     0.476  0.047
+LOSS(D0) = GENIE - SYNC_LOO = +0.199 [+0.199, +0.199] dB
+   readout: GENIE(D0) - LOO_TRUTHINIT = -0.059 [-0.059, -0.059] dB
+   readout: GENIE(D0) - SYNC_LOO_P25NGAUGE = +2.619 [+2.619, +2.619] dB
+LOSS(D3) = GENIE - SYNC_LOO = +2.044 [+2.044, +2.044] dB
+   readout: GENIE(D3) - LOO_TRUTHINIT = +0.095 [+0.095, +0.095] dB
+LOSS(C10s) = GENIE - SYNC_LOO = +0.355 [+0.355, +0.355] dB
+C10s at p25n's point (window 40, alpha 0.03): GENIE tuning rate 3.228193 (p25c 3.162735); held-out LOSS +0.355 dB (p25n +0.542)
+CHECKS {"genie_reproduces_p25c": false, "c10s_reproduces_p25n_loss": false}
+SMOKE RUN: no verdict

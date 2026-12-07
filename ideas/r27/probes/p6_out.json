@@ -1,0 +1,154 @@
+{
+  "_argv": [
+    "/data/guoyikun/tmp/funnel_g_r27/p6_r27_uav_fullrank_fdma_pn.py",
+    "--n-eval",
+    "200",
+    "--n-tune",
+    "20",
+    "--workers",
+    "16",
+    "--seed-base",
+    "20600000",
+    "--out",
+    "/data/guoyikun/tmp/funnel_g_r27/p6_out.json"
+  ],
+  "_config": {
+    "probe_id": "P6_FR2_29G55_UAV_FullRank_FDMA_PN",
+    "fc_ghz": 29.55,
+    "scs_khz": 60.0,
+    "N_fft": 256,
+    "L_cp": 18,
+    "M_sym": 4,
+    "Nr": 4,
+    "K_uav": 4,
+    "inr_db": 36.0,
+    "dn_uavs_true": [
+      22,
+      30,
+      38,
+      46
+    ],
+    "uav_pdp": [
+      0.75,
+      0.15,
+      0.1
+    ],
+    "pn_uav_model": "3GPP_TR_38.803_Table_6.1.10.1-1_29.55GHz",
+    "pn_bs_model": "3GPP_TR_38.803_6.1.11.2_Model2_29.55GHz",
+    "snr_grid": [
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0
+    ],
+    "n_tune": 20,
+    "n_eval": 200,
+    "workers": 16,
+    "seed_base": 20600000,
+    "smoke": false,
+    "git_rev": "unknown",
+    "saved_at_epoch": 1796603161.523
+  },
+  "elapsed_sec": 582.44,
+  "r1_selected_arm": "S2_VdB_ShiftFFT_IRC",
+  "r1_selected_hyper": {
+    "irc_load": 0.1
+  },
+  "r1_tune_scores": {
+    "0:S1_IRC:{'irc_load': 0.05}": 1.014995,
+    "1:S2_VdB_ShiftFFT_IRC:{'irc_load': 0.1}": 1.00924,
+    "2:S3_MIMO_WL_Wiener_Skirt:{'irc_load': 0.1, 'skirt_reg': 0.3}": 1.009435,
+    "3:S3_MIMO_WL_Wiener_Skirt:{'irc_load': 0.1, 'skirt_reg': 1.5}": 1.009305,
+    "4:S4_BlindSubbandSVD_SpatialDemix_PhasePeel:{'irc_load': 0.1, 'wiener_reg': 0.25}": 1.013239,
+    "5:S4_BlindSubbandSVD_SpatialDemix_PhasePeel:{'irc_load': 0.1, 'wiener_reg': 2.0}": 1.012995
+  },
+  "verdict": {
+    "readout_mode": "upper_bound_collapsed",
+    "hit": false,
+    "death_category": "upper_bound_collapsed",
+    "n_eval": 200,
+    "snr_grid": [
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0
+    ],
+    "fer_raw": {
+      "U_imp": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "S_imp": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "C_clean_S": [
+        0.995,
+        0.91,
+        0.74,
+        0.575,
+        0.42,
+        0.345,
+        0.225,
+        0.24
+      ],
+      "U_clean": [
+        0.995,
+        0.91,
+        0.74,
+        0.575,
+        0.42,
+        0.345,
+        0.225,
+        0.24
+      ],
+      "D_true_data": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "cross_status": {
+      "U_imp": "all_above_target",
+      "S_imp": "all_above_target",
+      "C_clean_S": "all_above_target",
+      "U_clean": "all_above_target",
+      "D_true_data": "all_above_target"
+    },
+    "snr_at_0p1": {
+      "U_imp": null,
+      "S_imp": null,
+      "C_clean_S": null,
+      "U_clean": null,
+      "D_true_data": null
+    },
+    "u_clean_diff_db": NaN,
+    "u_clean_ok": true,
+    "u_clean_note": "no_crossing_max_fer_gap_0.0000"
+  }
+}

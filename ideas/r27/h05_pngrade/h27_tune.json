@@ -1,0 +1,564 @@
+{
+  "_argv": [
+    "/data/guoyikun/tmp/funnel_h_r27/r27/h05_pngrade/h27_h05_pngrade.py",
+    "run-all",
+    "--workers",
+    "16",
+    "--n-tune",
+    "16",
+    "--n-eval",
+    "120",
+    "--n-boot",
+    "4000",
+    "--grades",
+    "UE,BS",
+    "--max-wall-sec",
+    "2700",
+    "--max-core-hours",
+    "10.0",
+    "--out-dir",
+    "/data/guoyikun/tmp/funnel_h_r27/out"
+  ],
+  "_config": {
+    "workers": 16,
+    "n_tune": 16,
+    "grades": [
+      "UE",
+      "BS"
+    ],
+    "out_json": "/data/guoyikun/tmp/funnel_h_r27/out/h27_tune.json"
+  },
+  "_python": "/home/guoyikun/.conda/envs/AFDM/bin/python",
+  "_frozen_l2_md5": "d9f238d3d80af0be825c9f81aa57ac5e",
+  "_runner_k_commit": "74fd2016ea8d9fbeae7ff36b23f9c3ff4a7e2763",
+  "tune_base_seed": 20311220,
+  "n_tune": 16,
+  "tune_snrs": [
+    7.0,
+    11.0,
+    15.0,
+    19.0,
+    23.0
+  ],
+  "grades": {
+    "UE": {
+      "grade": "UE",
+      "psd_prior_1x": {
+        "pn_mode": "UE",
+        "fc_ghz": 28.0,
+        "fs_1x_hz": 15360000.0,
+        "L_fft_1x": 16384,
+        "r0_rad2": 0.001577501575530718,
+        "r1_rad2": 0.0009778264664844023,
+        "sig2_step_1x": 0.0011993502180926308,
+        "rho_yw": 0.6198576797968856,
+        "sig2_ar1_innov": 0.0009713883307717093
+      },
+      "tune_base_seed": 20311220,
+      "tune_block_seeds": {
+        "7dB": 20311920,
+        "11dB": 20312320,
+        "15dB": 20312720,
+        "19dB": 20313120,
+        "23dB": 20313520
+      },
+      "n_tune": 16,
+      "tune_snrs": [
+        7.0,
+        11.0,
+        15.0,
+        19.0,
+        23.0
+      ],
+      "frozen_r1_cfg": {
+        "dpss_rank": 1,
+        "crap_rank": 48,
+        "shehata_transfer_ul": true,
+        "limasmoudi_transfer_ul": true,
+        "keskin_dom_damp": 0.55,
+        "keskin_ind_k": 16,
+        "keskin_ind_damp": 0.75,
+        "keskin_ind_transfer_ul": true
+      },
+      "boundary_meta": {
+        "crap_rank": {
+          "best_value": 48,
+          "min_tested": 4,
+          "max_tested": 64,
+          "is_interior": true,
+          "hit_declared_domain_boundary": false
+        },
+        "keskin_dom_damp": {
+          "best_value": 0.55,
+          "min_tested": 0.4,
+          "max_tested": 1.2,
+          "is_interior": true,
+          "hit_declared_domain_boundary": false
+        },
+        "keskin_ind_k": {
+          "best_value": 16,
+          "min_tested": 2,
+          "max_tested": 26,
+          "is_interior": true,
+          "hit_declared_domain_boundary": false
+        },
+        "keskin_ind_damp": {
+          "best_value": 0.75,
+          "min_tested": 0.55,
+          "max_tested": 1.15,
+          "is_interior": true,
+          "hit_declared_domain_boundary": false
+        }
+      },
+      "steelman_best_scores": {
+        "LinSIC_DPSS_TridiagUL": {
+          "mean_fer": 0.35,
+          "mean_ber": 0.09484665852914251
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "mean_fer": 0.325,
+          "mean_ber": 0.08868057674702472
+        },
+        "Shehata17_TDWiener_R3": {
+          "mean_fer": 0.3,
+          "mean_ber": 0.0683513884650595
+        },
+        "LiMasmoudi18_JointBEM": {
+          "mean_fer": 0.3375,
+          "mean_ber": 0.09115616417454989
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "mean_fer": 0.225,
+          "mean_ber": 0.031011595971925543
+        },
+        "Keskin_IndepMulti_R3": {
+          "mean_fer": 0.25,
+          "mean_ber": 0.04609398840402808
+        }
+      },
+      "ranked_steelmen": [
+        "Keskin_DomTap_TridiagUL",
+        "Keskin_IndepMulti_R3",
+        "Shehata17_TDWiener_R3",
+        "CRAP_Subspace_TridiagUL",
+        "LiMasmoudi18_JointBEM",
+        "LinSIC_DPSS_TridiagUL"
+      ],
+      "top2_steelmen": [
+        "Keskin_DomTap_TridiagUL",
+        "Keskin_IndepMulti_R3"
+      ],
+      "sweep_log": {
+        "LinSIC_DPSS_TridiagUL": {
+          "default": {
+            "mean_fer": 0.35,
+            "mean_ber": 0.09484665852914251
+          }
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "4": {
+            "mean_fer": 0.3375,
+            "mean_ber": 0.0899164632285627
+          },
+          "8": {
+            "mean_fer": 0.3375,
+            "mean_ber": 0.08924702471772963
+          },
+          "16": {
+            "mean_fer": 0.3375,
+            "mean_ber": 0.08884459871833995
+          },
+          "32": {
+            "mean_fer": 0.3375,
+            "mean_ber": 0.08903150747635032
+          },
+          "48": {
+            "mean_fer": 0.325,
+            "mean_ber": 0.08868057674702472
+          },
+          "64": {
+            "mean_fer": 0.3375,
+            "mean_ber": 0.08944156240463838
+          }
+        },
+        "Shehata17_TDWiener_R3": {
+          "False": {
+            "mean_fer": 0.3,
+            "mean_ber": 0.06892927982911198
+          },
+          "True": {
+            "mean_fer": 0.3,
+            "mean_ber": 0.0683513884650595
+          }
+        },
+        "LiMasmoudi18_JointBEM": {
+          "False": {
+            "mean_fer": 0.3375,
+            "mean_ber": 0.0913335367714373
+          },
+          "True": {
+            "mean_fer": 0.3375,
+            "mean_ber": 0.09115616417454989
+          }
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "0.55": {
+            "mean_fer": 0.225,
+            "mean_ber": 0.031011595971925543
+          },
+          "0.75": {
+            "mean_fer": 0.2375,
+            "mean_ber": 0.02981576136710406
+          },
+          "0.9": {
+            "mean_fer": 0.2375,
+            "mean_ber": 0.02969179127250534
+          },
+          "1.0": {
+            "mean_fer": 0.2375,
+            "mean_ber": 0.029722306988098867
+          },
+          "1.1": {
+            "mean_fer": 0.2375,
+            "mean_ber": 0.029802410741531893
+          },
+          "1.2": {
+            "mean_fer": 0.2375,
+            "mean_ber": 0.029815761367104055
+          },
+          "0.4": {
+            "mean_fer": 0.225,
+            "mean_ber": 0.03229325602685383
+          }
+        },
+        "Keskin_IndepMulti_R3": {
+          "transfer_ul": {
+            "False": {
+              "mean_fer": 0.275,
+              "mean_ber": 0.046944613976197744
+            },
+            "True": {
+              "mean_fer": 0.2625,
+              "mean_ber": 0.04697131522734208
+            }
+          },
+          "k": {
+            "2": {
+              "mean_fer": 0.3125,
+              "mean_ber": 0.07189693317058285
+            },
+            "3": {
+              "mean_fer": 0.3,
+              "mean_ber": 0.06323046994202014
+            },
+            "5": {
+              "mean_fer": 0.2875,
+              "mean_ber": 0.05549092157461093
+            },
+            "8": {
+              "mean_fer": 0.2625,
+              "mean_ber": 0.04697131522734208
+            },
+            "12": {
+              "mean_fer": 0.25,
+              "mean_ber": 0.04776853829722307
+            },
+            "16": {
+              "mean_fer": 0.25,
+              "mean_ber": 0.04726693622215441
+            },
+            "20": {
+              "mean_fer": 0.275,
+              "mean_ber": 0.04808513884650595
+            },
+            "26": {
+              "mean_fer": 0.275,
+              "mean_ber": 0.048333079035703386
+            }
+          },
+          "damp": {
+            "0.55": {
+              "mean_fer": 0.25,
+              "mean_ber": 0.04727647238327738
+            },
+            "0.75": {
+              "mean_fer": 0.25,
+              "mean_ber": 0.04609398840402808
+            },
+            "0.85": {
+              "mean_fer": 0.25,
+              "mean_ber": 0.04726693622215441
+            },
+            "1.0": {
+              "mean_fer": 0.25,
+              "mean_ber": 0.0505683552029295
+            },
+            "1.15": {
+              "mean_fer": 0.275,
+              "mean_ber": 0.05125877326823314
+            }
+          }
+        }
+      },
+      "wall_sec": 400.95
+    },
+    "BS": {
+      "grade": "BS",
+      "psd_prior_1x": {
+        "pn_mode": "BS",
+        "fc_ghz": 28.0,
+        "fs_1x_hz": 15360000.0,
+        "L_fft_1x": 16384,
+        "r0_rad2": 0.0005903836757215659,
+        "r1_rad2": 0.0005854534031086508,
+        "sig2_step_1x": 9.860545225830019e-06,
+        "rho_yw": 0.9916490363543854,
+        "sig2_ar1_innov": 9.819372698476783e-06
+      },
+      "tune_base_seed": 20311220,
+      "tune_block_seeds": {
+        "7dB": 20361920,
+        "11dB": 20362320,
+        "15dB": 20362720,
+        "19dB": 20363120,
+        "23dB": 20363520
+      },
+      "n_tune": 16,
+      "tune_snrs": [
+        7.0,
+        11.0,
+        15.0,
+        19.0,
+        23.0
+      ],
+      "frozen_r1_cfg": {
+        "dpss_rank": 1,
+        "crap_rank": 64,
+        "shehata_transfer_ul": true,
+        "limasmoudi_transfer_ul": false,
+        "keskin_dom_damp": 0.75,
+        "keskin_ind_k": 20,
+        "keskin_ind_damp": 0.85,
+        "keskin_ind_transfer_ul": true
+      },
+      "boundary_meta": {
+        "crap_rank": {
+          "best_value": 64,
+          "min_tested": 4,
+          "max_tested": 64,
+          "is_interior": false,
+          "hit_declared_domain_boundary": true
+        },
+        "keskin_dom_damp": {
+          "best_value": 0.75,
+          "min_tested": 0.55,
+          "max_tested": 1.2,
+          "is_interior": true,
+          "hit_declared_domain_boundary": false
+        },
+        "keskin_ind_k": {
+          "best_value": 20,
+          "min_tested": 2,
+          "max_tested": 26,
+          "is_interior": true,
+          "hit_declared_domain_boundary": false
+        },
+        "keskin_ind_damp": {
+          "best_value": 0.85,
+          "min_tested": 0.55,
+          "max_tested": 1.15,
+          "is_interior": true,
+          "hit_declared_domain_boundary": false
+        }
+      },
+      "steelman_best_scores": {
+        "LinSIC_DPSS_TridiagUL": {
+          "mean_fer": 0.15,
+          "mean_ber": 0.03075602685382972
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "mean_fer": 0.1125,
+          "mean_ber": 0.015542035398230089
+        },
+        "Shehata17_TDWiener_R3": {
+          "mean_fer": 0.125,
+          "mean_ber": 0.015505797985962771
+        },
+        "LiMasmoudi18_JointBEM": {
+          "mean_fer": 0.125,
+          "mean_ber": 0.01943660360085444
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "mean_fer": 0.125,
+          "mean_ber": 0.017189884040280747
+        },
+        "Keskin_IndepMulti_R3": {
+          "mean_fer": 0.1375,
+          "mean_ber": 0.013814083002746414
+        }
+      },
+      "ranked_steelmen": [
+        "CRAP_Subspace_TridiagUL",
+        "Shehata17_TDWiener_R3",
+        "Keskin_DomTap_TridiagUL",
+        "LiMasmoudi18_JointBEM",
+        "Keskin_IndepMulti_R3",
+        "LinSIC_DPSS_TridiagUL"
+      ],
+      "top2_steelmen": [
+        "CRAP_Subspace_TridiagUL",
+        "Shehata17_TDWiener_R3"
+      ],
+      "sweep_log": {
+        "LinSIC_DPSS_TridiagUL": {
+          "default": {
+            "mean_fer": 0.15,
+            "mean_ber": 0.03075602685382972
+          }
+        },
+        "CRAP_Subspace_TridiagUL": {
+          "4": {
+            "mean_fer": 0.125,
+            "mean_ber": 0.017840250228867864
+          },
+          "8": {
+            "mean_fer": 0.1125,
+            "mean_ber": 0.017512206286237415
+          },
+          "16": {
+            "mean_fer": 0.1125,
+            "mean_ber": 0.01702014037229173
+          },
+          "32": {
+            "mean_fer": 0.125,
+            "mean_ber": 0.01629729935916997
+          },
+          "48": {
+            "mean_fer": 0.1125,
+            "mean_ber": 0.01579188281965212
+          },
+          "64": {
+            "mean_fer": 0.1125,
+            "mean_ber": 0.015542035398230089
+          }
+        },
+        "Shehata17_TDWiener_R3": {
+          "False": {
+            "mean_fer": 0.125,
+            "mean_ber": 0.015593530668294173
+          },
+          "True": {
+            "mean_fer": 0.125,
+            "mean_ber": 0.015505797985962771
+          }
+        },
+        "LiMasmoudi18_JointBEM": {
+          "False": {
+            "mean_fer": 0.125,
+            "mean_ber": 0.01943660360085444
+          },
+          "True": {
+            "mean_fer": 0.125,
+            "mean_ber": 0.01946330485199878
+          }
+        },
+        "Keskin_DomTap_TridiagUL": {
+          "0.55": {
+            "mean_fer": 0.125,
+            "mean_ber": 0.01742065913945682
+          },
+          "0.75": {
+            "mean_fer": 0.125,
+            "mean_ber": 0.017189884040280747
+          },
+          "0.9": {
+            "mean_fer": 0.125,
+            "mean_ber": 0.017277616722612146
+          },
+          "1.0": {
+            "mean_fer": 0.125,
+            "mean_ber": 0.017233750381446446
+          },
+          "1.1": {
+            "mean_fer": 0.125,
+            "mean_ber": 0.017277616722612146
+          },
+          "1.2": {
+            "mean_fer": 0.125,
+            "mean_ber": 0.017199420201403727
+          }
+        },
+        "Keskin_IndepMulti_R3": {
+          "transfer_ul": {
+            "False": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.014636100091547147
+            },
+            "True": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.014382438205675923
+            }
+          },
+          "k": {
+            "2": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.02294972535855966
+            },
+            "3": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.018627937137625877
+            },
+            "5": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.017428288068355204
+            },
+            "8": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.014382438205675923
+            },
+            "12": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.014283262129996949
+            },
+            "16": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.01389990845285322
+            },
+            "20": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.013814083002746414
+            },
+            "26": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.013953310955141898
+            }
+          },
+          "damp": {
+            "0.55": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.01560306682941715
+            },
+            "0.75": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.014180271589868782
+            },
+            "0.85": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.013814083002746414
+            },
+            "1.0": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.014121147390906317
+            },
+            "1.15": {
+              "mean_fer": 0.1375,
+              "mean_ber": 0.013951403722917302
+            }
+          }
+        }
+      },
+      "wall_sec": 409.32
+    }
+  },
+  "total_wall_sec": 810.92
+}

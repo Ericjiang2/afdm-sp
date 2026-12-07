@@ -1,0 +1,36 @@
+START smoke 2026-12-06T09:26:05+00:00
+C10s  positions (2, 5, 22, 39) d = 1 (request: 1); slots distinct: True; gaps [3, 17]
+D0    positions (2, 12, 22, 27) d = 0 (request: 0); slots distinct: True; gaps [5, 10, 15]
+D3    positions (2, 15, 37, 38) d = 3 (request: 3); slots distinct: True; gaps [1, 4, 13, 22]
+equispaced (0, 10, 20, 30): d = 0
+DATA D0 tune tracks=1 obs=(1, 8, 246, 64, 32) wall=4s
+DATA D0 learn tracks=1 obs=(1, 8, 246, 64, 32) wall=4s
+DATA D3 tune tracks=1 obs=(1, 8, 246, 64, 32) wall=4s
+DATA D3 learn tracks=1 obs=(1, 8, 246, 64, 32) wall=4s
+TIME data wall=16.38 user=15.57 sys=1.12
+EXIT data 0
+RUN D0 {'GENIE': 2.6606, 'SYNC_LOO': 2.6052, 'LOO_TRUTHINIT': 2.677, 'SYNC_LOO_P25NGAUGE': 1.9681} 151s
+RUN D3 {'GENIE': 2.968, 'SYNC_LOO': 2.3957, 'LOO_TRUTHINIT': 2.9404} 118s
+RUN C10s {'GENIE': 3.0997, 'SYNC_LOO': 2.996} 52s
+TIME run wall=321.92 user=491.85 sys=0.73
+EXIT run 0
+pattern   d arm               rate window  alpha resid_rms  >1rad
+D0        0 GENIE           2.6606     40   0.03     0.000  0.000
+D0        0 SYNC_LOO        2.6052     40   0.03     0.476  0.039
+D0        0 LOO_TRUTHINIT   2.6770     40   0.03     0.133  0.000
+D0        0 SYNC_LOO_P25NGAUGE  1.9681     40   0.03     0.476  0.062
+D3        3 GENIE           2.9680     40   0.03     0.000  0.000
+D3        3 SYNC_LOO        2.3957     40   0.03     0.837  0.240
+D3        3 LOO_TRUTHINIT   2.9404     40   0.03     0.109  0.000
+C10s      1 GENIE           3.0997     40   0.03     0.000  0.000
+C10s      1 SYNC_LOO        2.9960     40   0.03     0.476  0.047
+LOSS(D0) = GENIE - SYNC_LOO = +0.199 [+0.199, +0.199] dB
+   readout: GENIE(D0) - LOO_TRUTHINIT = -0.059 [-0.059, -0.059] dB
+   readout: GENIE(D0) - SYNC_LOO_P25NGAUGE = +2.619 [+2.619, +2.619] dB
+LOSS(D3) = GENIE - SYNC_LOO = +2.044 [+2.044, +2.044] dB
+   readout: GENIE(D3) - LOO_TRUTHINIT = +0.095 [+0.095, +0.095] dB
+LOSS(C10s) = GENIE - SYNC_LOO = +0.355 [+0.355, +0.355] dB
+C10s at p25n's point (window 40, alpha 0.03): GENIE tuning rate 3.228193 (p25c 3.162735); held-out LOSS +0.355 dB (p25n +0.542)
+CHECKS {"genie_reproduces_p25c": false, "c10s_reproduces_p25n_loss": false}
+SMOKE RUN: no verdict
+END rc=0 2026-12-06T09:31:44+00:00

@@ -1,0 +1,145 @@
+{
+  "_argv": [
+    "p5_r27_fr22_pa_regrowth_cli.py",
+    "--n-eval",
+    "200",
+    "--n-tune",
+    "20",
+    "--workers",
+    "16",
+    "--seed-base",
+    "20500000",
+    "--out",
+    "/data/guoyikun/tmp/funnel_g_r27/p5_out.json"
+  ],
+  "_config": {
+    "probe_id": "P5_FR2_2_n263_NRACLR15_2x2MIMO_PA_CLI",
+    "fc_ghz": 60.0,
+    "scs_khz": 120.0,
+    "N_fft": 256,
+    "L_cp": 18,
+    "M_sym": 4,
+    "Nr": 2,
+    "Nt_agg": 2,
+    "inr_db": 36.0,
+    "dn_agg_true": 32,
+    "a_sat": 1.23027,
+    "ibo_db": 1.8,
+    "measured_nraclr_db": 22.651,
+    "normative_nraclr_limit_db": 15.0,
+    "snr_grid": [
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0
+    ],
+    "n_tune": 20,
+    "n_eval": 200,
+    "workers": 16,
+    "seed_base": 20500000,
+    "smoke": false,
+    "git_rev": "unknown",
+    "saved_at_epoch": 1796602161.528
+  },
+  "elapsed_sec": 56.82,
+  "r1_selected_arm": "S2_VdB_ShiftFFT",
+  "r1_selected_hyper": {
+    "irc_load": 0.1
+  },
+  "r1_tune_scores": {
+    "0:S1_IRC:{'irc_load': 0.05}": 1.016968,
+    "1:S2_VdB_ShiftFFT:{'irc_load': 0.1}": 1.016305,
+    "2:S3_GrimmValkama_PolyBasis:{'irc_load': 0.1, 'poly_reg': 0.05}": 1.01727,
+    "3:S3_GrimmValkama_PolyBasis:{'irc_load': 0.1, 'poly_reg': 0.5}": 1.017579,
+    "4:S4_BlindPoly7_MIMO_TelladoSIC:{'irc_load': 0.1, 'n_sic': 5}": 1.018106
+  },
+  "verdict": {
+    "readout_mode": "upper_bound_collapsed",
+    "hit": false,
+    "death_category": "upper_bound_collapsed",
+    "n_eval": 200,
+    "snr_grid": [
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0
+    ],
+    "fer_raw": {
+      "U_imp": [
+        0.99,
+        0.975,
+        0.975,
+        0.96,
+        0.925,
+        0.955,
+        0.945,
+        0.96
+      ],
+      "S_imp": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "C_clean_S": [
+        0.795,
+        0.435,
+        0.21,
+        0.025,
+        0.01,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "U_clean": [
+        0.795,
+        0.435,
+        0.21,
+        0.025,
+        0.01,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "D_true_data": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "cross_status": {
+      "U_imp": "all_above_target",
+      "S_imp": "all_above_target",
+      "C_clean_S": "crossed",
+      "U_clean": "crossed",
+      "D_true_data": "all_above_target"
+    },
+    "snr_at_0p1": {
+      "U_imp": null,
+      "S_imp": null,
+      "C_clean_S": 8.697233616706512,
+      "U_clean": 8.697233616706512,
+      "D_true_data": null
+    },
+    "u_clean_diff_db": 0.0,
+    "u_clean_ok": true,
+    "u_clean_note": "ok"
+  }
+}

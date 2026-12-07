@@ -1,0 +1,192 @@
+{
+  "_argv": [
+    "/data/guoyikun/tmp/funnel_g_r27/p3_r27_ka_ntn_fdma_nearfar.py",
+    "--n-eval",
+    "220",
+    "--n-tune",
+    "20",
+    "--workers",
+    "16",
+    "--out",
+    "/data/guoyikun/tmp/funnel_g_r27/p3_out.json"
+  ],
+  "_config": {
+    "probe_id": "P3_Ka_29p55GHz_NTN_SinglePol_FDMA_ZeroGuard_NearFar",
+    "fc_ghz": 29.55,
+    "scs_khz": 60.0,
+    "N_fft": 256,
+    "L_cp": 18,
+    "M_sym": 4,
+    "Nr": 1,
+    "near_far_db": 36.0,
+    "pn_ue_model": "3GPP_TR_38.803_Table_6.1.10.1-1_scaled_29.55GHz",
+    "pn_sat_model": "3GPP_TR_38.803_6.1.11.2_Model2_scaled_29.55GHz",
+    "snr_grid": [
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      22.0
+    ],
+    "n_tune": 20,
+    "n_eval": 220,
+    "workers": 16,
+    "smoke": false,
+    "git_rev": "unknown",
+    "saved_at_epoch": 1796595632.671
+  },
+  "primary": {
+    "elapsed_sec": 41.58,
+    "r1_selected_arm": "S2_SamaraValkama_InBandWiener",
+    "r1_selected_hyper": {
+      "k_sv": 192,
+      "sv_reg": 0.3
+    },
+    "r1_tune_scores": {
+      "0:S1_LinearDecodeCancel:{}": 1.019,
+      "1:S2_SamaraValkama_InBandWiener:{'k_sv': 96, 'sv_reg': 0.1}": 1.019,
+      "2:S2_SamaraValkama_InBandWiener:{'k_sv': 192, 'sv_reg': 0.3}": 1.0186,
+      "3:S3_LeakageOrdered_DirectWeakWiener:{'m_modes': 64, 's3_reg': 0.05}": 1.0199,
+      "4:S3_LeakageOrdered_DirectWeakWiener:{'m_modes': 128, 's3_reg': 0.15}": 1.0195,
+      "5:S3_LeakageOrdered_DirectWeakWiener:{'m_modes': 256, 's3_reg': 0.3}": 1.0191,
+      "6:S3_LeakageOrdered_DirectWeakWiener:{'m_modes': 384, 's3_reg': 0.6}": 1.0189
+    },
+    "verdict": {
+      "readout_mode": "floor_ratio_top2",
+      "hit": true,
+      "death_category": "hit_floor",
+      "n_eval": 220,
+      "snr_grid": [
+        8.0,
+        10.0,
+        12.0,
+        14.0,
+        16.0,
+        18.0,
+        20.0,
+        22.0
+      ],
+      "fer_raw": {
+        "U_imp": [
+          0.6681818181818182,
+          0.4909090909090909,
+          0.2681818181818182,
+          0.14545454545454545,
+          0.09090909090909091,
+          0.03636363636363636,
+          0.01818181818181818,
+          0.00909090909090909
+        ],
+        "S_imp": [
+          1.0,
+          1.0,
+          0.9954545454545455,
+          1.0,
+          0.9954545454545455,
+          1.0,
+          0.990909090909091,
+          1.0
+        ],
+        "C_clean_S": [
+          0.6454545454545455,
+          0.4909090909090909,
+          0.25,
+          0.1318181818181818,
+          0.07272727272727272,
+          0.031818181818181815,
+          0.01818181818181818,
+          0.004545454545454545
+        ],
+        "U_clean": [
+          0.6454545454545455,
+          0.4909090909090909,
+          0.25,
+          0.1318181818181818,
+          0.07272727272727272,
+          0.031818181818181815,
+          0.01818181818181818,
+          0.004545454545454545
+        ],
+        "D_true_data": [
+          1.0,
+          1.0,
+          0.9954545454545455,
+          1.0,
+          0.990909090909091,
+          1.0,
+          0.990909090909091,
+          1.0
+        ]
+      },
+      "cross_status": {
+        "U_imp": "crossed",
+        "S_imp": "all_above_target",
+        "C_clean_S": "crossed",
+        "U_clean": "crossed",
+        "D_true_data": "all_above_target"
+      },
+      "snr_at_0p1": {
+        "U_imp": 15.594427898536534,
+        "S_imp": null,
+        "C_clean_S": 14.929040104043365,
+        "U_clean": 14.929040104043365,
+        "D_true_data": null
+      },
+      "u_clean_diff_db": 0.0,
+      "u_clean_ok": true,
+      "u_clean_note": "ok",
+      "floor_thr_ratio": 5.0,
+      "top2_points": {
+        "20.0dB": {
+          "FER_U_raw": 0.01818181818181818,
+          "FER_S_raw": 0.990909090909091,
+          "FER_C_raw": 0.01818181818181818,
+          "FER_D_raw": 0.990909090909091,
+          "u_le_0p1": true,
+          "ratio_S_over_U": 54.50000000000001,
+          "ratio_S_over_U_ci95": [
+            24.444444444444443,
+            220.0
+          ],
+          "ratio_S_over_C": 54.50000000000001,
+          "ratio_S_over_C_ci95": [
+            27.0,
+            220.0
+          ],
+          "point_pass": true
+        },
+        "22.0dB": {
+          "FER_U_raw": 0.00909090909090909,
+          "FER_S_raw": 1.0,
+          "FER_C_raw": 0.004545454545454545,
+          "FER_D_raw": 1.0,
+          "u_le_0p1": true,
+          "ratio_S_over_U": 110.0,
+          "ratio_S_over_U_ci95": [
+            44.0,
+            440.0
+          ],
+          "ratio_S_over_C": 220.0,
+          "ratio_S_over_C_ci95": [
+            73.33333333333334,
+            440.0
+          ],
+          "point_pass": true
+        }
+      },
+      "strong_user_fer_r0_by_snr": [
+        0.0,
+        0.0,
+        0.0,
+        0.0011363636363636363,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

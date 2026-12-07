@@ -11,7 +11,7 @@
 | 5 | [p25f_afortiori](p25f_afortiori.md) | **发送条件不满足，未运行**（DONE.md；条件 (2) 的两支都没过） | — | — |
 | 6 | [p25h_weakread](p25h_weakread.md)（12-06 00:35 新增） | 已完成（01:04，DONE.md）：`WOULD_KILL_BELOW_A`，+0.283 dB [0.203, 0.365]，只作建议 | p25d；p25b/p25g/p25d 留下的单频点检查点 | ≤ 0.2 GPU 小时、≤ 2.2 核时 |
 | 7 | [p25n_phase](p25n_phase.md)（12-06 00:50 新增，**另一张卡** `I-20261206-f01`） | 已完成（01:40，DONE.md）：`NO_MARGIN`，+0.542 dB [0.479, 0.605]，卡 `I-20261206-f01` 已按规则结案 | 缓存 `cache_v90small` 的 `tune_00`、`learn_00` | ≤ 5.4 核时，无 GPU |
-| 8 | [p25q_pattern](p25q_pattern.md)（12-06 01:48 写，还没有卡） | **可发**（Eric 12-06 已批，第 26 轮中段跑；runner f 09:32 改状态；10:53 脚本和 `run.sh` 已由 Fable 写好放在 `probes/p25q_pattern/`，没在真实轨迹上跑过，先冒烟）：图样多余相位自由度的第一个探针 | 缓存 `cache_v90small`；r19 / r24 / p25n 的代码要重新上传 | ≤ 6 核时，无 GPU |
+| 8 | [p25q_pattern](p25q_pattern.md)（12-06 01:48 写，还没有卡） | **已跑完**（DONE.md：`TEETH` 判据有牙齿，`LOSS(D3)-LOSS(D0) = +2.592 dB [+2.417, +2.786]`，只写建卡建议、未建卡） | 缓存 `cache_v90small`（跑完后 `funnel_f_r25/` 已删） | ≤ 6 核时，无 GPU |
 | — | [p25r_repro](p25r_repro.md) | **不批**（Eric 12-06 08:54"按建议收账"，f01 已结案） | 无 | 评估 ≤ 0.33 GPU 小时；下载体积未知 |
 | — | [p25e_equip](p25e_equip.md) | **不批**（Eric 12-06 08:54"按建议收账"，f01 已结案；定稿理由见该文件末尾） | p25b/c/d/g/h | A 档约 2 GPU 小时；B 档 8 GPU 小时以上 |
 | — | [p25z_final](p25z_final.md) | **不发**（草稿；配满和开发闸门都过、冻结附录提交后才发） | p25e | ≤ 0.35 GPU 小时、≤ 4.5 核时 |

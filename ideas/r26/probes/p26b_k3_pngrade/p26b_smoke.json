@@ -1,0 +1,152 @@
+{
+  "mode": "smoke_repro_k3",
+  "runner_k_commit": "74fd2016ea8d9fbeae7ff36b23f9c3ff4a7e2763",
+  "elapsed_sec": 221.85,
+  "smoke_ok": true,
+  "r1_tuning": {
+    "tune_snrs": [
+      16.0,
+      20.0
+    ],
+    "dct_order_s1": {
+      "best_param": 192,
+      "best_score": 0.8125,
+      "tested": {
+        "32": 1.0,
+        "64": 0.9375,
+        "128": 0.84375,
+        "192": 0.8125,
+        "256": 0.8125
+      },
+      "expansions": [
+        192,
+        256
+      ],
+      "on_unexpanded_boundary": false
+    },
+    "prior_scale_s1": {
+      "best_param": 1.0,
+      "best_score": 0.8125,
+      "tested": {
+        "0.5": 0.8125,
+        "1.0": 0.8125,
+        "2.0": 0.8125
+      },
+      "expansions": [],
+      "on_unexpanded_boundary": false
+    },
+    "dct_order_s2": {
+      "best_param": 192,
+      "best_score": 0.8125,
+      "tested": {
+        "32": 1.0,
+        "64": 0.9375,
+        "128": 0.84375,
+        "192": 0.8125,
+        "256": 0.8125
+      },
+      "expansions": [
+        192,
+        256
+      ],
+      "on_unexpanded_boundary": false
+    },
+    "prior_scale_s2": {
+      "best_param": 1.0,
+      "best_score": 0.8125,
+      "tested": {
+        "0.5": 0.84375,
+        "1.0": 0.8125,
+        "2.0": 0.8125
+      },
+      "expansions": [],
+      "on_unexpanded_boundary": false
+    },
+    "prior_scale_s3": {
+      "best_param": 1.0,
+      "best_score": 0.8125,
+      "tested": {
+        "0.5": 0.8125,
+        "1.0": 0.8125,
+        "2.0": 0.84375
+      },
+      "expansions": [],
+      "on_unexpanded_boundary": false
+    },
+    "sm_tune_scores": {
+      "S1_RxSide_DCTWiener": 0.8125,
+      "S2_TxSide_DCTWiener": 0.8125,
+      "S3_SampleTridiagMAP": 0.8125
+    },
+    "frozen_r1_cfg": {
+      "dct_order": 192,
+      "dct_order_s2": 192,
+      "prior_scale": 1.0,
+      "prior_scale_s1": 1.0,
+      "prior_scale_s2": 1.0,
+      "best_sm": "S1_RxSide_DCTWiener"
+    }
+  },
+  "got_err_counts": {
+    "4.0dB": {
+      "U_imp": 220,
+      "S_imp": 220,
+      "C_clean_S": 220,
+      "U_clean": 220,
+      "D_true_data": 220
+    },
+    "6.0dB": {
+      "U_imp": 219,
+      "S_imp": 220,
+      "C_clean_S": 219,
+      "U_clean": 219,
+      "D_true_data": 220
+    },
+    "8.0dB": {
+      "U_imp": 207,
+      "S_imp": 220,
+      "C_clean_S": 209,
+      "U_clean": 210,
+      "D_true_data": 217
+    }
+  },
+  "expected_err_counts": {
+    "4.0dB": {
+      "U_imp": 220,
+      "S_imp": 220,
+      "C_clean_S": 220,
+      "U_clean": 220,
+      "D_true_data": 220
+    },
+    "6.0dB": {
+      "U_imp": 219,
+      "S_imp": 220,
+      "C_clean_S": 219,
+      "U_clean": 219,
+      "D_true_data": 220
+    },
+    "8.0dB": {
+      "U_imp": 207,
+      "S_imp": 220,
+      "C_clean_S": 209,
+      "U_clean": 210,
+      "D_true_data": 217
+    }
+  },
+  "mismatches": [],
+  "_argv": [
+    "/data/guoyikun/tmp/funnel_f_r26/p26b/p26b_k3_pngrade.py",
+    "smoke",
+    "--k3-json",
+    "/data/guoyikun/tmp/funnel_f_r26/k3_summary.json",
+    "--workers",
+    "16",
+    "--out",
+    "/data/guoyikun/tmp/funnel_f_r26/p26b/out/p26b_smoke.json"
+  ],
+  "_config": {
+    "mode": "smoke_repro_k3",
+    "workers": 16,
+    "runner_k_commit": "74fd2016ea8d9fbeae7ff36b23f9c3ff4a7e2763"
+  }
+}

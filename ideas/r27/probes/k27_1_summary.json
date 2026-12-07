@@ -1,0 +1,786 @@
+{
+  "_argv": [
+    "k27_1_csirs_tdocc.py",
+    "--mode",
+    "full",
+    "--procs",
+    "16",
+    "--out",
+    "k27_1_summary.json"
+  ],
+  "_config": {
+    "probe_id": "K27-1",
+    "mode": "full",
+    "procs": 16,
+    "N_FFT": 256,
+    "N_RB": 16,
+    "N_PORTS": 8,
+    "N_RX": 2,
+    "N_LAYERS": 2,
+    "L_PATHS": 6,
+    "snr_csi_db": 15.0,
+    "tune_seeds": [
+      20271000,
+      20271023,
+      24
+    ],
+    "eval_seeds": [
+      20272000,
+      20272199,
+      200
+    ],
+    "zero_fit_invariants": {
+      "Row8_CDM8_TD4": {
+        "r_t": 0,
+        "eta_mix": 0.4744
+      },
+      "Row7_CDM4_TD2": {
+        "r_t": 0,
+        "eta_mix": 0.1147
+      },
+      "NonStd_FD8_2sym": {
+        "r_t": 1,
+        "eta_mix": 0.0
+      }
+    },
+    "r1_tuned_steelman": {
+      "NonStd_FD8_2sym": {
+        "kind": "3dnomp",
+        "n_paths_max": 3,
+        "ridge_gain": 0.5,
+        "tune_rate_bps_hz": 7.0814,
+        "nomp_best_cfg": {
+          "kind": "3dnomp",
+          "n_paths_max": 3,
+          "ridge_gain": 0.5
+        },
+        "nomp_tune_rate_bps_hz": 7.0814
+      },
+      "Row7_CDM4_TD2": {
+        "kind": "lmmse",
+        "fd_hyp": 0.04,
+        "tau_max_hyp": 0.016,
+        "ridge_mul": 0.25,
+        "tune_rate_bps_hz": 6.9667,
+        "nomp_best_cfg": {
+          "kind": "3dnomp",
+          "n_paths_max": 5,
+          "ridge_gain": 8.0
+        },
+        "nomp_tune_rate_bps_hz": 6.6923
+      },
+      "Row8_CDM8_TD4": {
+        "kind": "lmmse",
+        "fd_hyp": 0.0,
+        "tau_max_hyp": 0.016,
+        "ridge_mul": 0.0625,
+        "tune_rate_bps_hz": 6.9572,
+        "nomp_best_cfg": {
+          "kind": "3dnomp",
+          "n_paths_max": 3,
+          "ridge_gain": 2.0
+        },
+        "nomp_tune_rate_bps_hz": 6.5032
+      }
+    },
+    "elapsed_sec": 1466.43
+  },
+  "readout_mode": "upper_bound_collapsed",
+  "n_frames": 200,
+  "n_frames_ok": true,
+  "patterns_ordered": [
+    "NonStd_FD8_2sym",
+    "Row7_CDM4_TD2",
+    "Row8_CDM8_TD4"
+  ],
+  "per_pattern": {
+    "NonStd_FD8_2sym": {
+      "curves": {
+        "0.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 1.0,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 1.0
+          },
+          "err_counts": {
+            "U": 200,
+            "S": 200,
+            "C": 200,
+            "D": 200,
+            "D_probe": 200,
+            "U_clean": 200
+          }
+        },
+        "2.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 1.0,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 1.0
+          },
+          "err_counts": {
+            "U": 200,
+            "S": 200,
+            "C": 200,
+            "D": 200,
+            "D_probe": 200,
+            "U_clean": 200
+          }
+        },
+        "4.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 0.575,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 0.495
+          },
+          "err_counts": {
+            "U": 200,
+            "S": 200,
+            "C": 115,
+            "D": 200,
+            "D_probe": 200,
+            "U_clean": 99
+          }
+        },
+        "6.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.995,
+            "S": 1.0,
+            "C": 0.02,
+            "D": 0.99,
+            "D_probe": 1.0,
+            "U_clean": 0.025
+          },
+          "err_counts": {
+            "U": 199,
+            "S": 200,
+            "C": 4,
+            "D": 198,
+            "D_probe": 200,
+            "U_clean": 5
+          }
+        },
+        "8.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.98,
+            "S": 1.0,
+            "C": 0.0,
+            "D": 0.775,
+            "D_probe": 0.995,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 196,
+            "S": 200,
+            "C": 0,
+            "D": 155,
+            "D_probe": 199,
+            "U_clean": 0
+          }
+        },
+        "10.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.96,
+            "S": 0.985,
+            "C": 0.0,
+            "D": 0.245,
+            "D_probe": 0.975,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 192,
+            "S": 197,
+            "C": 0,
+            "D": 49,
+            "D_probe": 195,
+            "U_clean": 0
+          }
+        },
+        "12.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.955,
+            "S": 0.965,
+            "C": 0.0,
+            "D": 0.035,
+            "D_probe": 0.97,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 191,
+            "S": 193,
+            "C": 0,
+            "D": 7,
+            "D_probe": 194,
+            "U_clean": 0
+          }
+        },
+        "14.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.95,
+            "S": 0.955,
+            "C": 0.0,
+            "D": 0.01,
+            "D_probe": 0.935,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 190,
+            "S": 191,
+            "C": 0,
+            "D": 2,
+            "D_probe": 187,
+            "U_clean": 0
+          }
+        },
+        "16.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.95,
+            "S": 0.92,
+            "C": 0.0,
+            "D": 0.0,
+            "D_probe": 0.92,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 190,
+            "S": 184,
+            "C": 0,
+            "D": 0,
+            "D_probe": 184,
+            "U_clean": 0
+          }
+        },
+        "18.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.945,
+            "S": 0.905,
+            "C": 0.0,
+            "D": 0.0,
+            "D_probe": 0.91,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 189,
+            "S": 181,
+            "C": 0,
+            "D": 0,
+            "D_probe": 182,
+            "U_clean": 0
+          }
+        },
+        "20.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.945,
+            "S": 0.905,
+            "C": 0.0,
+            "D": 0.0,
+            "D_probe": 0.905,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 189,
+            "S": 181,
+            "C": 0,
+            "D": 0,
+            "D_probe": 181,
+            "U_clean": 0
+          }
+        }
+      },
+      "snr_at_0.1": {
+        "U": null,
+        "S": null,
+        "C": 5.0416,
+        "D": 10.921,
+        "D_probe": null,
+        "U_clean": 5.0714
+      },
+      "crossing_status": {
+        "U": "above_0.1",
+        "S": "above_0.1",
+        "C": "ok",
+        "D": "ok",
+        "D_probe": "above_0.1",
+        "U_clean": "ok"
+      }
+    },
+    "Row7_CDM4_TD2": {
+      "curves": {
+        "0.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 1.0,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 1.0
+          },
+          "err_counts": {
+            "U": 200,
+            "S": 200,
+            "C": 200,
+            "D": 200,
+            "D_probe": 200,
+            "U_clean": 200
+          }
+        },
+        "2.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 1.0,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 1.0
+          },
+          "err_counts": {
+            "U": 200,
+            "S": 200,
+            "C": 200,
+            "D": 200,
+            "D_probe": 200,
+            "U_clean": 200
+          }
+        },
+        "4.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 0.55,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 0.52
+          },
+          "err_counts": {
+            "U": 200,
+            "S": 200,
+            "C": 110,
+            "D": 200,
+            "D_probe": 200,
+            "U_clean": 104
+          }
+        },
+        "6.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 0.03,
+            "D": 0.995,
+            "D_probe": 1.0,
+            "U_clean": 0.015
+          },
+          "err_counts": {
+            "U": 200,
+            "S": 200,
+            "C": 6,
+            "D": 199,
+            "D_probe": 200,
+            "U_clean": 3
+          }
+        },
+        "8.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.98,
+            "S": 1.0,
+            "C": 0.0,
+            "D": 0.82,
+            "D_probe": 1.0,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 196,
+            "S": 200,
+            "C": 0,
+            "D": 164,
+            "D_probe": 200,
+            "U_clean": 0
+          }
+        },
+        "10.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.975,
+            "S": 0.99,
+            "C": 0.0,
+            "D": 0.315,
+            "D_probe": 0.985,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 195,
+            "S": 198,
+            "C": 0,
+            "D": 63,
+            "D_probe": 197,
+            "U_clean": 0
+          }
+        },
+        "12.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.965,
+            "S": 0.985,
+            "C": 0.0,
+            "D": 0.05,
+            "D_probe": 0.96,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 193,
+            "S": 197,
+            "C": 0,
+            "D": 10,
+            "D_probe": 192,
+            "U_clean": 0
+          }
+        },
+        "14.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.95,
+            "S": 0.965,
+            "C": 0.0,
+            "D": 0.02,
+            "D_probe": 0.95,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 190,
+            "S": 193,
+            "C": 0,
+            "D": 4,
+            "D_probe": 190,
+            "U_clean": 0
+          }
+        },
+        "16.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.94,
+            "S": 0.955,
+            "C": 0.0,
+            "D": 0.01,
+            "D_probe": 0.94,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 188,
+            "S": 191,
+            "C": 0,
+            "D": 2,
+            "D_probe": 188,
+            "U_clean": 0
+          }
+        },
+        "18.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.93,
+            "S": 0.945,
+            "C": 0.0,
+            "D": 0.01,
+            "D_probe": 0.92,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 186,
+            "S": 189,
+            "C": 0,
+            "D": 2,
+            "D_probe": 184,
+            "U_clean": 0
+          }
+        },
+        "20.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.92,
+            "S": 0.93,
+            "C": 0.0,
+            "D": 0.01,
+            "D_probe": 0.91,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 184,
+            "S": 186,
+            "C": 0,
+            "D": 2,
+            "D_probe": 182,
+            "U_clean": 0
+          }
+        }
+      },
+      "snr_at_0.1": {
+        "U": null,
+        "S": null,
+        "C": 5.1722,
+        "D": 11.2468,
+        "D_probe": null,
+        "U_clean": 4.9299
+      },
+      "crossing_status": {
+        "U": "above_0.1",
+        "S": "above_0.1",
+        "C": "ok",
+        "D": "ok",
+        "D_probe": "above_0.1",
+        "U_clean": "ok"
+      }
+    },
+    "Row8_CDM8_TD4": {
+      "curves": {
+        "0.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 1.0,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 1.0
+          },
+          "err_counts": {
+            "U": 200,
+            "S": 200,
+            "C": 200,
+            "D": 200,
+            "D_probe": 200,
+            "U_clean": 200
+          }
+        },
+        "2.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 1.0,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 1.0
+          },
+          "err_counts": {
+            "U": 200,
+            "S": 200,
+            "C": 200,
+            "D": 200,
+            "D_probe": 200,
+            "U_clean": 200
+          }
+        },
+        "4.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 0.555,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 0.545
+          },
+          "err_counts": {
+            "U": 200,
+            "S": 200,
+            "C": 111,
+            "D": 200,
+            "D_probe": 200,
+            "U_clean": 109
+          }
+        },
+        "6.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.995,
+            "S": 1.0,
+            "C": 0.02,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 0.01
+          },
+          "err_counts": {
+            "U": 199,
+            "S": 200,
+            "C": 4,
+            "D": 200,
+            "D_probe": 200,
+            "U_clean": 2
+          }
+        },
+        "8.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.98,
+            "S": 1.0,
+            "C": 0.0,
+            "D": 0.905,
+            "D_probe": 1.0,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 196,
+            "S": 200,
+            "C": 0,
+            "D": 181,
+            "D_probe": 200,
+            "U_clean": 0
+          }
+        },
+        "10.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.97,
+            "S": 0.995,
+            "C": 0.0,
+            "D": 0.38,
+            "D_probe": 0.975,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 194,
+            "S": 199,
+            "C": 0,
+            "D": 76,
+            "D_probe": 195,
+            "U_clean": 0
+          }
+        },
+        "12.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.965,
+            "S": 0.985,
+            "C": 0.0,
+            "D": 0.05,
+            "D_probe": 0.97,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 193,
+            "S": 197,
+            "C": 0,
+            "D": 10,
+            "D_probe": 194,
+            "U_clean": 0
+          }
+        },
+        "14.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.935,
+            "S": 0.965,
+            "C": 0.0,
+            "D": 0.01,
+            "D_probe": 0.945,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 187,
+            "S": 193,
+            "C": 0,
+            "D": 2,
+            "D_probe": 189,
+            "U_clean": 0
+          }
+        },
+        "16.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.925,
+            "S": 0.95,
+            "C": 0.0,
+            "D": 0.0,
+            "D_probe": 0.925,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 185,
+            "S": 190,
+            "C": 0,
+            "D": 0,
+            "D_probe": 185,
+            "U_clean": 0
+          }
+        },
+        "18.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.92,
+            "S": 0.925,
+            "C": 0.0,
+            "D": 0.0,
+            "D_probe": 0.925,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 184,
+            "S": 185,
+            "C": 0,
+            "D": 0,
+            "D_probe": 185,
+            "U_clean": 0
+          }
+        },
+        "20.0dB": {
+          "N": 200,
+          "fer": {
+            "U": 0.92,
+            "S": 0.915,
+            "C": 0.0,
+            "D": 0.0,
+            "D_probe": 0.905,
+            "U_clean": 0.0
+          },
+          "err_counts": {
+            "U": 184,
+            "S": 183,
+            "C": 0,
+            "D": 0,
+            "D_probe": 181,
+            "U_clean": 0
+          }
+        }
+      },
+      "snr_at_0.1": {
+        "U": null,
+        "S": null,
+        "C": 5.0314,
+        "D": 11.3165,
+        "D_probe": null,
+        "U_clean": 4.8482
+      },
+      "crossing_status": {
+        "U": "above_0.1",
+        "S": "above_0.1",
+        "C": "ok",
+        "D": "ok",
+        "D_probe": "above_0.1",
+        "U_clean": "ok"
+      }
+    }
+  },
+  "HIT": false
+}

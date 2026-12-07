@@ -1,0 +1,45 @@
+START full 2026-12-06T09:32:17+00:00
+C10s  positions (2, 5, 22, 39) d = 1 (request: 1); slots distinct: True; gaps [3, 17]
+D0    positions (2, 12, 22, 27) d = 0 (request: 0); slots distinct: True; gaps [5, 10, 15]
+D3    positions (2, 15, 37, 38) d = 3 (request: 3); slots distinct: True; gaps [1, 4, 13, 22]
+equispaced (0, 10, 20, 30): d = 0
+DATA D0 tune tracks=24 obs=(24, 8, 246, 64, 32) wall=16s
+DATA D0 learn tracks=24 obs=(24, 8, 246, 64, 32) wall=15s
+DATA D3 tune tracks=24 obs=(24, 8, 246, 64, 32) wall=15s
+DATA D3 learn tracks=24 obs=(24, 8, 246, 64, 32) wall=16s
+TIME data wall=62.99 user=413.29 sys=20.57
+EXIT data 0
+RUN D0 {'GENIE': 2.9208, 'SYNC_LOO': 2.8439, 'LOO_TRUTHINIT': 2.8965, 'SYNC_LOO_P25NGAUGE': 2.33} 656s
+RUN D3 {'GENIE': 3.0943, 'SYNC_LOO': 2.2961, 'LOO_TRUTHINIT': 3.0309} 577s
+RUN C10s {'GENIE': 3.2844, 'SYNC_LOO': 3.1243} 332s
+TIME run wall=1565.43 user=12245.25 sys=7.99
+EXIT run 0
+pattern   d arm               rate window  alpha resid_rms  >1rad
+D0        0 GENIE           2.9208     40   0.03     0.000  0.000
+D0        0 SYNC_LOO        2.8439     32   0.03     0.542  0.095
+D0        0 LOO_TRUTHINIT   2.8965     32   0.03     0.143  0.001
+D0        0 SYNC_LOO_P25NGAUGE  2.3300     32   0.03     0.551  0.097
+D3        3 GENIE           3.0943     40   0.03     0.000  0.000
+D3        3 SYNC_LOO        2.2961     40   0.03     0.808  0.212
+D3        3 LOO_TRUTHINIT   3.0309     40   0.03     0.135  0.003
+C10s      1 GENIE           3.2844     40   0.03     0.000  0.000
+C10s      1 SYNC_LOO        3.1243     40   0.03     0.591  0.123
+LOSS(D0) = GENIE - SYNC_LOO = +0.265 [+0.160, +0.370] dB
+   readout: GENIE(D0) - LOO_TRUTHINIT = +0.083 [+0.014, +0.159] dB
+   readout: GENIE(D0) - SYNC_LOO_P25NGAUGE = +2.129 [+1.895, +2.367] dB
+LOSS(D3) = GENIE - SYNC_LOO = +2.858 [+2.671, +3.056] dB
+   readout: GENIE(D3) - LOO_TRUTHINIT = +0.217 [+0.165, +0.274] dB
+LOSS(C10s) = GENIE - SYNC_LOO = +0.542 [+0.479, +0.605] dB
+C10s at p25n's point (window 40, alpha 0.03): GENIE tuning rate 3.162735 (p25c 3.162735); held-out LOSS +0.542 dB (p25n +0.542)
+CHECKS {"genie_reproduces_p25c": true, "c10s_reproduces_p25n_loss": true}
+LOSS(D3) - LOSS(D0) = +2.592 [+2.417, +2.786] dB; LOSS(D0) <= LOSS(C10s) <= LOSS(D3): True  -> TEETH
+readout (not the verdict): with p25n's range centring, LOSS(D0) = +2.129 [+1.895, +2.367] dB and LOSS(D3) - LOSS(D0) = +0.728 [+0.426, +1.037] dB
+readout: GENIE(C10s) - GENIE(D0) = +1.243 [+1.081, +1.392] dB
+readout: GENIE(D3) - GENIE(D0) = +0.600 [+0.443, +0.755] dB
+readout: GENIE(D3) - GENIE(C10s) = -0.643 [-0.775, -0.515] dB
+readout: SYNC_LOO(C10s) - SYNC_LOO(D0) = +0.967 [+0.824, +1.112] dB
+readout: SYNC_LOO(D3) - SYNC_LOO(D0) = -1.992 [-2.232, -1.729] dB
+readout: SYNC_LOO(D3) - SYNC_LOO(C10s) = -2.959 [-3.179, -2.738] dB
+ranking flip C10s vs D0 (coherent +1.243 dB, incoherent +0.967 dB): False
+core seconds per track {'D0': 107.0, 'D3': 94.1, 'C10s': 54.2}
+END rc=0 2026-12-06T09:59:26+00:00

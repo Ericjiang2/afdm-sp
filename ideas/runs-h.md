@@ -583,3 +583,23 @@
 
 
 
+
+
+# 第 27 轮（runner h · 支线：`I-20261205-h05` 在 3GPP TR 38.803 标准相噪下的通信侧余量，2026-12-07 03:33 起，09:00 硬停）
+
+- **2026-12-07 03:33 开轮同步**：从 `main` 同步 `GATES.md`、`FUNNEL.md`、`LESSONS.md`、`prompts/round-27.md`、`r27/dispatch.md` 并显式路径提交 `bd2df91a`。本轮为支线任务（只做 `h05` 在 TR 38.803 §6.1.10 终端与 §6.1.11.2 基站 Model 2 两档 28 GHz 相噪下的通信侧编码 FER 余量，不找新题，不改 `I-20261205-h05.md`、`l2/*`、`r24/PREDICTIONS_h05.md`、`r25/*`）。
+- **2026-12-07 03:41 物理先验与冻结台核验**：核对 `l2/l2_h05_fd_isac_common_lo.py`（MD5 `d9f238d3d80af0be825c9f81aa57ac5e`）、`l2/r1_h05_frozen_config.json`（MD5 `584a733d72919bddf66b8ada54effd25`）、`r25/ptrs_check_h05.py` 及 `runner-k` 提交 `74fd2016e` 的 `k2_sbfd_pll_skirt.py`。在 `h05` 1x 采样网格（`fs_1x = 15.36 MHz`, `L_fft = 16384`）精确离散积分 PSD 得共享先验（UE：`sig2_step_1x = 1.1994e-3, rho_yw = 0.6199, sig2_ar1_innov = 9.7139e-4`，9 径杂波未补偿 `INR ≈ +13.46 dB`；BS：`sig2_step_1x = 9.8605e-6, rho_yw = 0.9916, sig2_ar1_innov = 9.8194e-6`，未补偿 `INR ≈ +2.57 dB`），实测与 4x 合成后经 RX RRC 滤波抽取的等效 1x 相位步进方差误差 `< 5%`。
+- **2026-12-07 03:47–03:57 静态审查与跑前预注册提交**：编写 `ideas/r27/h05_pngrade/h27_h05_pngrade.py` 与跑前预测 `ideas/r27/h05_pngrade/h27_predictions.md`（原样抄录 Claude 2026-12-07 判读表；预测 UE `0.65 / 0.25 / 0.10`，BS `0.30 / 0.40 / 0.30`），调 `gpt-6.2-sol` 只读静态审查 1 次（`ideas/r27/h05_pngrade/h27_sol_audit.md`，判 `FIX-FIRST`，6 项），逐条修订并过本地 9 项单元自检后显式提交 `85d9a5669`（跑前冻结）。
+- **2026-12-07 03:57–04:35 `deinlab` 门控评测链（`g_funnel_h_r27_main`, 16 进程, 无 GPU, `timeout 45m` + `BudgetGuard 10.0 core-h`）**：
+  - **FREE 冒烟门（`dev = 20261220`, `n = 64`, `172.58 s` / `0.767` 核时）**：`SMOKE_PASS = true`，32/32 错帧数逐位复现 `r25/ptrs_check_h05_summary.json`（17 & 19 dB）与 `l2/l2_h05_dev_summary.json`（16 & 19 dB），`mismatches = []`（`h27_smoke.json` MD5 `79f6d1ebd122a285da72212939cee451`）。
+  - **R1 双档调参（`tune = 20311220`, `n = 16`, 5 点 `[7,11,15,19,23] dB`, `810.92 s` / `3.60` 核时）**：全部数值旋钮经外扩核验（UE 4/4 严格内部，BS 3/4 严格内部、`CRAP r=64` 达结构上限 `K_acq=64`）；UE 前二 `Keskin_DomTap_TridiagUL` (`0.2250`)、`Keskin_IndepMulti_R3` (`0.2500`, `k=16, damp=0.75`)；BS 前二 `CRAP_Subspace_TridiagUL` (`0.1125`, `r=64`)、`Shehata17_TDWiener_R3` (`0.1250`, `ul_tr=True`)（`h27_tune.json` MD5 `6470ce48bbd64338079330ba91e1fa2f`）。
+  - **预算硬停（`04:35:08`）**：在 `eval-UE` 推进至 `375/384` 分片（97.7%）时触发 `10.0` 核时硬停退出（`/usr/bin/time -p`：`real = 2252.13 s`, `user = 33260.41 s`, `sys = 1698.37 s` → 实际 CPU `9.711` 核时，分配 `10.007` 核时）。严格执行「超时即停、不重跑」，评估种子 `20319901` 未读出任何结果，`UE`/`BS` 暂不下判决。
+- **2026-12-07 04:37 收尾清场**：4 份小文件回传并核对远端=本地 MD5 一致，清空 `/data/guoyikun/tmp/funnel_h_r27/` 并复核 `CLEANED_FUNNEL_H_R27` / `NO_H_R27_TMUX` / `NO_H_R27_PROC`；完整三层读法与待定项见 [`r27/h_summary.md`](r27/h_summary.md)。
+
+### GATES §6 第 27 轮健康读数（runner `h` · 支线）
+
+- **候选数 / 进卡数**：`0 / 0`（支线不找新题、不建卡，只对 `I-20261205-h05` 做标准相噪前提核验）。
+- **前提验证项**：`1` 项（2 档：`UE` + `BS`），状态：`冒烟通过 + 双档 R1 调参冻结，评估因 10 核时硬停未完成（STOPPED_BUDGET）`。
+- **命中数对预测**：`待核分（0/2 档完成评估）`（跑前预测 UE `0.65 / 0.25 / 0.10`、BS `0.30 / 0.40 / 0.30`）。
+- **死因 / 停机原因**：算力预算触顶停机（全链需约 `13.2` 核时 > `10.0` 核时上限，其中 `smoke 0.77` + `tune 3.60` + `eval-UE ~5.77` + `eval-BS ~3.0`）；无代码失败、无冒烟失败、无红线违规。
+- **算力与模型调用**：`deinlab` 16 进程无 GPU，墙钟 `2252.13 s`（实际 CPU `9.71` 核时 / 分配 `10.01` 核时）；`gpt-6.2-sol` 只读静态审查 `1` 次。

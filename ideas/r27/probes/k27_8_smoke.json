@@ -1,0 +1,454 @@
+{
+  "_argv": [
+    "k27_8_srs_mumimo.py",
+    "--mode",
+    "smoke",
+    "--procs",
+    "16",
+    "--out",
+    "k27_8_smoke.json"
+  ],
+  "_config": {
+    "probe_id": "K27-8",
+    "batch": 2,
+    "mode": "smoke",
+    "procs": 16,
+    "N_RB": 16,
+    "K_UE": 4,
+    "M_BS": 8,
+    "L_PATHS": 5,
+    "snr_srs_db": 10.0,
+    "fmax_sym": 0.014,
+    "zero_fit_invariants": {
+      "SRS_2Comb4_MaxCS2": {
+        "mu_srs": 0.0285,
+        "ports": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      },
+      "SRS_Comb4_MaxCS4": {
+        "mu_srs": 0.6619,
+        "ports": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            9
+          ]
+        ]
+      },
+      "SRS_Comb4_AdjCS2": {
+        "mu_srs": 0.9996,
+        "ports": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      }
+    },
+    "r1_tuned_steelman": {
+      "SRS_2Comb4_MaxCS2": {
+        "kind": "joint_3dnomp",
+        "n_paths_total": 20,
+        "ridge_gain": 2.0,
+        "alpha_rzf": 0.12,
+        "tune_rate_per_ue": 4.1522,
+        "nomp_best": {
+          "kind": "joint_3dnomp",
+          "n_paths_total": 20,
+          "ridge_gain": 2.0,
+          "alpha_rzf": 0.12,
+          "tune_rate_per_ue": 4.1522
+        }
+      },
+      "SRS_Comb4_MaxCS4": {
+        "kind": "joint_3dnomp",
+        "n_paths_total": 20,
+        "ridge_gain": 2.0,
+        "alpha_rzf": 0.3,
+        "tune_rate_per_ue": 4.034,
+        "nomp_best": {
+          "kind": "joint_3dnomp",
+          "n_paths_total": 20,
+          "ridge_gain": 2.0,
+          "alpha_rzf": 0.3,
+          "tune_rate_per_ue": 4.034
+        }
+      },
+      "SRS_Comb4_AdjCS2": {
+        "kind": "joint_lmmse",
+        "tau_max_hyp": 0.062,
+        "ridge_mul": 4.0,
+        "alpha_rzf": 0.3,
+        "tune_rate_per_ue": 1.8956,
+        "nomp_best": {
+          "kind": "joint_3dnomp",
+          "n_paths_total": 20,
+          "ridge_gain": 2.0,
+          "alpha_rzf": 0.3,
+          "tune_rate_per_ue": 1.6008
+        }
+      }
+    },
+    "tune_seeds": [
+      20285000,
+      20285004,
+      5
+    ],
+    "eval_seeds": [
+      20286000,
+      20286005,
+      6
+    ],
+    "elapsed_sec": 55.62
+  },
+  "readout_mode": "unbracketed_performance_inconclusive",
+  "n_frames": 6,
+  "n_frames_ok": true,
+  "patterns_ordered": [
+    "SRS_2Comb4_MaxCS2",
+    "SRS_Comb4_MaxCS4",
+    "SRS_Comb4_AdjCS2"
+  ],
+  "per_pattern": {
+    "SRS_2Comb4_MaxCS2": {
+      "curves": {
+        "2.0dB": {
+          "N": 6,
+          "N_blocks": 24,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 1.0,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 1.0
+          },
+          "err_counts": {
+            "U": 24,
+            "S": 24,
+            "C": 24,
+            "D": 24,
+            "D_probe": 24,
+            "U_clean": 24
+          }
+        },
+        "8.0dB": {
+          "N": 6,
+          "N_blocks": 24,
+          "fer": {
+            "U": 0.83333,
+            "S": 0.75,
+            "C": 0.83333,
+            "D": 0.75,
+            "D_probe": 0.79167,
+            "U_clean": 0.83333
+          },
+          "err_counts": {
+            "U": 20,
+            "S": 18,
+            "C": 20,
+            "D": 18,
+            "D_probe": 19,
+            "U_clean": 20
+          }
+        },
+        "14.0dB": {
+          "N": 6,
+          "N_blocks": 24,
+          "fer": {
+            "U": 0.33333,
+            "S": 0.33333,
+            "C": 0.54167,
+            "D": 0.33333,
+            "D_probe": 0.29167,
+            "U_clean": 0.54167
+          },
+          "err_counts": {
+            "U": 8,
+            "S": 8,
+            "C": 13,
+            "D": 8,
+            "D_probe": 7,
+            "U_clean": 13
+          }
+        },
+        "20.0dB": {
+          "N": 6,
+          "N_blocks": 24,
+          "fer": {
+            "U": 0.08333,
+            "S": 0.08333,
+            "C": 0.375,
+            "D": 0.08333,
+            "D_probe": 0.04167,
+            "U_clean": 0.375
+          },
+          "err_counts": {
+            "U": 2,
+            "S": 2,
+            "C": 9,
+            "D": 2,
+            "D_probe": 1,
+            "U_clean": 9
+          }
+        }
+      },
+      "snr_at_0.1": {
+        "U": 19.2109,
+        "S": 19.2109,
+        "C": null,
+        "D": 19.2109,
+        "D_probe": 17.3006,
+        "U_clean": null
+      },
+      "crossing_status": {
+        "U": "ok",
+        "S": "ok",
+        "C": "above_0.1",
+        "D": "ok",
+        "D_probe": "ok",
+        "U_clean": "above_0.1"
+      }
+    },
+    "SRS_Comb4_MaxCS4": {
+      "curves": {
+        "2.0dB": {
+          "N": 6,
+          "N_blocks": 24,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 1.0,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 1.0
+          },
+          "err_counts": {
+            "U": 24,
+            "S": 24,
+            "C": 24,
+            "D": 24,
+            "D_probe": 24,
+            "U_clean": 24
+          }
+        },
+        "8.0dB": {
+          "N": 6,
+          "N_blocks": 24,
+          "fer": {
+            "U": 0.79167,
+            "S": 0.75,
+            "C": 0.79167,
+            "D": 0.75,
+            "D_probe": 0.79167,
+            "U_clean": 0.79167
+          },
+          "err_counts": {
+            "U": 19,
+            "S": 18,
+            "C": 19,
+            "D": 18,
+            "D_probe": 19,
+            "U_clean": 19
+          }
+        },
+        "14.0dB": {
+          "N": 6,
+          "N_blocks": 24,
+          "fer": {
+            "U": 0.29167,
+            "S": 0.25,
+            "C": 0.5,
+            "D": 0.25,
+            "D_probe": 0.25,
+            "U_clean": 0.5
+          },
+          "err_counts": {
+            "U": 7,
+            "S": 6,
+            "C": 12,
+            "D": 6,
+            "D_probe": 6,
+            "U_clean": 12
+          }
+        },
+        "20.0dB": {
+          "N": 6,
+          "N_blocks": 24,
+          "fer": {
+            "U": 0.125,
+            "S": 0.125,
+            "C": 0.33333,
+            "D": 0.125,
+            "D_probe": 0.16667,
+            "U_clean": 0.29167
+          },
+          "err_counts": {
+            "U": 3,
+            "S": 3,
+            "C": 8,
+            "D": 3,
+            "D_probe": 4,
+            "U_clean": 7
+          }
+        }
+      },
+      "snr_at_0.1": {
+        "U": null,
+        "S": null,
+        "C": null,
+        "D": null,
+        "D_probe": null,
+        "U_clean": null
+      },
+      "crossing_status": {
+        "U": "above_0.1",
+        "S": "above_0.1",
+        "C": "above_0.1",
+        "D": "above_0.1",
+        "D_probe": "above_0.1",
+        "U_clean": "above_0.1"
+      }
+    },
+    "SRS_Comb4_AdjCS2": {
+      "curves": {
+        "2.0dB": {
+          "N": 6,
+          "N_blocks": 24,
+          "fer": {
+            "U": 1.0,
+            "S": 1.0,
+            "C": 1.0,
+            "D": 1.0,
+            "D_probe": 1.0,
+            "U_clean": 1.0
+          },
+          "err_counts": {
+            "U": 24,
+            "S": 24,
+            "C": 24,
+            "D": 24,
+            "D_probe": 24,
+            "U_clean": 24
+          }
+        },
+        "8.0dB": {
+          "N": 6,
+          "N_blocks": 24,
+          "fer": {
+            "U": 0.83333,
+            "S": 1.0,
+            "C": 1.0,
+            "D": 1.0,
+            "D_probe": 0.95833,
+            "U_clean": 0.79167
+          },
+          "err_counts": {
+            "U": 20,
+            "S": 24,
+            "C": 24,
+            "D": 24,
+            "D_probe": 23,
+            "U_clean": 19
+          }
+        },
+        "14.0dB": {
+          "N": 6,
+          "N_blocks": 24,
+          "fer": {
+            "U": 0.33333,
+            "S": 1.0,
+            "C": 1.0,
+            "D": 1.0,
+            "D_probe": 0.58333,
+            "U_clean": 0.58333
+          },
+          "err_counts": {
+            "U": 8,
+            "S": 24,
+            "C": 24,
+            "D": 24,
+            "D_probe": 14,
+            "U_clean": 14
+          }
+        },
+        "20.0dB": {
+          "N": 6,
+          "N_blocks": 24,
+          "fer": {
+            "U": 0.08333,
+            "S": 0.95833,
+            "C": 1.0,
+            "D": 0.95833,
+            "D_probe": 0.41667,
+            "U_clean": 0.29167
+          },
+          "err_counts": {
+            "U": 2,
+            "S": 23,
+            "C": 24,
+            "D": 23,
+            "D_probe": 10,
+            "U_clean": 7
+          }
+        }
+      },
+      "snr_at_0.1": {
+        "U": 19.2109,
+        "S": null,
+        "C": null,
+        "D": null,
+        "D_probe": null,
+        "U_clean": null
+      },
+      "crossing_status": {
+        "U": "ok",
+        "S": "above_0.1",
+        "C": "above_0.1",
+        "D": "above_0.1",
+        "D_probe": "above_0.1",
+        "U_clean": "above_0.1"
+      }
+    }
+  },
+  "HIT": false
+}

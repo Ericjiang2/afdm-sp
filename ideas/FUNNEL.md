@@ -48,10 +48,9 @@
 
 ## 在哪里跑（旧同名节）
 - runner、工作树、模型分工和本轮任务都写在当轮提示 `prompts/round-<n>.md` 里；当轮提示不得重写门槛。开轮从 main 同步规则文件、`cards/` 和当轮提示，不单取 BOARD.md（它由 cards 生成），再在本分支跑 `funnel.py board`。
-- 远程运行遵守项目 CLAUDE.md：在 deinlab 的 `/data/guoyikun/tmp/funnel_<runner>_r<n>/` 下，用 `g_funnel_*` 命名 tmux，跑 GPU 前先看 `nvidia-smi`，整机留约 16 核。进程上限（Eric 2026-12-07）：开跑前看 `uptime` 的 1 分钟负载，< 32 时每路 ≤ 32 进程、我们各路合计 ≤ 96；≥ 32 时每路回到 ≤ 16。本机只做 ≤30 秒的估算。草稿在杀与留之间、本机精度分不清时，可在 deinlab 跑一次 ≤10 核分钟的探针（不需卡片和快检，记在 runs 里）；它只决定建不建卡，不作通过的证据。
+- 远程运行遵守项目 CLAUDE.md：在 deinlab 的 `/data/guoyikun/tmp/funnel_<runner>_r<n>/` 下，用 `g_funnel_*` 命名 tmux，跑 GPU 前先看 `nvidia-smi`，整机留约 16 核。本机只做 ≤30 秒的估算。草稿在杀与留之间、本机精度分不清时，可在 deinlab 跑一次 ≤10 核分钟的探针（不需卡片和快检，记在 runs 里）；它只决定建不建卡，不作通过的证据。
 - 跨家族评审：L2 前的第 6 步查新和 L2 后的第 8 步终审都交另一家族的模型；同家族兜底只能 KILL 或 REVISE。具体派给谁见当轮提示。
-- 镜像 `Ericjiang2/afdm-sp`：每轮开始前、以及云端执行队列有新请求时，由 Claude 运行 `sync.sh`；云端只写 `funnel/*` 分支上的 `ideas/`。
-- 执行（Eric 2026-12-07）：有活就跑。本地执行助手有任务在跑时等它结束即醒，空闲时每 10 分钟查一次队列。云端执行通道（Devin）只接自包含的 CPU 请求，只执行和客观记录，判读归发起方；规则与口令见 [cloud/README.md](cloud/README.md)。
+- 执行（Eric 12-07，有活就跑）：执行通道与进程上限见 [cloud/README.md](cloud/README.md)。镜像由 Claude 在每轮开始前和云端队列有新请求时跑 `sync.sh`；云端只写 `funnel/*` 分支上的 `ideas/`。
 - 每张卡的第一行筛选记录写明赛道和账本（`[传统-纯通信] 账本：…`）。账本建卡时写死；事后换账本按收窄处理（GATES §5：交 Eric，每卡一次）。
 
 ## 工具（旧「第 7 轮原生工具链」）

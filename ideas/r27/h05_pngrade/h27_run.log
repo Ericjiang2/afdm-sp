@@ -1,0 +1,106 @@
+[run-all START] workers=16, max_wall=2700.0s, max_core_h=10.0, effective_wall_cap=2250.0s, grades=['UE', 'BS']
+[smoke-ptrs] 8/64 shards done (12.2s, 0.05 core-h)
+[smoke-ptrs] 16/64 shards done (28.0s, 0.12 core-h)
+[smoke-ptrs] 24/64 shards done (35.6s, 0.16 core-h)
+[smoke-ptrs] 32/64 shards done (45.0s, 0.20 core-h)
+[smoke-ptrs] 40/64 shards done (54.2s, 0.24 core-h)
+[smoke-ptrs] 48/64 shards done (64.4s, 0.29 core-h)
+[smoke-ptrs] 56/64 shards done (76.1s, 0.34 core-h)
+[smoke-ptrs] 64/64 shards done (87.2s, 0.39 core-h)
+[smoke-dev] 4/32 shards done (34.6s, 0.54 core-h)
+[smoke-dev] 8/32 shards done (42.7s, 0.58 core-h)
+[smoke-dev] 12/32 shards done (44.1s, 0.58 core-h)
+[smoke-dev] 16/32 shards done (44.8s, 0.59 core-h)
+[smoke-dev] 20/32 shards done (68.3s, 0.69 core-h)
+[smoke-dev] 24/32 shards done (82.0s, 0.75 core-h)
+[smoke-dev] 28/32 shards done (84.3s, 0.76 core-h)
+[smoke-dev] 32/32 shards done (85.3s, 0.77 core-h)
+{
+  "SMOKE_PASS": true,
+  "mismatches": [],
+  "wall_sec": 172.58
+}
+[gate] SMOKE PASSED (172.6s, 0.767 core-h)
+  [tune UE] LinSIC_DPSS_TridiagUL: mean_FER=0.3500, mean_BER=0.09485
+  [tune UE] CRAP r=4: mean_FER=0.3375, mean_BER=0.08992
+  [tune UE] CRAP r=8: mean_FER=0.3375, mean_BER=0.08925
+  [tune UE] CRAP r=16: mean_FER=0.3375, mean_BER=0.08884
+  [tune UE] CRAP r=32: mean_FER=0.3375, mean_BER=0.08903
+  [tune UE] CRAP r=48: mean_FER=0.3250, mean_BER=0.08868
+  [tune UE] CRAP r=64: mean_FER=0.3375, mean_BER=0.08944
+  [tune UE] Shehata17 ul_tr=False: mean_FER=0.3000, mean_BER=0.06893
+  [tune UE] Shehata17 ul_tr=True: mean_FER=0.3000, mean_BER=0.06835
+  [tune UE] LiMasmoudi18 ul_tr=False: mean_FER=0.3375, mean_BER=0.09133
+  [tune UE] LiMasmoudi18 ul_tr=True: mean_FER=0.3375, mean_BER=0.09116
+  [tune UE] Keskin_DomTap damp=0.55: mean_FER=0.2250, mean_BER=0.03101
+  [tune UE] Keskin_DomTap damp=0.75: mean_FER=0.2375, mean_BER=0.02982
+  [tune UE] Keskin_DomTap damp=0.9: mean_FER=0.2375, mean_BER=0.02969
+  [tune UE] Keskin_DomTap damp=1.0: mean_FER=0.2375, mean_BER=0.02972
+  [tune UE] Keskin_DomTap damp=1.1: mean_FER=0.2375, mean_BER=0.02980
+  [tune UE] Keskin_DomTap damp=1.2: mean_FER=0.2375, mean_BER=0.02982
+  [tune UE] Keskin_DomTap damp=0.4: mean_FER=0.2250, mean_BER=0.03229
+  [tune UE] Keskin_IndepMulti ul_tr=False: mean_FER=0.2750, mean_BER=0.04694
+  [tune UE] Keskin_IndepMulti ul_tr=True: mean_FER=0.2625, mean_BER=0.04697
+  [tune UE] Keskin_IndepMulti k=2: mean_FER=0.3125, mean_BER=0.07190
+  [tune UE] Keskin_IndepMulti k=3: mean_FER=0.3000, mean_BER=0.06323
+  [tune UE] Keskin_IndepMulti k=5: mean_FER=0.2875, mean_BER=0.05549
+  [tune UE] Keskin_IndepMulti k=8: mean_FER=0.2625, mean_BER=0.04697
+  [tune UE] Keskin_IndepMulti k=12: mean_FER=0.2500, mean_BER=0.04777
+  [tune UE] Keskin_IndepMulti k=16: mean_FER=0.2500, mean_BER=0.04727
+  [tune UE] Keskin_IndepMulti k=20: mean_FER=0.2750, mean_BER=0.04809
+  [tune UE] Keskin_IndepMulti k=26: mean_FER=0.2750, mean_BER=0.04833
+  [tune UE] Keskin_IndepMulti damp=0.55: mean_FER=0.2500, mean_BER=0.04728
+  [tune UE] Keskin_IndepMulti damp=0.75: mean_FER=0.2500, mean_BER=0.04609
+  [tune UE] Keskin_IndepMulti damp=0.85: mean_FER=0.2500, mean_BER=0.04727
+  [tune UE] Keskin_IndepMulti damp=1.0: mean_FER=0.2500, mean_BER=0.05057
+  [tune UE] Keskin_IndepMulti damp=1.15: mean_FER=0.2750, mean_BER=0.05126
+[tune UE DONE in 400.9s] ranked=['Keskin_DomTap_TridiagUL', 'Keskin_IndepMulti_R3', 'Shehata17_TDWiener_R3', 'CRAP_Subspace_TridiagUL', 'LiMasmoudi18_JointBEM', 'LinSIC_DPSS_TridiagUL'] -> top2=['Keskin_DomTap_TridiagUL', 'Keskin_IndepMulti_R3']
+  [tune BS] LinSIC_DPSS_TridiagUL: mean_FER=0.1500, mean_BER=0.03076
+  [tune BS] CRAP r=4: mean_FER=0.1250, mean_BER=0.01784
+  [tune BS] CRAP r=8: mean_FER=0.1125, mean_BER=0.01751
+  [tune BS] CRAP r=16: mean_FER=0.1125, mean_BER=0.01702
+  [tune BS] CRAP r=32: mean_FER=0.1250, mean_BER=0.01630
+  [tune BS] CRAP r=48: mean_FER=0.1125, mean_BER=0.01579
+  [tune BS] CRAP r=64: mean_FER=0.1125, mean_BER=0.01554
+  [tune BS] Shehata17 ul_tr=False: mean_FER=0.1250, mean_BER=0.01559
+  [tune BS] Shehata17 ul_tr=True: mean_FER=0.1250, mean_BER=0.01551
+  [tune BS] LiMasmoudi18 ul_tr=False: mean_FER=0.1250, mean_BER=0.01944
+  [tune BS] LiMasmoudi18 ul_tr=True: mean_FER=0.1250, mean_BER=0.01946
+  [tune BS] Keskin_DomTap damp=0.55: mean_FER=0.1250, mean_BER=0.01742
+  [tune BS] Keskin_DomTap damp=0.75: mean_FER=0.1250, mean_BER=0.01719
+  [tune BS] Keskin_DomTap damp=0.9: mean_FER=0.1250, mean_BER=0.01728
+  [tune BS] Keskin_DomTap damp=1.0: mean_FER=0.1250, mean_BER=0.01723
+  [tune BS] Keskin_DomTap damp=1.1: mean_FER=0.1250, mean_BER=0.01728
+  [tune BS] Keskin_DomTap damp=1.2: mean_FER=0.1250, mean_BER=0.01720
+  [tune BS] Keskin_IndepMulti ul_tr=False: mean_FER=0.1375, mean_BER=0.01464
+  [tune BS] Keskin_IndepMulti ul_tr=True: mean_FER=0.1375, mean_BER=0.01438
+  [tune BS] Keskin_IndepMulti k=2: mean_FER=0.1375, mean_BER=0.02295
+  [tune BS] Keskin_IndepMulti k=3: mean_FER=0.1375, mean_BER=0.01863
+  [tune BS] Keskin_IndepMulti k=5: mean_FER=0.1375, mean_BER=0.01743
+  [tune BS] Keskin_IndepMulti k=8: mean_FER=0.1375, mean_BER=0.01438
+  [tune BS] Keskin_IndepMulti k=12: mean_FER=0.1375, mean_BER=0.01428
+  [tune BS] Keskin_IndepMulti k=16: mean_FER=0.1375, mean_BER=0.01390
+  [tune BS] Keskin_IndepMulti k=20: mean_FER=0.1375, mean_BER=0.01381
+  [tune BS] Keskin_IndepMulti k=26: mean_FER=0.1375, mean_BER=0.01395
+  [tune BS] Keskin_IndepMulti damp=0.55: mean_FER=0.1375, mean_BER=0.01560
+  [tune BS] Keskin_IndepMulti damp=0.75: mean_FER=0.1375, mean_BER=0.01418
+  [tune BS] Keskin_IndepMulti damp=0.85: mean_FER=0.1375, mean_BER=0.01381
+  [tune BS] Keskin_IndepMulti damp=1.0: mean_FER=0.1375, mean_BER=0.01412
+  [tune BS] Keskin_IndepMulti damp=1.15: mean_FER=0.1375, mean_BER=0.01395
+[tune BS DONE in 409.3s] ranked=['CRAP_Subspace_TridiagUL', 'Shehata17_TDWiener_R3', 'Keskin_DomTap_TridiagUL', 'LiMasmoudi18_JointBEM', 'Keskin_IndepMulti_R3', 'LinSIC_DPSS_TridiagUL'] -> top2=['CRAP_Subspace_TridiagUL', 'Shehata17_TDWiener_R3']
+[tune ALL DONE in 810.92s -> /data/guoyikun/tmp/funnel_h_r27/out/h27_tune.json]
+[gate] TUNE DONE (983.5s, 4.371 core-h)
+
+=== EVAL UE (top2=['Keskin_DomTap_TridiagUL', 'Keskin_IndepMulti_R3'], n_eval=120, 12 SNRs) ===
+[eval-UE] 48/384 shards done (181.3s, 5.18 core-h)
+[eval-UE] 96/384 shards done (339.1s, 5.88 core-h)
+[eval-UE] 144/384 shards done (493.7s, 6.57 core-h)
+[eval-UE] 192/384 shards done (648.7s, 7.26 core-h)
+[eval-UE] 240/384 shards done (801.9s, 7.94 core-h)
+[eval-UE] 288/384 shards done (964.4s, 8.66 core-h)
+[eval-UE] 336/384 shards done (1143.1s, 9.45 core-h)
+[STATUS: STOPPED_BUDGET] {"status": "STOPPED_BUDGET", "reason": "Core-hour budget exceeded at during eval-UE (375/384): 10.007 core-h >= 10.000 core-h (wall=2251.5s, workers=16)", "wall_sec": 2251.51, "allocated_core_hours": 10.0067}
+real 2252.13
+user 33260.41
+sys 1698.37
+EXIT_CODE=
